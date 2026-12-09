@@ -1,0 +1,37 @@
+@startuml
+!include culturemap-style.puml
+|Thành viên|
+start
+:Chọn báo cáo trên bài đang xem;
+|Hệ thống|
+:Kiểm tra quyền, bài và phiên bản;
+if (Được phép?) then (Có)
+  :Mở biểu mẫu gắn phiên bản;
+else (Không)
+  :Từ chối (EF-01, EF-02);
+  stop
+endif
+
+repeat
+  |Thành viên|
+  :Nhập loại sai lệch,\nmô tả và minh chứng;
+  :Gửi báo cáo;
+  |Hệ thống|
+  :Kiểm tra lại quyền và đối tượng;
+  if (Còn hợp lệ?) then (Có)
+    :Kiểm tra minh chứng,\ntệp và giới hạn gửi;
+  else (Không)
+    :Từ chối (EF-01, EF-02);
+    stop
+  endif
+  backward:Báo lỗi, giữ biểu mẫu (EF-03);
+repeat while (Cần sửa?) is (Có) not (Không)
+
+:Ghi PENDING, tư liệu và nhật ký;\nGiữ đúng phiên bản đã xem;
+if (Lưu thành công?) then (Có)
+  :Hiển thị mã báo cáo;
+else (Không)
+  :Hoàn tác và báo lỗi (EF-04);
+endif
+stop
+@enduml

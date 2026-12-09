@@ -1,0 +1,26 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 24
+skinparam ranksep 37
+
+actor "Quản trị viên" as Admin
+
+rectangle "CultureMap VN" {
+  usecase "Quản lý kho tri thức\nvà nguồn tham khảo\nUC-07" as Manage
+  usecase "Tạo hoặc chỉnh sửa bản nháp" as Draft
+  usecase "Tạo, cập nhật và\nliên kết tư liệu" as Sources
+  usecase "Công bố phiên bản tri thức" as Publish
+  usecase "Kiểm chứng nội dung,\nnguồn và xuất xứ ảnh" as Verify
+  usecase "Lưu trữ tri thức" as Archive
+  usecase "Xem lịch sử phiên bản" as History
+}
+
+Admin --> Manage
+Manage <.. Draft : <<extend>>\n[Soạn nội dung]
+Manage <.. Sources : <<extend>>\n[Quản lý nguồn]
+Manage <.. Publish : <<extend>>\n[Yêu cầu công bố]
+Manage <.. Archive : <<extend>>\n[Xác nhận lưu trữ]
+Manage <.. History : <<extend>>\n[Chọn tra cứu lịch sử]
+Publish ..> Verify : <<include>>
+@enduml

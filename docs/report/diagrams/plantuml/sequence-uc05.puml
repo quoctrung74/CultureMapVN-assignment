@@ -1,0 +1,60 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 17
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Xử lý đóng góp" as Review
+database "CSDL" as DB
+
+loop Tìm, lọc hoặc mở chi tiết (AF-01)
+  Admin -> UI : Chọn tiêu chí hoặc yêu cầu
+  UI -> Review ++ : Tra cứu theo tiêu chí hoặc mã
+  Review -> Review : Kiểm tra quyền Admin
+  break EF-01 · Phiên hoặc quyền không hợp lệ
+    Review --> UI : Từ chối truy cập
+  end
+  Review -> DB ++ : Đọc danh sách hoặc đề xuất,\nminh chứng, nguồn và bài tương tự
+  DB --> Review -- : Dữ liệu hoặc lỗi truy xuất
+  Review --> UI -- : Kết quả tra cứu (EF-04 nếu lỗi)
+end
+
+opt Yêu cầu PENDING
+  Admin -> UI : Xác nhận tiếp nhận
+  UI -> Review ++ : Tiếp nhận yêu cầu
+  Review -> Review : Kiểm tra quyền và trạng thái
+  alt Đủ điều kiện tiếp nhận
+    Review -> DB ++ : Ghi IN_REVIEW, người tiếp nhận,\nthời điểm và nhật ký
+    DB --> Review -- : Trạng thái đã lưu hoặc lỗi
+    Review --> UI : Kết quả tiếp nhận
+  else EF-01 hoặc EF-02
+    Review --> UI : Từ chối và báo nguyên nhân
+  end
+  deactivate Review
+end
+
+break Yêu cầu chưa ở IN_REVIEW
+  UI --> Admin : Giữ trạng thái đã lưu
+end
+Admin -> UI : Đối chiếu nguồn, ảnh và trùng lặp.\nXác nhận duyệt hoặc từ chối kèm lý do
+UI -> Review ++ : Ghi quyết định
+Review -> Review : Kiểm tra quyền, trạng thái,\nđiều kiện công bố hoặc lý do từ chối
+break EF-01 đến EF-03 · Điều kiện chưa đạt
+  Review --> UI : Báo lỗi và hướng dẫn xử lý
+end
+alt Phê duyệt
+  Review -> DB ++ : Tạo bài, công bố phiên bản 1 và gắn nguồn.\nLiên kết đóng góp, ghi APPROVED và nhật ký
+  DB --> Review -- : Kết quả giao dịch
+else AF-03 · Từ chối
+  Review -> DB ++ : Ghi REJECTED, lý do và nhật ký
+  DB --> Review -- : Kết quả giao dịch
+end
+alt Giao dịch thành công
+  Review --> UI : Trạng thái và kết quả xử lý
+else EF-02 hoặc EF-04 · Xung đột hoặc lỗi ghi
+  Review --> UI : Đã hoàn tác, yêu cầu tải lại
+end
+deactivate Review
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 24
+skinparam ranksep 39
+
+actor "Quản trị viên" as Admin
+
+rectangle "CultureMap VN" {
+  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-09" as Manage
+  usecase "Xem danh sách\ntài khoản thành viên" as List
+  usecase "Tìm kiếm hoặc lọc tài khoản" as Find
+  usecase "Vô hiệu hóa hoặc\nkhôi phục tài khoản" as SetStatus
+  usecase "Kiểm tra quyền và\nđiều kiện đổi trạng thái" as Check
+  usecase "Ghi nhật ký thay đổi" as Audit
+}
+
+Admin --> Manage
+Manage ..> List : <<include>>
+List <.. Find : <<extend>>\n[Nhập từ khóa hoặc chọn bộ lọc]
+Manage <.. SetStatus : <<extend>>\n[Xác nhận thay đổi]
+SetStatus ..> Check : <<include>>
+SetStatus ..> Audit : <<include>>
+@enduml

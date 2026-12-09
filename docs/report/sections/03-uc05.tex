@@ -1,0 +1,60 @@
+\UseCaseSection{05}{Kiểm chứng và xử lý đóng góp tri thức mới}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Quản trị viên (Admin).\\\hline
+\textbf{Mục tiêu} & Kiểm chứng đề xuất tri thức mới và quyết định công bố hoặc từ chối dựa trên dữ kiện,
+  nguồn tham khảo và khả năng trùng lặp.\\\hline
+\textbf{Kích hoạt} & Admin mở hàng đợi đóng góp và chọn một yêu cầu cần xử lý.\\\hline
+\textbf{Tiền điều kiện} & Admin có phiên hợp lệ và tài khoản \texttt{ACTIVE}. Yêu cầu đã được gửi qua UC-03,
+  ở trạng thái \texttt{PENDING} hoặc \texttt{IN\_REVIEW}.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Phê duyệt.} Yêu cầu \texttt{APPROVED} liên kết với đúng một tri thức mới.
+  Phiên bản đầu tiên đã công bố cùng các nguồn hợp lệ và trở thành phiên bản hiện hành.\\
+ & \textbf{Từ chối.} Yêu cầu \texttt{REJECTED} có lý do. Kho tri thức công khai giữ nguyên.\\
+ & \textbf{Thất bại.} Hệ thống bảo toàn dữ liệu và trạng thái trước thao tác thất bại.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Admin mở hàng đợi đóng góp. Hệ thống kiểm tra quyền rồi hiển thị danh sách.\\
+ & \textbf{2.} Admin chọn một yêu cầu \texttt{PENDING}. Hệ thống hiển thị đề xuất gốc,
+  nguồn, minh chứng, ảnh và tri thức tương tự để đối chiếu.\\
+ & \textbf{3.} Admin xác nhận tiếp nhận. Hệ thống kiểm tra lại quyền và trạng thái, ghi người và thời điểm
+  tiếp nhận, chuyển sang \texttt{IN\_REVIEW} và ghi nhật ký.\\
+ & \textbf{4.} Admin đối chiếu dữ kiện với nguồn, kiểm tra dữ liệu bắt buộc, xuất xứ hình ảnh và khả năng trùng lặp.
+  Admin chuẩn bị nội dung chính thức và chọn nguồn đã kiểm chứng cho phiên bản đầu tiên.\\
+ & \textbf{5.} Admin xác nhận phê duyệt. Hệ thống kiểm tra lại quyền, trạng thái và điều kiện công bố.\\
+ & \textbf{6.} Trong cùng một giao dịch, hệ thống tạo tri thức và phiên bản đầu tiên, liên kết nguồn,
+  công bố và đặt phiên bản hiện hành, liên kết tri thức với đóng góp, chuyển yêu cầu sang
+  \texttt{APPROVED} và ghi nhật ký các thay đổi. Đề xuất gốc được giữ để đối chiếu.\\
+ & \textbf{7.} Hệ thống hiển thị kết quả xử lý và liên kết đến tri thức mới công bố.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Tìm hoặc lọc yêu cầu.} Tại bước 1, Admin tìm kiếm hoặc lọc
+  theo trạng thái và thời điểm gửi. Hệ thống cập nhật danh sách hoặc thông báo danh sách rỗng.\\
+ & \textbf{AF-02 -- Tiếp tục kiểm chứng.} Tại bước 2, nếu yêu cầu đang \texttt{IN\_REVIEW},
+  Admin mở lại chi tiết và tiếp tục bước 4.\\
+ & \textbf{AF-03 -- Từ chối đóng góp.} Sau bước 4, Admin chọn từ chối và nhập lý do. Hệ thống kiểm tra
+  quyền, trạng thái và lý do, lưu \texttt{REJECTED} cùng lý do và nhật ký, rồi hiển thị kết quả.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên hoặc quyền không hợp lệ.} Tại bước 1 hoặc mỗi lần ghi,
+  hệ thống từ chối thao tác nếu phiên, vai trò hoặc trạng thái tài khoản không hợp lệ.\\
+ & \textbf{EF-02 -- Trạng thái yêu cầu đã thay đổi.} Tại bước 3, 5, 6 hoặc AF-03, hệ thống từ chối chuyển trạng
+  thái không còn hợp lệ và yêu cầu tải lại yêu cầu.\\
+ & \textbf{EF-03 -- Chưa đủ điều kiện ghi nhận quyết định.} Tại bước 5, nếu thiếu dữ liệu bắt buộc hoặc
+  chưa đạt điều kiện công bố, yêu cầu giữ \texttt{IN\_REVIEW}. Tại AF-03, thiếu lý do thì hệ thống yêu cầu bổ sung.
+  Admin có thể sửa dữ liệu và xác nhận lại.\\
+ & \textbf{EF-04 -- Lỗi truy xuất hoặc ghi dữ liệu.} Hệ thống báo lỗi và cho phép tải lại hoặc thử lại.
+  Với thao tác ghi thất bại, hệ thống hoàn tác giao dịch tương ứng.\\\hline
+\textbf{Yêu cầu liên quan} & FR-17--FR-20, FR-31--FR-34. NFR-05, NFR-07, NFR-08, NFR-11, NFR-13.
+  BR-03, BR-05, BR-07--BR-12, BR-18--BR-23.\\\hline
+\textbf{Phụ thuộc} & UC-03 cung cấp đề xuất gốc. UC-07 dùng chung điều kiện công bố và quản lý nguồn.
+  UC-08 hiển thị kết quả cho người gửi. EERD tại Mục~\ref{sec:eerd} mô tả liên kết giữa đóng góp,
+  người tiếp nhận, tri thức và phiên bản.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{05}{Kiểm chứng và xử lý đóng góp tri thức mới}

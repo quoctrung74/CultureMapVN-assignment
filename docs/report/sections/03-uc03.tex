@@ -1,0 +1,83 @@
+% Nội dung từ assets/specifications/uc01-03.pdf.
+\UseCaseSection[38mm]{03}{Gửi yêu cầu đóng góp tri thức mới}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Actors} & \textbf{Primary:} Member (Thành viên).\\\hline
+\textbf{Description / Goal} & Cho phép thành viên gửi yêu cầu đóng góp tri thức mới kèm nguồn tham khảo
+  hoặc minh chứng, cùng hình ảnh nếu có. Bảo đảm yêu cầu hợp lệ được tiếp nhận vào hàng đợi kiểm chứng
+  mà không tự động trở thành tri thức công khai (BR-09).\\\hline
+\textbf{Trigger} & Thành viên chọn chức năng đóng góp tri thức mới.\\\hline
+\textbf{Preconditions} & \textbf{1.} Thành viên đã đăng nhập và có phiên làm việc hợp lệ.\\
+  & \textbf{2.} Tài khoản thành viên đang ở trạng thái \texttt{ACTIVE} (BR-06).\\
+  & \textbf{3.} Danh sách địa phương được hỗ trợ và danh mục tri thức đã được cấu hình trong hệ thống.\\\hline
+\textbf{Postconditions} & \textbf{Thành công:} Một yêu cầu đóng góp ở trạng thái \texttt{PENDING} được
+  tạo, gắn với thành viên gửi, thời điểm gửi, nguồn hoặc minh chứng và hình ảnh kèm thông tin xuất xứ
+  nếu có. Sự kiện gửi yêu cầu được ghi vào nhật ký nghiệp vụ. Yêu cầu xuất hiện trong hàng đợi kiểm
+  chứng của Admin (UC-05) và trong danh sách yêu cầu của thành viên (UC-08). Không có tri thức công khai
+  nào được tạo (BR-09).\\
+  & \textbf{Thất bại:} Không có yêu cầu đóng góp, nhật ký hay tệp đính kèm nào được lưu mà không gắn với
+  một yêu cầu hoàn chỉnh. Hệ thống thông báo nguyên nhân và giữ dữ liệu đã nhập khi có thể.\\\hline
+\textbf{Main Flow} & \textbf{1.} Thành viên chọn chức năng đóng góp tri thức mới.\\
+  & \textbf{2.} Hệ thống kiểm tra phiên làm việc, vai trò và trạng thái tài khoản của thành viên.\\
+  & \textbf{3.} Hệ thống hiển thị biểu mẫu đóng góp cùng danh sách địa phương được hỗ trợ và danh mục
+  tri thức.\\
+  & \textbf{4.} Thành viên chọn địa phương, danh mục, nhập tiêu đề và nội dung.\\
+  & \textbf{5.} Thành viên bổ sung ít nhất một nguồn tham khảo hoặc minh chứng.\\
+  & \textbf{6.} Thành viên chọn gửi yêu cầu.\\
+  & \textbf{7.} Hệ thống kiểm tra lại phiên làm việc, vai trò và trạng thái tài khoản.\\
+  & \textbf{8.} Hệ thống kiểm tra mã chống gửi lặp của lần gửi và xác nhận chưa có yêu cầu nào được tạo
+  với mã này.\\
+  & \textbf{9.} Hệ thống kiểm tra giới hạn tần suất gửi đóng góp và báo cáo của tài khoản trong 60 phút
+  gần nhất.\\
+  & \textbf{10.} Hệ thống kiểm tra trường bắt buộc, nguồn hoặc minh chứng và tệp đính kèm theo BR-05,
+  BR-07 và BR-23.\\
+  & \textbf{11.} Hệ thống tạo yêu cầu đóng góp ở trạng thái \texttt{PENDING}, lưu nguồn hoặc minh chứng,
+  hình ảnh, người gửi, thời điểm gửi và nhật ký sự kiện gửi yêu cầu trong cùng một giao dịch.\\
+  & \textbf{12.} Hệ thống thông báo gửi yêu cầu thành công kèm mã yêu cầu. Use case kết thúc.\\\hline
+\textbf{Alternative Flows} & \textbf{AF-01 – Đính kèm hình ảnh.} Rẽ từ bước 5. Thành viên tải lên tối đa
+  5 ảnh JPEG, PNG hoặc WebP, mỗi ảnh không quá 5 MB, và nhập thông tin xuất xứ cho từng ảnh (FR-12). Hệ
+  thống kiểm tra định dạng, dung lượng, số lượng và hiển thị bản xem trước. Nếu có ảnh không hợp lệ, hệ
+  thống thông báo lỗi tại ảnh đó, loại ảnh khỏi danh sách đính kèm và giữ các ảnh hợp lệ. Tiếp tục từ
+  bước 6.\\\hline
+\textbf{Exception Flows} & \textbf{EF-01 – Không đủ quyền gửi yêu cầu.} Tại bước 2 hoặc 7. Hệ thống từ
+  chối thao tác và thông báo theo nguyên nhân: phiên làm việc hết hạn thì yêu cầu đăng nhập lại; tài
+  khoản ở trạng thái \texttt{DISABLED} thì thông báo tài khoản đã bị vô hiệu hóa (BR-06); người dùng
+  không có vai trò thành viên thì thông báo không có quyền thực hiện chức năng (FR-31). Use case kết
+  thúc.\\
+  & \textbf{EF-02 – Vượt giới hạn tần suất gửi.} Tại bước 9. Nếu tài khoản đã gửi đủ 5 yêu cầu đóng góp
+  hoặc báo cáo trong 60 phút gần nhất (NFR-06), hệ thống từ chối tiếp nhận, thông báo thời điểm có thể
+  gửi lại và giữ dữ liệu trên biểu mẫu. Use case kết thúc.\\
+  & \textbf{EF-03 – Dữ liệu đầu vào không hợp lệ.} Tại bước 10. Hệ thống phát hiện thiếu trường bắt
+  buộc, địa phương hoặc danh mục không hợp lệ, không có nguồn hoặc minh chứng, URL sai định dạng, ảnh
+  sai định dạng, vượt dung lượng, vượt số lượng hoặc thiếu thông tin xuất xứ. Hệ thống thông báo lỗi cụ
+  thể tại từng trường, giữ dữ liệu đã nhập (FR-13). Thành viên chỉnh sửa và tiếp tục từ bước 4.\\
+  & \textbf{EF-04 – Gửi lặp yêu cầu.} Tại bước 8. Nếu thành viên gửi lại cùng một biểu mẫu do nhấn gửi
+  nhiều lần hoặc do mạng chậm, kể cả khi các lần gửi đến hệ thống đồng thời, hệ thống chỉ tạo một yêu
+  cầu và trả về mã yêu cầu đã tạo (NFR-13). Lần gửi lặp không bị tính vào giới hạn tần suất. Tiếp tục
+  bước 12.\\
+  & \textbf{EF-05 – Lỗi lưu trữ hoặc giao dịch.} Tại bước 11. Hệ thống hoàn tác giao dịch, xóa các tệp
+  đã tải lên trong lần gửi này, không để lại yêu cầu dở dang hoặc tệp không gắn với yêu cầu, thông báo
+  không thể hoàn tất thao tác và cho phép thành viên thử lại (NFR-13).\\\hline
+\textbf{Liên quan} & FR-10, FR-11, FR-12, FR-13, FR-31; NFR-05, NFR-06, NFR-13; BR-05–BR-07, BR-09,
+  BR-22, BR-23.\\\hline
+\textbf{Dependencies} & Chức năng xác thực và phân quyền thành viên; dữ liệu địa phương, danh mục, bài
+  đóng góp, tư liệu và nhật ký nghiệp vụ theo mô hình EERD tại Mục 4.3.3; vòng đời trạng thái đóng góp
+  tại Mục 3.4.4; cơ chế lưu trữ tệp.\\
+  & Yêu cầu tạo ra là đầu vào của UC-05; thành viên theo dõi kết quả thông qua UC-08; UC-09 ảnh hưởng
+  đến quyền gửi yêu cầu. Việc rà soát trùng lặp với tri thức hiện có thuộc UC-05 (BR-12), không thực
+  hiện trong use case này.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{03}{Gửi yêu cầu đóng góp tri thức mới}

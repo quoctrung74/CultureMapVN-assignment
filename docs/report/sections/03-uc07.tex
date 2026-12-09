@@ -1,0 +1,109 @@
+% Nội dung từ chuong3+erd_v2.pdf.
+\UseCaseSection{07}{Quản lý kho tri thức và nguồn tham khảo}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Admin (Quản trị viên).\\\hline
+\textbf{Mục tiêu} & Quản lý kho tri thức và nguồn tham khảo; tạo, chỉnh sửa bản nháp, công bố và lưu trữ tri thức. Bảo đảm
+  nội dung công khai có nguồn kiểm chứng, đồng thời bảo toàn lịch sử phiên bản và khả năng truy nguyên
+  nguồn.\\\hline
+\textbf{Kích hoạt} & Admin mở chức năng quản lý kho tri thức và nguồn tham khảo để bổ sung, cập nhật hoặc quản lý nội dung
+  hiện có.\\\hline
+\textbf{Tiền điều kiện} & \textbf{1.} Admin đã đăng nhập, có phiên làm việc hợp lệ và tài khoản ở trạng thái \texttt{ACTIVE}.\\
+ & \textbf{2.} Danh mục địa phương và danh mục tri thức đã được cấu hình trong hệ thống.\\
+ & \textbf{3.} Đối với thao tác trên dữ liệu hiện có, tri thức, phiên bản hoặc tư liệu tương ứng phải tồn
+  tại.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công:} Tri thức, phiên bản hoặc tư liệu được lưu theo thao tác của Admin. Tri thức được
+  công bố có đúng một phiên bản hiện hành đã công bố và nguồn tham khảo hợp lệ. Các phiên bản đã công bố
+  trước đó được bảo toàn; các thao tác quản trị quan trọng được ghi nhật ký nghiệp vụ.\\
+ & \textbf{Thất bại:} Không phát sinh thay đổi dữ liệu hoặc chuyển trạng thái không hợp lệ từ thao tác thất
+  bại; phiên bản hiện hành và lịch sử tri thức được bảo toàn. Admin nhận thông báo lỗi và hướng xử lý tiếp
+  theo.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Admin mở chức năng quản lý kho tri thức và nguồn tham khảo.\\
+ & \textbf{2.} Hệ thống kiểm tra quyền truy cập và hiển thị danh sách tri thức cùng trạng thái tương ứng.\\
+ & \textbf{3.} Admin chọn tạo tri thức mới.\\
+ & \textbf{4.} Hệ thống hiển thị biểu mẫu biên soạn tri thức.\\
+ & \textbf{5.} Admin nhập tiêu đề, tóm tắt, nội dung, chọn địa phương chính, danh mục chính và bổ sung
+  thông tin đặc thù theo danh mục, hình ảnh hoặc vị trí nếu có.\\
+ & \textbf{6.} Admin chọn tư liệu tham khảo hiện có hoặc bổ sung tư liệu mới để liên kết với phiên bản tri
+  thức.\\
+ & \textbf{7.} Hệ thống kiểm tra dữ liệu đầu vào, tạo tri thức và phiên bản đầu tiên ở trạng thái
+  \texttt{DRAFT}, đồng thời lưu các liên kết tư liệu.\\
+ & \textbf{8.} Admin đối chiếu nội dung với nguồn tham khảo, kiểm tra độ tin cậy, khả năng truy cập nguồn
+  trực tuyến, xuất xứ hình ảnh và rà soát khả năng trùng lặp.\\
+ & \textbf{9.} Admin yêu cầu công bố tri thức sau khi xác định nội dung đáp ứng điều kiện công bố.\\
+ & \textbf{10.} Hệ thống kiểm tra quyền, trạng thái và các điều kiện công bố theo BR-03, BR-05, BR-08,
+  BR-18 và BR-23.\\
+ & \textbf{11.} Hệ thống chuyển tri thức và phiên bản sang \texttt{PUBLISHED}, thiết lập phiên bản hiện
+  hành, ghi nhận người công bố, thời điểm công bố và nhật ký nghiệp vụ trong cùng một giao dịch.\\
+ & \textbf{12.} Hệ thống thông báo công bố thành công. Tri thức và nguồn tham khảo của phiên bản hiện hành
+  được phép hiển thị trong chức năng khám phá công khai.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Lưu bản nháp.} Rẽ từ bước 7. Admin chưa yêu cầu công bố; hệ thống giữ tri thức và phiên
+  bản đầu tiên ở trạng thái \texttt{DRAFT}. Nội dung chưa xuất hiện công khai; use case kết thúc.\\
+ & \textbf{AF-02 -- Chỉnh sửa bản nháp.} Rẽ từ bước 3. Admin chọn một tri thức hoặc phiên bản đang ở trạng
+  thái \texttt{DRAFT}. Hệ thống hiển thị nội dung và tư liệu hiện có; Admin chỉnh sửa và lưu thay đổi trên
+  phiên bản nháp. Nếu yêu cầu công bố, tiếp tục từ bước 8; nếu không, use case kết thúc.\\
+ & \textbf{AF-03 -- Cập nhật tri thức đã công bố.} Rẽ từ bước 3. Admin chọn tri thức \texttt{PUBLISHED}; hệ
+  thống cho phép tạo phiên bản nháp mới dựa trên phiên bản hiện hành hoặc tiếp tục chỉnh sửa bản nháp hiện
+  có. Admin cập nhật nội dung, tư liệu và lý do thay đổi. Hệ thống lưu bản nháp với số phiên bản không
+  trùng lặp trong cùng tri thức; phiên bản hiện hành vẫn được hiển thị công khai. Khi Admin yêu cầu công
+  bố, hệ thống thực hiện kiểm chứng theo bước 8–10, công bố phiên bản mới, cập nhật phiên bản hiện hành và
+  ghi nhật ký trong cùng một giao dịch. Tri thức giữ trạng thái \texttt{PUBLISHED}; các phiên bản cũ cùng
+  nội dung, nguồn và hình ảnh được bảo toàn theo BR-15 và BR-20. Tiếp tục bước 12.\\
+ & \textbf{AF-04 -- Tạo hoặc cập nhật tư liệu tham khảo.} Rẽ từ bước 2 hoặc 6. Admin tạo tư liệu mới hoặc
+  cập nhật tư liệu hiện có, cung cấp loại tư liệu, tiêu đề, tác giả hoặc đơn vị phát hành, ngày phát hành,
+  ngày truy cập, URL và các thông tin phù hợp với loại tư liệu. Hệ thống kiểm tra và lưu dữ liệu hợp lệ,
+  bảo đảm không làm mất khả năng truy nguyên nguồn của các phiên bản đã công bố. Nếu rẽ từ bước 6, quay
+  lại bước 6 để liên kết tư liệu; nếu quản lý tư liệu độc lập, use case kết thúc.\\
+ & \textbf{AF-05 -- Thay đổi liên kết tư liệu.} Rẽ từ bước 6. Admin bổ sung, thay thế hoặc gỡ liên kết tư
+  liệu của phiên bản nháp, đồng thời cập nhật thứ tự, chú thích hoặc căn cứ đối chiếu nếu có. Hệ thống
+  không thay đổi liên kết tư liệu của các phiên bản đã công bố. Tiếp tục bước 7.\\
+ & \textbf{AF-06 -- Lưu trữ tri thức.} Rẽ từ bước 3. Admin chọn tri thức \texttt{PUBLISHED} và xác nhận yêu
+  cầu lưu trữ. Hệ thống kiểm tra quyền và trạng thái, chuyển tri thức sang \texttt{ARCHIVED}, ghi nhận
+  thời điểm lưu trữ và nhật ký nghiệp vụ. Tri thức không còn xuất hiện trong chức năng khám phá công khai
+  nhưng vẫn giữ lịch sử phiên bản, tư liệu và dữ liệu liên quan; use case kết thúc.\\
+ & \textbf{AF-07 -- Xem lịch sử phiên bản.} Rẽ từ bước 3. Admin chọn tri thức cần tra cứu; hệ thống hiển
+  thị các phiên bản đã công bố, phiên bản hiện hành nếu có, nội dung, lý do thay đổi, người thực hiện,
+  thời điểm công bố và nguồn tham khảo tương ứng với từng phiên bản. Không có dữ liệu hoặc trạng thái
+  nghiệp vụ nào bị thay đổi; use case kết thúc.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Không đủ quyền thực hiện.} Tại bước 2 hoặc bất kỳ thao tác có đặc quyền nào. Nếu phiên
+  làm việc không hợp lệ, tài khoản không hoạt động hoặc người dùng không có quyền Admin, hệ thống từ chối
+  thao tác, thông báo nguyên nhân và kết thúc use case.\\
+ & \textbf{EF-02 -- Dữ liệu đầu vào không hợp lệ.} Tại bước 7 hoặc AF-04. Hệ thống phát hiện thiếu trường
+  bắt buộc, địa phương hoặc danh mục không hợp lệ, URL sai định dạng hoặc tệp không đáp ứng điều kiện tiếp
+  nhận. Hệ thống thông báo lỗi cụ thể, giữ dữ liệu đã nhập khi có thể và yêu cầu Admin chỉnh sửa trước khi
+  lưu lại.\\
+ & \textbf{EF-03 -- Không đủ điều kiện công bố.} Tại bước 8 hoặc 10. Nếu nguồn không đủ tin cậy, dữ kiện
+  chưa được đối chiếu, nội dung còn mâu thuẫn, trùng lặp chưa được xử lý hoặc hình ảnh chưa xác định được
+  xuất xứ, việc công bố không được thực hiện. Phiên bản giữ trạng thái \texttt{DRAFT}; Admin bổ sung hoặc
+  chỉnh sửa dữ liệu trước khi thực hiện lại bước 8.\\
+ & \textbf{EF-04 -- Chuyển trạng thái không hợp lệ.} Tại bước 10 hoặc AF-06. Hệ thống phát hiện thao tác
+  sửa trực tiếp phiên bản đã công bố hoặc chuyển trạng thái ngoài quy trình cho phép theo BR-15 và BR-21.
+  Hệ thống từ chối thao tác và giữ nguyên dữ liệu, trạng thái hiện có.\\
+ & \textbf{EF-05 -- Xung đột dữ liệu.} Tại bước 7, 10 hoặc 11. Nếu dữ liệu đã bị thay đổi bởi thao tác khác
+  hoặc phát sinh xung đột số phiên bản, hệ thống từ chối thao tác gây xung đột và yêu cầu Admin tải lại dữ
+  liệu trước khi tiếp tục.\\
+ & \textbf{EF-06 -- Lỗi lưu trữ hoặc giao dịch.} Tại bước 7, 11 hoặc các luồng thay thế có thay đổi dữ
+  liệu. Hệ thống hoàn tác giao dịch thất bại, bảo toàn dữ liệu hợp lệ trước đó, thông báo không thể hoàn
+  tất thao tác và cho phép Admin thử lại.\\\hline
+\textbf{Yêu cầu liên quan} & FR-25–FR-29, FR-31–FR-34; NFR-05, NFR-06, NFR-07, NFR-08, NFR-11, NFR-13; BR-02–BR-05, BR-08, BR-15,
+  BR-18–BR-23.\\\hline
+\textbf{Phụ thuộc} & Chức năng xác thực và phân quyền Admin; danh mục địa phương và danh mục tri thức; dữ liệu tri thức,
+  phiên bản tri thức, tư liệu và nhật ký nghiệp vụ theo mô hình EERD tại Mục~\ref{sec:eerd}; cơ chế quản
+  lý giao dịch và ràng buộc dữ liệu của PostgreSQL.\\
+ & Kết quả công bố cung cấp dữ liệu cho UC-01 và UC-02. Cơ chế quản lý phiên bản được sử dụng chung với
+  UC-05 và UC-06; việc xử lý trạng thái đóng góp và báo cáo thuộc phạm vi của hai use case tương ứng.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{07}{Quản lý kho tri thức và nguồn tham khảo}

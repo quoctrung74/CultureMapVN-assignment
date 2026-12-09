@@ -1,0 +1,30 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 24
+skinparam ranksep 48
+
+actor "Khách vãng lai" as Guest
+actor "Thành viên" as Member
+
+rectangle "CultureMap VN - Khách và thành viên" {
+  package "Khám phá" {
+    usecase "Tìm kiếm và khám phá tri thức\ntheo địa phương, danh mục\nUC-01" as Discover
+    usecase "Xem chi tiết tri thức\nvà nguồn tham khảo\nUC-02" as Read
+  }
+  package "Đóng góp, báo cáo và lưu tri thức" {
+    usecase "Gửi yêu cầu đóng góp\ntri thức mới\nUC-03" as Contribute
+    usecase "Báo cáo tri thức\nsai hoặc lỗi thời\nUC-04" as Report
+    usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-08" as Track
+    usecase "Lưu tri thức yêu thích\nUC-10" as Save
+  }
+}
+Guest --> Discover
+Guest --> Read
+Discover <-- Member
+Read <-- Member
+Contribute <-- Member
+Report <-- Member
+Track <-- Member
+Save <-- Member
+@enduml

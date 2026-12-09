@@ -1,5 +1,7 @@
 # CultureMap VN
 
+**[Mở báo cáo chính (PDF)](docs/report/culturemap-vn-report-outline.pdf)**
+
 Hệ thống khám phá văn hóa và bản sắc địa phương Việt Nam qua bản đồ và tìm
 kiếm, có nội dung tham khảo rõ nguồn và hỏi đáp AI theo bài đang đọc.
 
@@ -14,10 +16,9 @@ Giảng viên: Trương Tuấn Anh.
 
 ## Báo cáo
 
-- [Báo cáo PDF](output/pdf/culturemap-vn-report-outline.pdf)
-- [Đặc tả sản phẩm](CULTURE_PLATFORM_SYSTEM_SPEC.md)
-- [Nguồn LaTeX và hướng dẫn biên dịch](report/README.md)
+- [Đặc tả sản phẩm](docs/CULTURE_PLATFORM_SYSTEM_SPEC.md)
+- [Các chương, sơ đồ và hướng dẫn biên dịch](docs/report/README.md)
 
-Bản báo cáo hiện tập trung vào tổng quan đề tài, khảo sát hệ thống liên quan
-và phân tích yêu cầu đến hết Chương 3. Phạm vi AI gồm hỏi đáp theo bài bằng
-RAG và thử nghiệm fine-tuning quy mô nhỏ.
+Báo cáo trình bày tổng quan đề tài, yêu cầu, đặc tả chi tiết UC-01 đến UC-10
+và thiết kế dữ liệu ở mức EERD. Chương 5 mô tả phạm
+vi hỏi đáp theo bài bằng RAG và thử nghiệm fine-tuning quy mô nhỏ.

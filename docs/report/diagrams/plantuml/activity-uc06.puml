@@ -1,0 +1,68 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Tìm, lọc rồi mở chi tiết báo cáo;\nXác nhận tiếp nhận nếu PENDING;
+|Hệ thống|
+:Kiểm quyền và tải minh chứng,\nphiên bản, lịch sử cùng nguồn;
+if (Đủ quyền và còn xử lý được?) then (Có)
+  :Ghi IN_REVIEW, người tiếp nhận\nvà nhật ký khi tiếp nhận PENDING;
+else (Không)
+  :Thông báo trạng thái hoặc lỗi;
+  stop
+endif
+
+if (Đang IN_REVIEW?) then (Có)
+  |Quản trị viên|
+  :Đối chiếu minh chứng, nguồn,\nbản bị phản ánh và bản hiện hành;
+  if (Có căn cứ?) then (Có)
+    :Chọn chấp nhận;
+    |Hệ thống|
+    :Kiểm tra điều kiện;\nGhi ACCEPTED và nhật ký nếu hợp lệ;
+  else (Không)
+    |Quản trị viên|
+    :Từ chối và nhập lý do (AF-03);
+    |Hệ thống|
+    :Nếu hợp lệ, ghi REJECTED,\nlý do và nhật ký;
+    :Hiển thị kết quả hoặc lỗi;
+    stop
+  endif
+else (Không)
+endif
+|Hệ thống|
+if (Đang ACCEPTED?) then (Có)
+else (Không)
+  :Báo lỗi, giữ dữ liệu đã lưu;
+  stop
+endif
+
+|Quản trị viên|
+:Soạn bản sửa, ghi lý do\nvà kiểm chứng nguồn;
+|Hệ thống|
+:Kiểm tra quyền và dữ liệu.\nLưu DRAFT và nguồn;
+if (Đã lưu DRAFT?) then (Có)
+  |Quản trị viên|
+  :Yêu cầu công bố bản sửa;
+else (Không)
+  |Hệ thống|
+  :Báo lỗi, cho phép thử lại;
+  stop
+endif
+
+|Hệ thống|
+:Kiểm tra quyền, trạng thái báo cáo,\nbản hiện hành và điều kiện công bố;
+if (Đủ điều kiện công bố?) then (Có)
+  :Công bố bản sửa và đặt bản hiện hành;\nGắn bản khắc phục, ghi RESOLVED\nvà nhật ký trong một giao dịch;
+else (Không)
+  :Báo nguyên nhân (EF-01 đến EF-03);
+  stop
+endif
+if (Giao dịch thành công?) then (Có)
+  :Hiển thị bản khắc phục và kết quả;
+else (Không)
+  :Hoàn tác, giữ DRAFT và ACCEPTED (EF-04);
+endif
+stop
+@enduml

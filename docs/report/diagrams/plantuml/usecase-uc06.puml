@@ -1,0 +1,35 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 20
+skinparam ranksep 35
+
+actor "Quản trị viên\n(Admin)" as Admin
+
+rectangle "CultureMap VN" {
+  usecase "Tra cứu hàng đợi\nbáo cáo" as Queue
+  usecase "Tiếp nhận báo cáo\nPENDING → IN_REVIEW" as Receive
+  usecase "Kiểm chứng và xử lý\nbáo cáo sai lệch\nUC-06" as Review
+  usecase "Chấp nhận báo cáo\nACCEPTED" as Accept
+  usecase "Từ chối báo cáo\nkèm lý do" as Reject
+  usecase "Soạn hoặc lưu\nbản sửa DRAFT" as Draft
+  usecase "Công bố bản sửa\nvà giải quyết báo cáo" as Resolve
+
+  usecase "Đối chiếu minh chứng,\nnguồn và các phiên bản" as Check
+  usecase "Đặt phiên bản hiện hành\nvà ghi RESOLVED" as Commit
+}
+Admin --> Queue
+Admin --> Receive
+Admin --> Accept
+Admin --> Reject
+Admin --> Draft
+Admin --> Resolve
+
+Review ..> Check : <<include>>
+Resolve ..> Commit : <<include>>
+Receive ..> Review : <<extend>>\n[PENDING]
+Accept ..> Review : <<extend>>\n[IN_REVIEW, có căn cứ]
+Reject ..> Review : <<extend>>\n[IN_REVIEW, thiếu căn cứ]
+Draft ..> Review : <<extend>>\n[ACCEPTED]
+Resolve ..> Review : <<extend>>\n[ACCEPTED, đủ\nđiều kiện công bố]
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Thành viên" as Member
+boundary "Trang chi tiết" as UI
+control "Xử lý báo cáo" as Report
+database "CSDL" as DB
+
+Member -> UI : Chọn báo cáo trên phiên bản đang xem
+UI -> Report ++ : Mở biểu mẫu cho bài và phiên bản
+Report -> Report : Kiểm tra phiên và quyền
+break EF-01 · Phiên hoặc quyền không hợp lệ
+  Report --> UI : Từ chối truy cập
+end
+Report -> DB ++ : Đọc bài, trạng thái và phiên bản
+DB --> Report -- : Trạng thái và quan hệ phiên bản
+break EF-02 · Bài ẩn hoặc phiên bản không hợp lệ
+  Report --> UI : Thông báo tình trạng bài
+end
+Report --> UI -- : Biểu mẫu gắn với phiên bản đã xem
+
+loop Gửi và thử lại nếu cần
+  Member -> UI : Nhập loại sai lệch, mô tả và minh chứng
+  UI -> Report ++ : Gửi dữ liệu và mã phiên bản
+  Report -> Report : Kiểm tra lại quyền, đối tượng,\nminh chứng, tệp và giới hạn gửi
+  break EF-01 hoặc EF-02 · Mất quyền hoặc bài không khả dụng
+    Report --> UI : Từ chối gửi báo cáo
+  end
+  alt EF-03 · Dữ liệu chưa hợp lệ
+    Report --> UI : Lỗi cụ thể, giữ biểu mẫu để sửa
+  else Dữ liệu hợp lệ
+    Report -> DB ++ : Lưu PENDING, tư liệu và nhật ký
+    DB --> Report -- : Mã báo cáo hoặc lỗi ghi
+    alt Ghi thành công
+      Report --> UI : Mã báo cáo và trạng thái PENDING
+    else EF-04 · Ghi thất bại
+      Report --> UI : Đã hoàn tác, có thể thử lại
+    end
+  end
+  deactivate Report
+end
+@enduml

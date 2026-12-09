@@ -1,0 +1,74 @@
+% Nội dung từ assets/specifications/uc01-03.pdf.
+\UseCaseSection{01}{Tìm kiếm và khám phá tri thức theo địa phương, danh mục}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Actors} & \textbf{Primary:} Guest (Khách vãng lai), Member (Thành viên).\\\hline
+\textbf{Description / Goal} & Cho phép người dùng chọn hoặc tìm tỉnh/thành, duyệt danh mục và xem
+  tri thức đã công bố. Use case không yêu cầu đăng nhập; khách vãng lai và thành viên có cùng quyền khám
+  phá nội dung công khai (BR-01). Bảo đảm người dùng tiếp cận nhanh tri thức phù hợp, đồng thời chỉ nội
+  dung đã kiểm chứng và công bố mới xuất hiện trong luồng khám phá.\\\hline
+\textbf{Trigger} & Người dùng mở trang khám phá để tìm hiểu tri thức văn hóa của một địa phương.\\\hline
+\textbf{Preconditions} & \textbf{1.} Danh sách tỉnh/thành, trạng thái hỗ trợ dữ liệu của từng tỉnh/thành
+  và danh mục tri thức đã được cấu hình trong hệ thống.\\\hline
+\textbf{Postconditions} & \textbf{Thành công:} Danh sách tri thức ở trạng thái \texttt{PUBLISHED} phù
+  hợp với địa phương và danh mục được chọn sẽ hiển thị. Người dùng có thể chọn một tri thức để xem
+  chi tiết thông qua UC-02. Không có dữ liệu hoặc trạng thái nghiệp vụ nào bị thay đổi.\\
+  & \textbf{Thất bại:} Hệ thống hiển thị thông báo tương ứng với nguyên nhân. Không có nội dung chưa
+  công bố nào, kể cả tiêu đề của phiên bản nháp, được hiển thị và không có dữ liệu nào bị thay đổi.\\\hline
+\textbf{Main Flow} & \textbf{1.} Người dùng mở trang khám phá.\\
+  & \textbf{2.} Hệ thống truy xuất danh sách tỉnh/thành và hiển thị bản đồ Việt Nam, phân biệt
+  tỉnh/thành đang hỗ trợ dữ liệu với tỉnh/thành chưa hỗ trợ (FR-01).\\
+  & \textbf{3.} Người dùng chọn một tỉnh/thành trên bản đồ.\\
+  & \textbf{4.} Hệ thống kiểm tra tỉnh/thành được chọn thuộc danh sách hỗ trợ.\\
+  & \textbf{5.} Hệ thống truy xuất và hiển thị các danh mục có ít nhất một tri thức \texttt{PUBLISHED}
+  mà phiên bản hiện hành được phân loại vào tỉnh/thành đã chọn.\\
+  & \textbf{6.} Người dùng chọn một danh mục.\\
+  & \textbf{7.} Hệ thống truy xuất và hiển thị danh sách tri thức \texttt{PUBLISHED} có phiên bản hiện
+  hành được phân loại theo tỉnh/thành và danh mục đã chọn. Mỗi mục hiển thị tiêu đề và tóm tắt của phiên
+  bản hiện hành.\\
+  & \textbf{8.} Người dùng chọn một tri thức trong danh sách; hệ thống chuyển sang UC-02. Use case kết
+  thúc.\\\hline
+\textbf{Alternative Flows} & \textbf{AF-01 – Tìm tỉnh/thành theo tên.} Rẽ từ bước 3. Người dùng nhập tên
+  tỉnh/thành, có dấu hoặc không dấu. Hệ thống kiểm tra từ khóa, chuẩn hóa, so khớp không phân biệt hoa
+  thường và hiển thị các tỉnh/thành phù hợp. Người dùng chọn một kết quả. Tiếp tục từ bước 4.\\
+  & \textbf{AF-03 – Thay đổi tiêu chí lọc.} Rẽ từ bước 7. Người dùng chọn danh mục hoặc địa phương khác.
+  Hệ thống cập nhật danh sách theo tiêu chí mới. Tiếp tục từ bước 7 nếu đổi danh mục, hoặc từ bước 4 nếu
+  đổi địa phương.\\
+  & \textbf{AF-04 – Không có nội dung phù hợp.} Tại bước 5, bước 7 hoặc AF-01. Hệ thống hiển thị
+  danh sách rỗng cùng thông báo tương ứng với từng trường hợp (FR-07):\\
+  & – Tại AF-01, không tìm thấy tỉnh/thành phù hợp: người dùng nhập lại hoặc chọn trên bản đồ, tiếp tục
+  từ bước 3.\\
+  & – Tại bước 5, tỉnh/thành chưa có danh mục nào có tri thức công bố: người dùng chọn tỉnh/thành khác,
+  tiếp tục từ bước 3.\\
+  & – Tại bước 7, danh mục không có tri thức: người dùng thay đổi tiêu chí theo AF-03.\\
+  & Trong mọi trường hợp, người dùng có thể kết thúc use case.\\\hline
+\textbf{Exception Flows} & \textbf{EF-01 – Địa phương chưa được hỗ trợ.} Tại bước 4. Nếu tỉnh/thành được
+  chọn chưa được cấu hình hỗ trợ, hệ thống không truy xuất nội dung và thông báo địa phương chưa có dữ
+  liệu (BR-04, FR-07). Người dùng có thể chọn địa phương khác từ bước 3 hoặc kết thúc use case.\\
+  & \textbf{EF-02 – Từ khóa không hợp lệ.} Tại AF-01. Nếu từ khóa rỗng, chỉ gồm khoảng trắng
+  hoặc vượt độ dài cho phép, hệ thống không thực hiện truy vấn và yêu cầu người dùng nhập lại. Mọi từ
+  khóa được xử lý chống XSS và SQL injection theo NFR-06.\\
+  & \textbf{EF-03 – Lỗi truy xuất dữ liệu.} Tại bước 2, 5, 7 hoặc AF-01. Nếu xảy ra lỗi tải bản
+  đồ hoặc truy xuất dữ liệu, hệ thống thông báo không thể hoàn tất thao tác, giữ tiêu chí tìm kiếm khi
+  có thể và cho phép người dùng thử lại.\\\hline
+\textbf{Liên quan} & FR-01–FR-05, FR-07; NFR-01, NFR-02, NFR-03, NFR-06; BR-01–BR-04.\\\hline
+\textbf{Dependencies} & Dữ liệu địa phương, danh mục, tri thức, phiên bản tri thức và quan hệ phân loại
+  địa lý, phân loại nội dung của phiên bản theo mô hình EERD tại Mục 4.3.3; cấu hình danh sách
+  tỉnh/thành được hỗ trợ; dữ liệu bản đồ nền Việt Nam.\\
+  & Nội dung hiển thị được công bố thông qua UC-05, UC-06 hoặc UC-07.\\
+  & Kết quả của use case là điểm bắt đầu của UC-02.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{01}{Tìm kiếm và khám phá tri thức theo địa phương, danh mục}

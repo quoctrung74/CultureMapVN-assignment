@@ -1,0 +1,27 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 20
+skinparam ranksep 35
+
+actor "Quản trị viên\n(Admin)" as Admin
+
+rectangle "CultureMap VN" {
+  usecase "Tra cứu hàng đợi\nđóng góp" as Queue
+  usecase "Tiếp nhận đóng góp\nPENDING → IN_REVIEW" as Receive
+  usecase "Kiểm chứng và xử lý\nđóng góp tri thức mới\nUC-05" as Review
+  usecase "Phê duyệt\nđóng góp" as Approve
+  usecase "Từ chối đóng góp\nkèm lý do" as Reject
+
+  usecase "Đối chiếu đề xuất,\nnguồn, ảnh và trùng lặp" as Check
+  usecase "Tạo tri thức và công bố\nphiên bản đầu, ghi APPROVED" as Publish
+}
+Admin --> Review
+
+Review ..> Check : <<include>>
+Approve ..> Publish : <<include>>
+Review <.. Queue : <<extend>>\n[Tìm hoặc lọc yêu cầu]
+Review <.. Receive : <<extend>>\n[PENDING]
+Review <.. Approve : <<extend>>\n[Đủ điều kiện công bố]
+Review <.. Reject : <<extend>>\n[Có lý do từ chối]
+@enduml

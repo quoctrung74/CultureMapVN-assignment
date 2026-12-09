@@ -1,0 +1,68 @@
+\UseCaseSection{06}{Kiểm chứng và xử lý báo cáo sai lệch}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Quản trị viên (Admin).\\\hline
+\textbf{Mục tiêu} & Xác minh phản ánh của thành viên và xử lý sai lệch có căn cứ bằng một phiên bản mới
+  của cùng tri thức.\\\hline
+\textbf{Kích hoạt} & Admin mở hàng đợi báo cáo và chọn báo cáo cần kiểm chứng hoặc khắc phục.\\\hline
+\textbf{Tiền điều kiện} & Admin có phiên hợp lệ và tài khoản \texttt{ACTIVE}. Báo cáo tồn tại và xác định được
+  tri thức cùng phiên bản bị phản ánh.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Giải quyết.} Báo cáo \texttt{RESOLVED} gắn với phiên bản khắc phục đã công bố
+  của cùng tri thức. Phiên bản mới là bản hiện hành tại thời điểm giải quyết. Lịch sử phiên bản được bảo toàn.\\
+ & \textbf{Từ chối hoặc thất bại.} Báo cáo bị từ chối có trạng thái \texttt{REJECTED} và lý do.
+  Khi thao tác thất bại, dữ liệu và trạng thái trước thao tác đó được bảo toàn.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Admin mở hàng đợi báo cáo. Hệ thống kiểm tra quyền và hiển thị danh sách.\\
+ & \textbf{2.} Admin chọn báo cáo \texttt{PENDING}. Hệ thống hiển thị nội dung báo cáo, minh chứng,
+  phiên bản bị phản ánh, phiên bản hiện hành, lịch sử thay đổi và các nguồn tương ứng.\\
+ & \textbf{3.} Admin tiếp nhận báo cáo. Hệ thống kiểm tra trạng thái, chuyển sang \texttt{IN\_REVIEW},
+  ghi người, thời điểm tiếp nhận và nhật ký.\\
+ & \textbf{4.} Admin đối chiếu minh chứng với nội dung và nguồn của các phiên bản.
+  Nếu phản ánh có căn cứ, Admin xác nhận chấp nhận. Sau khi kiểm tra quyền và trạng thái,
+  hệ thống ghi \texttt{ACCEPTED} và nhật ký.\\
+ & \textbf{5.} Admin soạn hoặc chỉnh sửa bản \texttt{DRAFT} dựa trên phiên bản hiện hành.
+  Admin ghi lý do sửa, đối chiếu lại dữ kiện và chọn nguồn đủ điều kiện công bố.
+  Hệ thống lưu bản nháp và liên kết nguồn sau khi kiểm tra dữ liệu.\\
+ & \textbf{6.} Admin yêu cầu công bố bản sửa. Hệ thống kiểm tra lại quyền, trạng thái báo cáo,
+  bản nháp thuộc cùng tri thức, phiên bản hiện hành dùng để biên soạn và điều kiện công bố.\\
+ & \textbf{7.} Trong cùng một giao dịch, hệ thống công bố bản sửa, đặt làm phiên bản hiện hành,
+  liên kết phiên bản khắc phục với báo cáo, ghi người và thời điểm giải quyết, đặt \texttt{RESOLVED}
+  và lưu nhật ký. Phiên bản bị phản ánh và các bản đã công bố được giữ nguyên.\\
+ & \textbf{8.} Hệ thống hiển thị kết quả xử lý kèm phiên bản khắc phục.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Tìm hoặc lọc báo cáo.} Tại bước 1, Admin tìm kiếm hoặc lọc theo
+  trạng thái và thời điểm gửi. Danh sách được cập nhật hoặc hiển thị thông báo rỗng.\\*
+ & \textbf{AF-02 -- Tiếp tục xử lý.} Tại bước 2, nếu báo cáo đang \texttt{IN\_REVIEW} thì tiếp tục
+  từ bước 4. Với báo cáo \texttt{ACCEPTED}, Admin xem lại phiên bản hiện hành rồi tiếp tục bước 5.\\*
+ & \textbf{AF-03 -- Từ chối báo cáo.} Tại bước 4, Admin xác định báo cáo thiếu căn cứ,
+  chọn từ chối và nhập lý do. Hệ thống kiểm tra quyền, trạng thái và lý do rồi ghi
+  \texttt{REJECTED}, lưu lý do và nhật ký.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên hoặc quyền không hợp lệ.} Tại bước 1 hoặc khi ghi dữ liệu,
+  hệ thống từ chối nếu phiên, vai trò hoặc trạng thái tài khoản không hợp lệ.\\
+ & \textbf{EF-02 -- Dữ liệu hoặc trạng thái đã thay đổi.} Nếu báo cáo đã được xử lý bởi thao tác khác,
+  bản đang công khai thay đổi sau khi soạn bản sửa hoặc tri thức đã được lưu trữ,
+  hệ thống chặn thao tác ghi tương ứng. Admin tải lại dữ liệu và đối chiếu trước khi tiếp tục.\\
+ & \textbf{EF-03 -- Dữ liệu chưa đạt điều kiện.} Tại bước 5 hoặc 6, hệ thống yêu cầu chỉnh nội dung
+  hoặc bổ sung nguồn. Bản nháp đã lưu và báo cáo \texttt{ACCEPTED} được giữ nguyên.
+  Tại AF-03, thiếu lý do thì báo cáo vẫn \texttt{IN\_REVIEW}.\\
+ & \textbf{EF-04 -- Lỗi truy xuất hoặc ghi dữ liệu.} Hệ thống thông báo và cho phép thử lại.
+  Nếu giao dịch ở bước 7 thất bại, hệ thống hoàn tác toàn bộ giao dịch, giữ phiên bản công khai
+  trước đó, bản \texttt{DRAFT} và báo cáo \texttt{ACCEPTED}.\\\hline
+\textbf{Yêu cầu liên quan} & FR-17, FR-21--FR-25, FR-31--FR-34. NFR-05, NFR-07, NFR-08, NFR-11, NFR-13.
+  BR-05, BR-08, BR-13--BR-21, BR-23.\\\hline
+\textbf{Phụ thuộc} & UC-04 tạo báo cáo và giữ phiên bản bị phản ánh. UC-07 dùng chung cơ chế quản lý
+  phiên bản và nguồn. UC-08 hiển thị trạng thái, lý do hoặc kết quả cho người gửi.
+  EERD tại Mục~\ref{sec:eerd} thể hiện hai liên kết riêng cho phiên bản bị phản ánh và phiên bản khắc phục.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{06}{Kiểm chứng và xử lý báo cáo sai lệch}

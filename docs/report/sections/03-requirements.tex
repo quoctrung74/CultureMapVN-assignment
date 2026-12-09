@@ -1,0 +1,431 @@
+% Nội dung yêu cầu và danh sách use case từ chuong3+erd_v2.pdf.
+\section{Phân tích và đặc tả yêu cầu}
+\label{sec:requirements}
+
+\subsection{Tác nhân và nhóm chức năng}
+CultureMap VN có ba tác nhân. Khách truy cập nội dung công khai. Thành viên đã đăng nhập
+có thể gửi đóng góp và báo cáo sai lệch. Quản trị viên chuẩn bị dữ liệu, kiểm chứng nguồn,
+xử lý yêu cầu và quản lý kho nội dung. Quyền kiểm chứng thuộc quản trị viên.
+
+
+\begin{longtable}{|L{28mm}|L{116mm}|}
+\caption{Tác nhân và trách nhiệm chính}\label{tab:actors}\\\hline
+\rowcolor{gray!15}\textbf{Tác nhân} & \textbf{Nhóm chức năng}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Tác nhân} & \textbf{Nhóm chức năng}\\\hline
+\endhead
+\endfoot
+Khách vãng lai (Guest) & Xem bản đồ, chọn hoặc tìm tỉnh/thành, duyệt danh mục, tìm kiếm và đọc tri thức cùng nguồn tham khảo.\\\hline
+Thành viên (Member) & Có quyền khám phá như khách vãng lai, tạo yêu cầu đóng góp tri thức mới, báo cáo thông tin sai hoặc lỗi thời và theo dõi yêu cầu đã gửi.\\\hline
+Quản trị viên (Admin) & Quản lý dữ liệu tri thức và nguồn ban đầu, phê duyệt hoặc từ chối đóng góp, xử lý báo cáo, quản lý phiên bản và nhật ký thay đổi.\\\hline
+\end{longtable}
+
+\ReportBlockHeading{Các bên liên quan}
+\begin{itemize}
+  \item Nhóm phát triển và vận hành xây dựng, triển khai và bảo trì hệ thống.
+  \item Đơn vị phát hành tài liệu tham khảo cung cấp nguồn dữ liệu được trích dẫn.
+\end{itemize}
+
+\subsection{Phạm vi chức năng được chọn để hiện thực}
+Nhóm chọn hiện thực hai nhóm chức năng chính gồm khám phá tri thức địa phương
+và đóng góp, báo cáo, kiểm chứng tri thức. Nội dung được tổ chức để người dùng
+tra cứu và truy nguyên nguồn. Quy trình kiểm chứng duy trì chất lượng trước
+và sau khi công bố.
+
+\subsubsection{Phạm vi địa lý và nội dung}
+Bản đồ Việt Nam hỗ trợ định hướng theo ba miền Bắc, Trung và Nam. Dữ liệu
+dự kiến bao phủ khoảng 3--5 tỉnh/thành đại diện ba miền. Địa phương chưa được
+hỗ trợ vẫn xuất hiện trên bản đồ nền ở trạng thái bất hoạt. Khi tra cứu địa
+phương ngoài phạm vi, người dùng được thông báo chưa hỗ trợ hoặc chưa có dữ liệu.
+
+Các nhóm nội dung dự kiến gồm ẩm thực và đặc sản, danh lam thắng cảnh và địa danh,
+lễ hội và sự kiện văn hóa, nghề và làng nghề truyền thống, văn hóa, phong tục và
+tập quán. Mỗi tri thức có một địa phương chính và một danh mục chính. Vị trí,
+lịch sử, thời gian tổ chức, hình ảnh và thuộc tính chuyên biệt được bổ sung
+tùy loại nội dung.
+
+Nhóm thực hiện chuẩn bị dữ liệu ban đầu từ tài liệu có xuất xứ rõ ràng.
+Quản trị viên xem xét nội dung do thành viên đóng góp trước khi bổ sung vào kho
+công khai.
+
+\subsubsection{Chức năng khám phá tri thức}
+Khách vãng lai và thành viên có thể khám phá nội dung mà không cần đăng nhập.
+\begin{enumerate}
+  \item Người dùng mở trang khám phá, xem bản đồ Việt Nam và các địa phương có dữ liệu.
+  \item Người dùng chọn tỉnh/thành trên bản đồ hoặc nhập tên vào ô tìm kiếm.
+  \item Hệ thống hiển thị các danh mục tri thức có dữ liệu tại địa phương đã chọn.
+  \item Người dùng chọn danh mục, xem danh sách tri thức và mở bài cần tìm hiểu.
+  \item Hệ thống hiển thị mô tả, thông tin chuyên biệt theo danh mục, hình ảnh,
+        vị trí nếu có, nguồn tham khảo và thời điểm cập nhật.
+\end{enumerate}
+Luồng khám phá chỉ hiển thị nội dung đã công bố.
+
+\subsubsection{Chức năng đóng góp và kiểm chứng tri thức}
+\ReportBlockHeading{Đóng góp tri thức mới}
+Thành viên đã đăng nhập gửi tỉnh/thành, danh mục, tiêu đề, nội dung,
+nguồn tham khảo và hình ảnh nếu có. Hệ thống xác thực dữ liệu và lưu yêu
+cầu chờ xử lý. Quản trị viên đối chiếu nguồn, xem xét mức độ phù hợp và
+kiểm tra trùng lặp. Khi phê duyệt, hệ thống tạo tri thức chính thức, phiên
+bản đầu tiên và các liên kết nguồn. Khi từ chối, hệ thống lưu lý do và
+phản hồi cho người gửi.
+
+\ReportBlockHeading{Báo cáo tri thức sai hoặc lỗi thời}
+Thành viên báo cáo trên trang chi tiết tri thức đã công bố, nêu sai lệch,
+minh chứng và đề xuất sửa nếu có. Báo cáo gắn với tri thức và phiên bản
+đang xem. Quản trị viên kiểm tra báo cáo, đối chiếu nguồn và lịch sử phiên
+bản. Nếu báo cáo có cơ sở, quản trị viên soạn phiên bản chỉnh sửa và công
+bố sau khi kiểm tra. Khi từ chối, quản trị viên ghi lý do. Việc gửi báo
+cáo không tự động sửa hoặc ẩn tri thức.
+
+\subsubsection{Chức năng ngoài phạm vi hiện thực bắt buộc}
+Đặt tour, đặt vé, thanh toán, chỉ đường, mạng xã hội, nhắn tin cá nhân và
+đánh giá sao cho địa điểm nằm ngoài phạm vi. Quyền công bố và sửa dữ liệu
+chính thức thuộc quản trị viên. Việc hiện thực lưu yêu thích, đề xuất cá
+nhân hóa, hỏi đáp RAG, fine-tuning và lập kế hoạch trải nghiệm được xem xét
+riêng theo phạm vi và nguồn lực của nhóm.
+
+\subsection{Yêu cầu chức năng (FR)}
+Mã FR liên kết hành vi của hệ thống với use case, thiết kế dữ liệu và ca kiểm thử.
+
+
+\ReportNeedSpace{48mm}
+\subsubsection{Khám phá tri thức}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Yêu cầu chức năng nhóm khám phá tri thức}\label{tab:chapter3-fr-1}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endhead
+\endfoot
+FR-01 & Hệ thống hiển thị bản đồ Việt Nam và phân biệt được tỉnh/thành đang hỗ trợ dữ liệu khám phá với tỉnh/thành chưa hỗ trợ bằng trạng thái hiển thị và tương tác.\\\hline
+FR-02 & Người dùng có thể chọn tỉnh/thành trực tiếp trên bản đồ để bắt đầu khám phá.\\\hline
+FR-03 & Người dùng có thể tìm tỉnh/thành theo tên, hỗ trợ tìm kiếm không dấu và hiển thị các kết quả phù hợp.\\\hline
+FR-04 & Sau khi chọn một tỉnh/thành có dữ liệu, hệ thống hiển thị các danh mục tri thức đang được công bố tại tỉnh/thành đó.\\\hline
+FR-05 & Hệ thống cho phép xem và lọc danh sách tri thức đang công bố theo tỉnh/thành và danh mục đã chọn.\\\hline
+FR-06 & Hệ thống cho phép tìm kiếm tri thức đã công bố theo tiêu đề hoặc từ khóa; có thể kết hợp với bộ lọc địa phương và danh mục.\\\hline
+FR-07 & Hệ thống hiển thị thông báo tương ứng khi địa phương chưa hỗ trợ, danh mục không có nội dung hoặc thao tác tìm kiếm không có kết quả.\\\hline
+FR-08 & Người dùng có thể xem chi tiết một tri thức gồm tiêu đề, tóm tắt, nội dung, thông tin đặc thù theo danh mục, hình ảnh, vị trí nếu có và thời điểm cập nhật.\\\hline
+FR-09 & Người dùng có thể xem thông tin nhận diện các nguồn hỗ trợ phiên bản tri thức đang đọc và mở URL đối với nguồn trực tuyến có đường dẫn được công bố.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Tài khoản, đóng góp và báo cáo tri thức}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Yêu cầu chức năng nhóm tài khoản, đóng góp và báo cáo}\label{tab:chapter3-fr-10}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endhead
+\endfoot
+FR-10 & Hệ thống hỗ trợ đăng ký tài khoản, đăng nhập, đăng xuất và xác thực phiên làm việc cho thành viên, quản trị viên.\\\hline
+FR-11 & Thành viên đã xác thực có thể tạo yêu cầu đóng góp với địa phương, danh mục, tiêu đề, nội dung và ít nhất một nguồn hoặc minh chứng.\\\hline
+FR-12 & Hệ thống cho phép đính kèm tối đa 5 ảnh JPEG/PNG/WebP, mỗi ảnh không quá 5 MB, kèm thông tin xuất xứ khi đóng góp; các giới hạn tương tự áp dụng cho ảnh minh chứng báo cáo.\\\hline
+FR-13 & Khi gửi đóng góp, hệ thống kiểm tra trường bắt buộc, nguồn/minh chứng và tệp đính kèm; dữ liệu sai phải trả thông báo cụ thể và giữ biểu mẫu để chỉnh sửa; dữ liệu hợp lệ tạo yêu cầu PENDING.\\\hline
+FR-14 & Thành viên đã xác thực có thể báo cáo thông tin sai hoặc lỗi thời của tri thức đã công bố, kèm loại sai lệch, mô tả và minh chứng; hệ thống ghi nhận mã tri thức và mã phiên bản thành viên đang xem.\\\hline
+FR-15 & Khi gửi báo cáo, hệ thống kiểm tra mô tả, minh chứng và đối tượng bị báo cáo; chỉ tạo báo cáo PENDING khi dữ liệu hợp lệ, nếu không thì trả lỗi.\\\hline
+FR-16 & Thành viên có thể xem danh sách đóng góp và báo cáo của chính mình, trạng thái xử lý, lý do từ chối và kết quả giải quyết (nếu có).\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Quản trị và kiểm chứng}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Yêu cầu chức năng nhóm quản trị và kiểm chứng}\label{tab:chapter3-fr-17}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endhead
+\endfoot
+FR-17 & Admin có thể xem, tìm kiếm, lọc hàng đợi đóng góp và báo cáo theo loại, trạng thái và thời điểm gửi.\\\hline
+FR-18 & Admin có thể xem chi tiết đóng góp, nguồn, minh chứng, ảnh và dữ liệu tri thức tương tự để đối chiếu và kiểm tra trùng lặp.\\\hline
+FR-19 & Admin có thể phê duyệt đóng góp đạt điều kiện xuất bản; hệ thống tạo tri thức chính thức, phiên bản đầu tiên, liên kết nguồn và cập nhật yêu cầu thành APPROVED.\\\hline
+FR-20 & Admin có thể từ chối đóng góp; hệ thống yêu cầu lý do, chuyển yêu cầu sang REJECTED và lưu thông tin phản hồi.\\\hline
+FR-21 & Admin có thể xem báo cáo sai lệch, minh chứng, phiên bản bị báo cáo, phiên bản đang công bố, lịch sử thay đổi và nguồn tham khảo.\\\hline
+FR-22 & Admin có thể xác nhận báo cáo có cơ sở; hệ thống chuyển báo cáo đang kiểm tra sang ACCEPTED nhưng chưa đánh dấu RESOLVED.\\\hline
+FR-23 & Admin có thể từ chối báo cáo không có cơ sở và bắt buộc ghi lý do từ chối.\\\hline
+FR-24 & Admin có thể soạn bản chỉnh sửa từ báo cáo đã chấp nhận, kiểm tra nguồn và công bố phiên bản mới; khi khắc phục hoàn tất, hệ thống cập nhật phiên bản hiện hành và chuyển báo cáo sang RESOLVED.\\\hline
+FR-25 & Hệ thống cho phép Admin xem lịch sử các phiên bản đã công bố, người thay đổi, thời điểm, lý do thay đổi và nguồn gắn với từng phiên bản.\\\hline
+FR-26 & Admin có thể tạo bản nháp tri thức chính thức từ dữ liệu do nhóm biên soạn.\\\hline
+FR-27 & Admin có thể chỉnh sửa bản nháp hoặc tạo bản chỉnh sửa mới cho tri thức đã công bố mà không ghi đè phiên bản đã xuất bản.\\\hline
+FR-28 & Admin có thể xuất bản tri thức/bản chỉnh sửa đạt điều kiện, hoặc chuyển tri thức đã công bố sang ARCHIVED.\\\hline
+FR-29 & Admin có thể tạo, cập nhật và liên kết nguồn tham khảo với nội dung/phiên bản tri thức trong kho dữ liệu.\\\hline
+FR-30 & Admin có thể vô hiệu hóa hoặc kích hoạt lại tài khoản thành viên; tài khoản bị vô hiệu hóa không thể thực hiện chức năng yêu cầu đăng nhập.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Phân quyền và quản lý trạng thái}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Yêu cầu chức năng nhóm phân quyền và tính nhất quán}\label{tab:chapter3-fr-31}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endhead
+\endfoot
+FR-31 & Hệ thống phải kiểm tra quyền của Guest, Member và Admin ở phía máy chủ trước khi cho phép truy cập hoặc thực hiện thao tác có yêu cầu xác thực.\\\hline
+FR-32 & Hệ thống phải kiểm tra trạng thái hiện hành và điều kiện nghiệp vụ trước mỗi chuyển trạng thái của đóng góp, báo cáo hoặc tri thức; từ chối chuyển trạng thái không hợp lệ.\\\hline
+FR-33 & Hệ thống phải thực hiện nhất quán các thay đổi liên quan khi phê duyệt, xuất bản và giải quyết báo cáo; nếu thao tác thất bại không được ghi nhận kết quả hoàn tất sai trạng thái.\\\hline
+FR-34 & Hệ thống ghi nhật ký các quyết định phê duyệt, từ chối, thay đổi phiên bản, xuất bản, lưu trữ và thay đổi trạng thái tài khoản, gồm người thực hiện, thời gian và đối tượng tác động.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Lưu tri thức yêu thích}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Yêu cầu chức năng nhóm lưu tri thức yêu thích}\label{tab:chapter3-fr-35}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung yêu cầu}\\\hline
+\endhead
+\endfoot
+FR-35 & Thành viên đã xác thực có thể lưu hoặc bỏ lưu tri thức trong danh sách tri thức đã lưu của mình.\\\hline
+FR-36 & Thành viên có thể xem danh sách tri thức đã lưu và truy cập phiên bản công khai hiện hành của tri thức tương ứng.\\\hline
+FR-37 & Hệ thống thông báo khi tri thức đã lưu không còn công khai và không cung cấp nội dung bị ẩn.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{65mm}
+\subsection{Quy tắc nghiệp vụ (BR)}
+BR xác định điều kiện hệ thống phải bảo đảm trong mỗi nghiệp vụ.
+
+
+\subsubsection{Truy cập và khám phá}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Quy tắc nghiệp vụ truy cập và khám phá}\label{tab:chapter3-br-1}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endhead
+\endfoot
+BR-01 & Khách vãng lai, thành viên có thể khám phá nội dung công khai mà không bắt buộc đăng nhập.\\\hline
+BR-02 & Chỉ tri thức ở trạng thái PUBLISHED và có một phiên bản công khai hợp lệ mới được trả về qua các chức năng khám phá.\\\hline
+BR-03 & Mỗi tri thức phải gắn với đúng một địa phương chính và một danh mục chính để phân loại, tìm kiếm và điều hướng.\\\hline
+BR-04 & Địa phương chưa được cấu hình hỗ trợ không được hiển thị nội dung chưa kiểm chứng như tri thức chính thức.\\\hline
+BR-05 & Nguồn tham khảo phải có thông tin nhận diện đủ để đối chiếu. Nếu là nguồn trực tuyến, URL phải đúng định dạng HTTP/HTTPS và được Admin đối chiếu khả năng truy cập cùng nội dung trước khi dùng để công bố; nguồn in không bắt buộc có URL.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Đóng góp và kiểm chứng}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Quy tắc nghiệp vụ đóng góp và kiểm chứng}\label{tab:chapter3-br-6}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endhead
+\endfoot
+BR-06 & Chỉ thành viên đã đăng nhập với tài khoản ACTIVE được gửi đóng góp hoặc báo cáo; tài khoản DISABLED không được thực hiện các chức năng này.\\\hline
+BR-07 & Yêu cầu đóng góp được tiếp nhận khi có địa phương, danh mục, tiêu đề, nội dung và ít nhất một nguồn hoặc minh chứng có thể xem xét.\\\hline
+BR-08 & Để xuất bản, Admin phải xác định được nguồn đủ độ tin cậy hỗ trợ các dữ kiện quan trọng; việc đủ điều kiện gửi yêu cầu chưa đồng nghĩa đủ điều kiện công bố.\\\hline
+BR-09 & Yêu cầu do thành viên gửi không được tự động chuyển thành tri thức chính thức công khai.\\\hline
+BR-10 & Đóng góp bị từ chối phải lưu lý do; yêu cầu REJECTED không được tạo tri thức công khai.\\\hline
+BR-11 & Khi phê duyệt, tạo KnowledgeItem, phiên bản đầu tiên, liên kết nguồn, công bố và ghi trạng thái APPROVED phải thành công đồng thời hoặc cùng thất bại.\\\hline
+BR-12 & Admin phải đối chiếu nguồn, kiểm tra dữ liệu bắt buộc và rà soát khả năng trùng lặp trước khi phê duyệt đóng góp.\\\hline
+BR-13 & Báo cáo phải chỉ ra tri thức và phiên bản thành viên đang phản ánh, nêu vấn đề và cung cấp ít nhất một minh chứng có thể đối chiếu.\\\hline
+BR-14 & Việc gửi báo cáo không được tự động sửa, ẩn hoặc thay đổi trạng thái công khai của tri thức.\\\hline
+BR-15 & Nội dung một phiên bản đã xuất bản không được ghi đè; khi sửa bài công khai phải tạo phiên bản mới và bảo toàn phiên bản cũ cùng nguồn của nó.\\\hline
+BR-16 & Báo cáo ACCEPTED chỉ chuyển RESOLVED sau khi biện pháp khắc phục hoàn tất; trong phạm vi này, việc khắc phục bằng cập nhật nội dung phải gắn với một phiên bản mới đã công bố.\\\hline
+BR-17 & Từ chối báo cáo bắt buộc có lý do để người gửi có thể tra cứu kết quả.\\\hline
+BR-18 & Chỉ Admin được quyền phê duyệt, từ chối kiểm chứng, công bố, lưu trữ và thay đổi nội dung chính thức.\\\hline
+BR-19 & Mọi quyết định kiểm chứng, xuất bản, lưu trữ và thay đổi quyền truy cập quan trọng phải truy vết được người thực hiện và thời điểm.\\\hline
+BR-20 & Mỗi phiên bản đã công bố phải truy nguyên được nội dung và nguồn tham khảo tại đúng thời điểm phiên bản đó được công bố.\\\hline
+BR-21 & Chỉ chấp nhận các chuyển trạng thái được liệt kê tại Mục~\ref{sec:chapter3-lifecycle}; trạng thái kết thúc không được mở lại bằng thao tác duyệt thông thường.\\\hline
+BR-22 & Tài khoản mới được kích hoạt theo chính sách xác thực của hệ thống; Admin có thể chuyển ACTIVE sang DISABLED và ngược lại, và các yêu cầu có đặc quyền luôn phải kiểm tra trạng thái tài khoản.\\\hline
+BR-23 & Tệp ảnh được tiếp nhận chỉ khi đúng định dạng và trong giới hạn đã công bố; mỗi tệp phải có thông tin xuất xứ trước khi được dùng trong nội dung công khai.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Lưu tri thức yêu thích}
+
+\begin{longtable}{|L{20mm}|L{124mm}|}
+\caption{Quy tắc nghiệp vụ lưu tri thức yêu thích}\label{tab:chapter3-br-24}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Nội dung quy tắc}\\\hline
+\endhead
+\endfoot
+BR-24 & Chỉ thành viên đã xác thực có tài khoản ACTIVE được lưu, bỏ lưu và xem danh sách tri thức đã lưu của chính mình.\\\hline
+BR-25 & Mỗi cặp thành viên – tri thức chỉ tồn tại tối đa một liên kết lưu. Chỉ tri thức đáp ứng điều kiện công khai mới được lưu mới.\\\hline
+BR-26 & Thành viên lưu định danh tri thức, không lưu phiên bản cụ thể.\\\hline
+BR-27 & Khi tri thức không còn công khai, liên kết lưu được bảo toàn nhưng thành viên không được truy cập nội dung bị ẩn.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{48mm}
+\subsubsection{Vòng đời trạng thái}
+\label{sec:chapter3-lifecycle}
+Yêu cầu đóng góp, báo cáo sai lệch và tri thức có vòng đời riêng. Phiên bản được quản lý
+riêng với tri thức. Một bài đang công khai có thể có bản sửa ở trạng thái DRAFT.
+
+
+\begin{longtable}{|L{24mm}|L{30mm}|L{85mm}|}
+\caption{Trạng thái đóng góp, báo cáo, tri thức và phiên bản}\label{tab:chapter3-status}\\\hline
+\rowcolor{gray!15}\textbf{Đối tượng} & \textbf{Trạng thái} & \textbf{Ý nghĩa}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Đối tượng} & \textbf{Trạng thái} & \textbf{Ý nghĩa}\\\hline
+\endhead
+\endfoot
+Đóng góp & PENDING & Đã tiếp nhận và đang chờ kiểm tra.\\\hline
+Đóng góp & IN\_REVIEW & Admin đang kiểm tra.\\\hline
+Đóng góp & APPROVED & Đã phê duyệt và tạo tri thức công khai.\\\hline
+Đóng góp & REJECTED & Đã từ chối và có lý do.\\\hline
+Báo cáo & PENDING & Đã gửi và đang chờ xem xét.\\\hline
+Báo cáo & IN\_REVIEW & Admin đang kiểm tra minh chứng.\\\hline
+Báo cáo & ACCEPTED & Báo cáo có cơ sở. Việc khắc phục đang được xử lý.\\\hline
+Báo cáo & RESOLVED & Đã hoàn tất biện pháp khắc phục.\\\hline
+Báo cáo & REJECTED & Đã từ chối và có lý do.\\\hline
+Tri thức & DRAFT & Chưa công bố.\\\hline
+Tri thức & PUBLISHED & Có phiên bản hiện hành được công bố.\\\hline
+Tri thức & ARCHIVED & Đã lưu trữ và ẩn khỏi tra cứu công khai.\\\hline
+Phiên bản & DRAFT & Đang biên soạn.\\\hline
+Phiên bản & PUBLISHED & Đã công bố. Nội dung của phiên bản được giữ cố định.\\\hline
+\end{longtable}
+
+\begin{longtable}{|L{23mm}|L{56mm}|L{60mm}|}
+\caption{Chuyển trạng thái hợp lệ và điều kiện}\label{tab:chapter3-transitions}\\\hline
+\rowcolor{gray!15}\textbf{Đối tượng} & \textbf{Chuyển trạng thái} & \textbf{Điều kiện}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Đối tượng} & \textbf{Chuyển trạng thái} & \textbf{Điều kiện}\\\hline
+\endhead
+\endfoot
+Đóng góp & PENDING $\to$ IN\_REVIEW & Admin tiếp nhận yêu cầu.\\\hline
+Đóng góp & IN\_REVIEW $\to$ APPROVED & Đối chiếu đạt. Tạo tri thức và công bố thành công trong giao dịch.\\\hline
+Đóng góp & IN\_REVIEW $\to$ REJECTED & Admin ghi lý do từ chối.\\\hline
+Báo cáo & PENDING $\to$ IN\_REVIEW & Admin tiếp nhận báo cáo.\\\hline
+Báo cáo & IN\_REVIEW $\to$ ACCEPTED & Minh chứng có cơ sở và admin xác nhận.\\\hline
+Báo cáo & IN\_REVIEW $\to$ REJECTED & Admin ghi lý do từ chối.\\\hline
+Báo cáo & ACCEPTED $\to$ RESOLVED & Đã hoàn tất khắc phục và công bố phiên bản thay thế.\\\hline
+Tri thức & DRAFT $\to$ PUBLISHED & Admin kiểm tra và công bố lần đầu.\\\hline
+Tri thức & PUBLISHED $\to$ ARCHIVED & Admin lưu trữ bài.\\\hline
+Phiên bản & DRAFT $\to$ PUBLISHED & Admin công bố và cập nhật phiên bản hiện hành.\\\hline
+\end{longtable}
+
+Đóng góp và báo cáo ở trạng thái PENDING phải qua kiểm chứng trước khi được phê
+duyệt hoặc giải quyết. Luồng thông thường không mở lại yêu cầu REJECTED và không
+chuyển báo cáo RESOLVED về ACCEPTED. Phiên bản đã công bố được giữ nguyên.
+Báo cáo ACCEPTED chỉ chuyển sang RESOLVED khi đã hoàn tất khắc phục.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=100mm,keepaspectratio]{assets/chapter3/state-submission.png}
+    \caption{Sơ đồ trạng thái đóng góp}\label{fig:chapter3-submission}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=100mm,keepaspectratio]{assets/chapter3/state-report.png}
+    \caption{Sơ đồ trạng thái báo cáo}\label{fig:chapter3-report}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=73mm,keepaspectratio]{assets/chapter3/state-knowledge.png}
+    \caption{Sơ đồ trạng thái tri thức}\label{fig:chapter3-knowledge}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[width=\linewidth,height=73mm,keepaspectratio]{assets/chapter3/state-revision.png}
+    \caption{Sơ đồ trạng thái phiên bản tri thức}\label{fig:chapter3-revision}
+  \end{minipage}
+\end{figure}
+
+\subsection{Yêu cầu phi chức năng (NFR)}
+Các ngưỡng là mục tiêu thiết kế đề xuất để nhóm xác nhận. Khi kiểm thử, ghi rõ máy chủ,
+trình duyệt, kết nối mạng, quy mô dữ liệu và tải đồng thời.
+
+
+\begin{longtable}{|L{18mm}|L{27mm}|L{94mm}|}
+\caption{Yêu cầu phi chức năng}\label{tab:chapter3-nfr}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Thuộc tính} & \textbf{Yêu cầu và cách kiểm chứng}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Thuộc tính} & \textbf{Yêu cầu và cách kiểm chứng}\\\hline
+\endhead
+\endfoot
+NFR-01 & Hiệu năng API & p95 thời gian phản hồi API tìm kiếm, danh sách và chi tiết không vượt quá 2 giây trong bài đo với 20 yêu cầu đồng thời; công bố quy mô dữ liệu và môi trường đo.\\\hline
+NFR-02 & Hiệu năng giao diện & p95 thời gian từ khi mở trang khám phá đến khi bản đồ sẵn sàng chọn địa phương không vượt quá 3 giây trong môi trường thiết bị và mạng kiểm thử được công bố.\\\hline
+NFR-03 & Dễ sử dụng & Từ trang bản đồ đã sẵn sàng, người dùng có thể mở chi tiết tri thức trong tối đa 3 thao tác chọn: địa phương, danh mục và tri thức; không bắt buộc đăng nhập.\\\hline
+NFR-04 & An toàn xác thực & Mật khẩu phải được băm bằng thuật toán dành cho mật khẩu; không lưu mật khẩu nguyên văn.\\\hline
+NFR-05 & Bảo vệ phân quyền & Mọi API có đặc quyền được kiểm tra quyền và trạng thái tài khoản ở backend; Member không thể gọi API phê duyệt hoặc xuất bản.\\\hline
+NFR-06 & An toàn đầu vào & Hệ thống kiểm tra và xử lý đầu vào chống XSS, SQL injection, tệp không hợp lệ; giới hạn tối đa 5 ảnh, 5 MB/ảnh và không quá 5 lần gửi đóng góp/báo cáo mỗi tài khoản trong 60 phút.\\\hline
+NFR-07 & Toàn vẹn dữ liệu & Các thao tác phê duyệt, xuất bản và giải quyết báo cáo không để dữ liệu nửa chừng khi lỗi; kiểm thử rollback giao dịch và trường hợp thao tác đồng thời.\\\hline
+NFR-08 & Truy vết & Có thể tra cứu lịch sử phiên bản, nguồn và nhật ký quyết định kiểm chứng, bao gồm thông tin người xử lý và thời điểm.\\\hline
+NFR-09 & Bảo trì & Mã nguồn phân chia module có trách nhiệm rõ ràng; kiểm tra quyền và quy tắc nghiệp vụ thực thi tại backend, không chỉ ở giao diện.\\\hline
+NFR-10 & Mở rộng dữ liệu & Bổ sung tỉnh/thành, danh mục và tri thức mới bằng dữ liệu cấu hình mà không yêu cầu thay đổi cấu trúc cốt lõi của CSDL.\\\hline
+NFR-11 & Chất lượng nội dung & Mọi tri thức PUBLISHED phải đáp ứng checklist dữ liệu bắt buộc và có nguồn tham khảo; hình ảnh công khai có thông tin xuất xứ/quyền sử dụng.\\\hline
+NFR-12 & Tính sẵn sàng & Nếu triển khai dịch vụ trực tuyến có giám sát, đặt mục tiêu tỷ lệ sẵn sàng ít nhất 99\% trong 7 ngày liên tục (không tính bảo trì đã thông báo); chỉ nghiệm thu khi có số liệu đo.\\\hline
+NFR-13 & Độ tin cậy & Thao tác lặp hoặc đồng thời trên một yêu cầu không tạo nhiều tri thức hoặc phiên bản trùng; giao dịch thất bại không được ghi nhận đã hoàn tất.\\\hline
+NFR-14 & Quyền riêng tư & Member chỉ xem được các yêu cầu riêng của mình; chứng cứ chưa công khai và dữ liệu tài khoản không lộ qua API công khai hoặc nhật ký; kiểm thử truy cập chéo tài khoản.\\\hline
+\end{longtable}
+
+\ReportNeedSpace{50mm}
+\subsection{Use case và đặc tả luồng chính}
+\label{sec:usecases}
+\subsubsection{Danh sách use case và sơ đồ tổng quan}
+
+\begin{longtable}{|L{17mm}|L{64mm}|L{30mm}|L{23mm}|}
+\caption{Danh sách use case}\label{tab:chapter3-usecases}\\\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Use case} & \textbf{Tác nhân} & \textbf{FR liên quan}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Mã} & \textbf{Use case} & \textbf{Tác nhân} & \textbf{FR liên quan}\\\hline
+\endhead
+\endfoot
+\hline
+\endlastfoot
+UC-01 & Tìm kiếm và khám phá tri thức theo địa phương, danh mục & Guest, Member & 01--05, 07\\\hline
+UC-02 & Xem chi tiết tri thức và nguồn tham khảo & Guest, Member & 08--09\\\hline
+UC-03 & Gửi yêu cầu đóng góp tri thức mới & Member & 11--13\\\hline
+UC-04 & Báo cáo tri thức sai hoặc lỗi thời & Member & 12, 14--15\\\hline
+UC-05 & Kiểm chứng và xử lý đóng góp tri thức mới & Admin & 17--20, 32--34\\\hline
+UC-06 & Kiểm chứng và xử lý báo cáo sai lệch & Admin & 17, 21--25, 32--34\\\hline
+UC-07 & Quản lý kho tri thức và nguồn tham khảo & Admin & 25--29, 32--34\\\hline
+UC-08 & Theo dõi trạng thái và kết quả yêu cầu đã gửi & Member & 16\\\hline
+UC-09 & Quản lý trạng thái tài khoản thành viên & Admin & 30, 34\\\hline
+UC-10 & Lưu tri thức yêu thích & Member & 35, 36, 37\\
+\end{longtable}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.61\linewidth}\centering
+    \includegraphics[width=\linewidth,height=155mm,keepaspectratio]{diagrams/output/chapter3-usecases.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\linewidth}\centering
+    \includegraphics[width=\linewidth,height=129mm,keepaspectratio]{diagrams/output/chapter3-usecases-admin.pdf}
+  \end{minipage}
+  \caption{Sơ đồ tổng quan các use case CultureMap VN}
+  \label{fig:chapter3-usecase}
+\end{figure}
+
+\input{sections/03-uc01}
+
+\input{sections/03-uc02}
+
+\input{sections/03-uc03}
+
+\input{sections/03-uc04}
+
+\input{sections/03-uc05}
+
+\input{sections/03-uc06}
+
+\input{sections/03-uc07}
+
+\input{sections/03-uc08}
+
+\input{sections/03-uc09}
+
+\input{sections/03-uc10}

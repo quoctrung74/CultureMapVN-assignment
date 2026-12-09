@@ -1,0 +1,298 @@
+\section{Thiết kế hệ thống}
+\label{sec:design}
+
+\subsection{Kiến trúc và biện luận lựa chọn}
+
+\subsection{Công nghệ và design pattern}
+
+\subsection{Thiết kế cơ sở dữ liệu}
+\label{sec:database-design}
+\subsubsection{Mục tiêu và nguyên tắc thiết kế}
+Nhóm sử dụng PostgreSQL làm hệ quản trị cơ sở dữ liệu quan hệ. Hệ thống
+CultureMap VN cần lưu trữ dữ liệu phục vụ việc khám phá tri thức văn hóa theo
+địa phương, tiếp nhận đóng góp, xử lý báo cáo sai lệch và quản lý nội dung đã
+được kiểm chứng. Dữ liệu phải cho phép xác định nguồn gốc nội dung, người thực
+hiện các thao tác nghiệp vụ và lịch sử thay đổi qua từng phiên bản.
+
+Các yêu cầu dưới đây được mô tả ở mức khái niệm, làm cơ sở xác định thực thể,
+thuộc tính, mối liên kết và ràng buộc cho sơ đồ E-ERD. Các đối tượng được chia
+thành sáu nhóm chức năng.
+
+\subsubsection{Mô tả yêu cầu lưu trữ dữ liệu}
+
+\ReportBlockHeading{1. Nhóm tài khoản và vai trò người dùng}
+Hệ thống lưu thông tin Người dùng gồm email, tên tài khoản, họ tên, mật khẩu
+băm, thời điểm tạo và trạng thái tài khoản. Email là thuộc tính định danh của
+Người dùng trong sơ đồ hiện tại. Họ tên là thuộc tính tổng hợp gồm họ, tên
+giữa và tên. Trạng thái tài khoản cho biết tài khoản đang hoạt động hay đã bị
+vô hiệu hóa; việc vô hiệu hóa không làm mất các dữ liệu nghiệp vụ đã phát
+sinh.
+
+Người dùng được chuyên biệt hóa thành hai kiểu con: thành viên và quản trị
+viên. Phép chuyên biệt hóa có tính loại trừ và toàn phần: mỗi tài khoản phải
+thuộc đúng một trong hai kiểu con, không đồng thời là thành viên và quản trị
+viên. Hai kiểu con kế thừa thông tin chung của người dùng. Đối với quản trị
+viên, hệ thống cần lưu thêm thời điểm được cấp quyền quản trị.
+
+Thành viên có thể gửi đóng góp, báo cáo thông tin sai lệch, theo dõi kết quả
+xử lý và lưu tri thức. Quản trị viên có trách nhiệm kiểm chứng, biên soạn,
+công bố, lưu trữ nội dung và quản lý trạng thái tài khoản thành viên. Khách
+vãng lai được truy cập nội dung công khai nhưng không cần được lưu như một
+thực thể tài khoản.
+
+Các yêu cầu liên kết và ràng buộc gồm:
+
+\begin{itemize}
+  \item Một thành viên có thể gửi nhiều đóng góp và nhiều báo cáo; mỗi yêu cầu
+        phải xác định đúng một thành viên gửi.
+  \item Một quản trị viên có thể tiếp nhận và xử lý nhiều yêu cầu.
+  \item Tài khoản bị vô hiệu hóa không được thực hiện các chức năng yêu cầu xác
+        thực.
+  \item Thông tin tài khoản và lịch sử hoạt động phải được bảo toàn để truy vết
+        người gửi, người kiểm chứng và người công bố nội dung.
+\end{itemize}
+
+\ReportBlockHeading{2. Nhóm địa phương và danh mục tri thức}
+Địa phương lưu mã địa phương, tên địa phương, miền và trạng thái hỗ trợ dữ
+liệu. Thông tin này phục vụ điều hướng trên bản đồ và lọc nội dung. Trạng thái
+hỗ trợ cho biết địa phương đã được cấu hình để phục vụ chức năng khám phá.
+Việc một địa phương hiện có bài để xem được xác định từ dữ liệu tri thức đang
+công khai.
+
+Danh mục địa phương phải thống nhất với lớp bản đồ tại mốc địa giới đã chọn.
+Tên địa phương xuất hiện trong tài liệu lịch sử cần được giữ trong bối cảnh
+nội dung, không mặc định đồng nhất với tên đơn vị hành chính hiện hành.
+
+Hệ thống cần lưu trữ danh mục tri thức. Danh mục tri thức lưu mã danh mục, tên
+danh mục, mô tả phạm vi, thứ tự hiển thị và trạng thái sử dụng. Các danh mục
+phân nhóm nội dung, chẳng hạn ẩm thực, lễ hội, danh lam thắng cảnh và văn hóa
+con người.
+
+Các yêu cầu liên kết và ràng buộc gồm:
+
+\begin{itemize}
+  \item Một địa phương có thể gắn với nhiều phiên bản tri thức và nhiều yêu cầu
+        đóng góp.
+  \item Một danh mục có thể phân loại nhiều phiên bản tri thức và nhiều yêu cầu
+        đóng góp.
+  \item Mỗi phiên bản tri thức và mỗi yêu cầu đóng góp phải xác định đúng một
+        địa phương chính và một danh mục tri thức chính.
+  \item Danh mục có nội dung tại một địa phương được xác định từ các tri thức
+        đang công khai, không mặc định mọi địa phương đều có đầy đủ danh mục.
+\end{itemize}
+
+\ReportBlockHeading{3. Nhóm tri thức và phiên bản tri thức}
+Hệ thống cần phân biệt tri thức với phiên bản tri thức.
+
+Tri thức đại diện cho một đối tượng nội dung có định danh ổn định, chẳng hạn
+“Cháo ấu tẩu” hoặc “Nhã nhạc cung đình Huế”. Thông tin cần lưu bao gồm mã tri
+thức, tên đường dẫn truy cập (slug), trạng thái, thời điểm lưu trữ (nếu có) và
+phiên bản hiện hành. Nếu tri thức được hình thành từ một đóng góp đã duyệt, hệ
+thống phải lưu được mối liên hệ với đóng góp đó.
+
+Phiên bản tri thức mô tả nội dung cụ thể tại một lần biên soạn hoặc công bố.
+Mỗi phiên bản cần lưu số phiên bản duy nhất, tiêu đề, tóm tắt, nội dung, lý do
+tạo/thay đổi và trạng thái. Hệ thống ghi nhận quản trị viên biên soạn và thời
+điểm biên soạn. Khi phiên bản được công bố, hệ thống ghi nhận thêm quản trị
+viên công bố và thời điểm công bố.
+
+Các thông tin riêng theo loại nội dung cũng cần được lưu, chẳng hạn:
+
+\begin{itemize}
+  \item Đối với ẩm thực: nguyên liệu, cách chế biến và bối cảnh sử dụng.
+  \item Đối với lễ hội: thời gian tổ chức, loại lịch và các nghi lễ.
+  \item Đối với nghề hoặc làng nghề: nguyên liệu, kỹ thuật và sản phẩm đặc
+        trưng.
+  \item Đối với địa danh, di tích: bối cảnh lịch sử và thông tin nhận diện liên
+        quan.
+\end{itemize}
+Các yêu cầu liên kết và ràng buộc gồm:
+
+\begin{itemize}
+  \item Mỗi tri thức có thể có nhiều phiên bản nhưng chỉ có tối đa một phiên bản
+        hiện hành; mỗi phiên bản thuộc đúng một tri thức.
+  \item Số phiên bản không được trùng trong cùng một tri thức.
+  \item Tri thức đang công khai phải có đúng một phiên bản hiện hành đã công bố
+        và thuộc chính tri thức đó.
+  \item Một tri thức đang công khai có thể đồng thời có phiên bản nháp mới đang
+        biên soạn; bản nháp không thay thế nội dung công khai trước khi được
+        công bố.
+  \item Phiên bản đã công bố không được sửa đè. Việc chỉnh sửa phải tạo phiên
+        bản mới và giữ nguyên nội dung, nguồn, hình ảnh của phiên bản cũ.
+  \item Địa phương và danh mục được ghi nhận theo phiên bản để bảo toàn lịch sử
+        khi việc phân loại thay đổi.
+  \item Khi tri thức được đưa vào trạng thái lưu trữ, hệ thống giữ lịch sử các
+        phiên bản và ngừng hiển thị bài trong chức năng khám phá công khai.
+\end{itemize}
+Tri thức có các trạng thái nháp, công khai và lưu trữ. Phiên bản tri thức có
+các trạng thái nháp và đã công bố.
+
+
+\ReportBlockHeading{4. Tư liệu}
+Tư liệu là thực thể dùng chung cho các tài liệu, liên kết, hình ảnh, video
+hoặc nội dung hỗ trợ khác. Hệ thống lưu mã tư liệu, loại, tiêu đề, mô tả, tác
+giả hoặc đơn vị phát hành, ngày phát hành, ngày truy cập, URL, vị trí đối
+chiếu, định dạng và dung lượng. Các thông tin được điền tùy theo loại tư liệu.
+Chẳng hạn, tư liệu trực tuyến cần đường dẫn truy cập, còn dung lượng áp dụng
+cho tư liệu dạng tệp.
+
+Tư liệu có thể được thành viên đính kèm vào bài đóng góp hoặc báo cáo. Quản
+trị viên cũng có thể bổ sung tư liệu trực tiếp, kèm thời điểm bổ sung. Một tư
+liệu có thể xuất hiện trong nhiều yêu cầu hoặc được sử dụng cho nhiều phiên
+bản. Việc thành viên đính kèm tư liệu mới chỉ ghi nhận minh chứng đã gửi. Để
+tư liệu xuất hiện trong bài công khai, quản trị viên phải lựa chọn và liên kết
+tư liệu đó với phiên bản. Các tư liệu đã chọn được trình bày chung trong mục
+Tư liệu tham khảo.
+
+Một tư liệu có thể hỗ trợ nhiều phiên bản tri thức và một phiên bản có thể sử
+dụng nhiều tư liệu.
+
+
+\ReportBlockHeading{5. Nhóm đóng góp, báo cáo và lưu tri thức yêu thích}
+Hệ thống cần lưu riêng yêu cầu đóng góp tri thức mới và báo cáo sai lệch vì
+hai đối tượng có mục đích, đối tượng tác động và kết quả xử lý khác nhau.
+
+
+\ReportBlockHeading{Bài đóng góp}
+Hệ thống lưu Bài đóng góp để tiếp nhận đề xuất bổ sung tri thức mới. Mỗi bài
+có mã đóng góp, tiêu đề, nội dung đề xuất, trạng thái xử lý và lý do từ chối
+nếu có.
+
+Các yêu cầu đối với đóng góp gồm:
+
+\begin{itemize}
+  \item Một thành viên có thể gửi nhiều bài đóng góp.
+  \item Mỗi đóng góp thuộc đúng một thành viên gửi và xác định được thời điểm
+        gửi.
+  \item Mỗi bài đóng góp đã gửi phải đính kèm ít nhất một tư liệu để quản trị
+        viên đối chiếu.
+  \item Một đóng góp có thể chưa có người phụ trách; khi được tiếp nhận phải xác
+        định được quản trị viên phụ trách.
+  \item Trạng thái đóng góp gồm chờ xử lý, đang kiểm tra, đã phê duyệt và bị từ
+        chối.
+  \item Đóng góp đã phê duyệt ghi nhận lại đúng một tri thức; đóng góp chưa
+        duyệt hoặc bị từ chối không tạo tri thức công khai.
+  \item Một tri thức có thể xuất phát từ một đóng góp đã duyệt hoặc do quản trị
+        viên chủ động biên soạn.
+  \item Nội dung thành viên gửi phải được giữ để đối chiếu, không bị thay thế
+        bởi nội dung chính thức do quản trị viên biên soạn.
+\end{itemize}
+Trạng thái hiện tại được lưu trên bài đóng góp. Các sự kiện gửi, tiếp nhận,
+phê duyệt hoặc từ chối được ghi riêng trong nhật ký nghiệp vụ để truy ra từng
+lần xử lý.
+
+
+\ReportBlockHeading{Bài báo cáo}
+Mỗi báo cáo có mã báo cáo, loại sai lệch, mô tả vấn đề, đề xuất sửa nếu có,
+trạng thái xử lý và lý do từ chối nếu có. Hệ thống cần lưu người và thời điểm
+giải quyết bài báo cáo; đồng thời lưu lý do và kết quả xử lý tương ứng.
+
+Các yêu cầu đối với báo cáo gồm:
+
+\begin{itemize}
+  \item Mỗi báo cáo xác định đúng một thành viên gửi, thời điểm gửi và ít nhất
+        một tư liệu minh chứng.
+  \item Mỗi báo cáo chỉ ra đúng một tri thức và một phiên bản thuộc tri thức mà
+        thành viên phản ánh.
+  \item Một tri thức hoặc một phiên bản có thể nhận nhiều báo cáo.
+  \item Trạng thái báo cáo gồm chờ xử lý, đang kiểm tra, được chấp nhận, đã giải
+        quyết và bị từ chối.
+  \item Chấp nhận báo cáo chỉ xác nhận phản ánh có cơ sở, chưa đồng nghĩa đã
+        khắc phục.
+  \item Báo cáo đã giải quyết phải gắn với một phiên bản khắc phục mới đã được
+        công bố của cùng tri thức.
+  \item Một phiên bản mới có thể đồng thời khắc phục nhiều báo cáo.
+  \item Việc gửi báo cáo không tự động sửa, ẩn hoặc thay đổi trạng thái công
+        khai của tri thức.
+  \item Từ chối báo cáo bắt buộc phải có lý do.
+\end{itemize}
+Minh chứng do thành viên cung cấp chưa mặc định là nguồn đáng tin cậy hoặc tài
+nguyên được phép công bố. Quản trị viên phải kiểm tra trước khi lựa chọn sử
+dụng trong nội dung chính thức.
+
+
+\ReportBlockHeading{Lưu tri thức yêu thích}
+Hệ thống cần lưu mối liên kết lưu tri thức giữa thành viên và tri thức để hỗ
+trợ đọc lại. Một thành viên có thể lưu nhiều tri thức; một tri thức có thể
+được nhiều thành viên lưu. Mỗi cặp thành viên–tri thức chỉ có một liên kết
+lưu, kèm thời điểm lưu.
+
+Việc lưu gắn với tri thức có định danh ổn định, không gắn cố định với một
+phiên bản. Khi mở lại, người dùng được xem phiên bản công khai hiện hành. Nếu
+tri thức đã được lưu trữ, hệ thống có thể giữ liên kết lưu nhưng phải thông
+báo nội dung không còn công khai và không làm lộ nội dung bị ẩn.
+
+
+\ReportBlockHeading{6. Nhật ký nghiệp vụ}
+Hệ thống sử dụng một \texttt{AuditLog} để lưu các sự kiện nghiệp vụ của thành viên,
+quản trị viên và hệ thống. Các sự kiện cần ghi nhận gồm tạo tài khoản, cấp
+quyền quản trị, thay đổi trạng thái tài khoản, gửi và tiếp nhận yêu cầu,
+chuyển trạng thái xử lý, khởi tạo tri thức, biên soạn hoặc công bố phiên bản
+và thay đổi tư liệu. Mỗi dòng nhật ký ghi một sự kiện trên một đối tượng
+chính.
+
+Mỗi sự kiện nhật ký cần có mã nhật ký, nguồn phát sinh, loại hành động, thời
+điểm xảy ra, đối tượng bị tác động, trạng thái trước và sau nếu có, cùng ghi
+chú hoặc lý do. Đối tượng bị tác động phải xác định được loại đối tượng và
+định danh cụ thể. Ví dụ, nhật ký gửi đóng góp có thể ghi đối tượng là bài
+CT01. Nhật ký công bố phiên bản có thể ghi đối tượng là phiên bản số 1 của tri
+thức K002.
+
+Khi nguồn phát sinh là \texttt{USER}, nhật ký xác định đúng một người thực hiện
+và ghi nhận vai trò của họ tại thời điểm xảy ra sự kiện. Khi nguồn phát sinh là
+\texttt{SYSTEM}, chẳng hạn sự kiện khởi tạo tài khoản quản trị đầu tiên, nhật ký
+vẫn có đối tượng bị tác động và để trống người thực hiện.
+
+Hệ thống phải hỗ trợ tra cứu nhật ký theo cả người thực hiện lẫn đối tượng bị
+tác động. Chẳng hạn, nhật ký thành viên gửi CT01 và nhật ký quản trị viên phê
+duyệt CT01 có thể do hai người khác nhau thực hiện, nhưng cùng được tìm thấy
+khi tra lịch sử của CT01. Nếu một lần phê duyệt đồng thời tạo tri thức và công
+bố phiên bản, các thay đổi này được ghi thành các sự kiện riêng theo từng đối
+tượng. Nhật ký xác nhận thành công phải được lưu nhất quán với thay đổi nghiệp
+vụ tương ứng.
+
+Nhật ký phải được bảo toàn để truy vết, không sửa đè hoặc xóa tùy ý. Nội dung
+nhật ký không được chứa mật khẩu, thông tin xác thực bí mật hoặc toàn bộ minh
+chứng riêng tư không cần thiết.
+
+% Hình trích từ trang 41 của chuong3+erd_v2.pdf ở độ phân giải gốc.
+\newgeometry{top=14mm,bottom=14mm,left=12mm,right=12mm}
+\begin{landscape}
+\thispagestyle{empty}
+\subsubsection{Mô hình EERD}
+\label{sec:eerd}
+\vfill
+\begin{center}
+  \captionsetup{type=figure}
+  \includegraphics[width=\linewidth,height=160mm,keepaspectratio]{assets/chapter4/culturemap-eerd.jpg}
+  \caption{Mô hình thực thể liên kết mở rộng của CultureMap VN}
+  \label{fig:culturemap-eerd}
+\end{center}
+\vfill
+\noindent\hfill{\scriptsize\ttfamily Trang \thepage/\pageref*{LastPage}}\par
+\end{landscape}
+\restoregeometry
+
+\subsubsection{Ánh xạ sang mô hình dữ liệu quan hệ}
+
+\subsubsection{Chuẩn hóa và ràng buộc dữ liệu}
+
+\subsection{Thiết kế lớp và trách nhiệm}
+
+\subsection{Thiết kế tương tác}
+\subsubsection{Sơ đồ tuần tự của UC-01 đến UC-10}
+Các sơ đồ tuần tự nằm cùng bảng đặc tả của từng use case trong Mục~\ref{sec:usecases}.
+
+\begin{itemize}
+  \item UC-01 (Hình~\ref{fig:sequence-uc01}), UC-02 (Hình~\ref{fig:sequence-uc02}),
+        UC-03 (Hình~\ref{fig:sequence-uc03}).
+  \item UC-04 (Hình~\ref{fig:sequence-uc04}), UC-05 (Hình~\ref{fig:sequence-uc05}),
+        UC-06 (Hình~\ref{fig:sequence-uc06}).
+  \item UC-07 (Hình~\ref{fig:sequence-uc07}), UC-08 (Hình~\ref{fig:sequence-uc08}),
+        UC-09 (Hình~\ref{fig:sequence-uc09}), UC-10 (Hình~\ref{fig:sequence-uc10}).
+\end{itemize}
+
+\ReportNeedSpace{30mm}
+\subsection{Thiết kế giao diện và điều hướng}
+
+\subsection{Hợp đồng giao tiếp và phân quyền}

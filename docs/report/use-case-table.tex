@@ -1,0 +1,51 @@
+% Bo cuc bang dac ta tham khao docs/phase-2/group-report cua bai CNPM BTL.
+% Giu dung hai cot L{32mm}, L{112mm} va header lap khi sang trang.
+\newcommand{\UseCaseSection}[3][45mm]{%
+  \clearpage
+  \subsubsection{UC-#2 -- #3}\label{sec:uc#2}%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{diagrams/output/usecase-uc#2.pdf}%
+    \caption{Sơ đồ use case UC-#2}\label{fig:usecase-uc#2}%
+  \end{figure}
+  \ReportNeedSpace{42mm}%
+  \ReportBlockHeading{Bảng đặc tả UC-#2}%
+}
+
+\newcommand{\UseCaseSpecificationStyle}{%
+  \setlength{\LTpre}{4pt}%
+}
+
+% Trang A4 danh rieng cho do thi day, giu nguyen kho anh vector.
+\newcommand{\UseCaseDiagramPage}[2]{%
+  \newgeometry{top=13mm,bottom=13mm,left=11mm,right=11mm}%
+  \thispagestyle{empty}%
+  \vbox to\textheight{%
+    \vfil
+    \begingroup
+    \centering
+    \noindent\includegraphics[width=\linewidth,height=\dimexpr\textheight-15mm\relax,keepaspectratio]{diagrams/output/#1.pdf}\par
+    \captionsetup{hypcap=false}%
+    \captionof{figure}{#2}\label{fig:#1}%
+    \endgroup
+    \vfil
+    \noindent\hfill{\scriptsize\ttfamily Trang \thepage/\pageref*{LastPage}}\par
+  }%
+  \restoregeometry
+}
+
+\newcommand{\UseCaseInteractionDiagrams}[2]{%
+  \UseCaseDiagramPage{sequence-uc#1}{Sơ đồ tuần tự UC-#1 -- #2}%
+  \UseCaseDiagramPage{activity-uc#1}{Sơ đồ hoạt động UC-#1 -- #2}%
+}
+
+% Giu Exception Flows, Lien quan va Dependencies di cung nhau nhu mau.
+\newcommand{\KeepUseCaseRow}{%
+  \\*\noalign{%
+    \nobreak
+    \hbox to\linewidth{\hfil
+      \vrule height\arrayrulewidth width\dimexpr144mm+4\tabcolsep+3\arrayrulewidth\relax
+      \hfil}%
+    \nobreak
+  }%
+}

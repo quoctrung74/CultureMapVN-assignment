@@ -1,0 +1,22 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 24
+skinparam ranksep 39
+
+actor "Thành viên" as Member
+
+rectangle "CultureMap VN" {
+  usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-08" as Track
+  usecase "Xem danh sách yêu cầu\ncủa chính mình" as OwnRequests
+  usecase "Lọc theo loại hoặc trạng thái" as Filter
+  usecase "Xem chi tiết, quyết định\nvà kết quả kiểm chứng" as Detail
+  usecase "Kiểm tra yêu cầu\nthuộc tài khoản" as CheckOwner
+}
+
+Member --> Track
+Track ..> OwnRequests : <<include>>
+OwnRequests <.. Filter : <<extend>>\n[Chọn tiêu chí lọc]
+Track <.. Detail : <<extend>>\n[Chọn một yêu cầu]
+Detail ..> CheckOwner : <<include>>
+@enduml

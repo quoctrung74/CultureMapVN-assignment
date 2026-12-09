@@ -1,0 +1,52 @@
+\UseCaseSection{04}{Báo cáo tri thức sai hoặc lỗi thời}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Thành viên (Member).\\\hline
+\textbf{Mục tiêu} & Gửi phản ánh có minh chứng về một dữ kiện sai hoặc lỗi thời trong phiên bản tri thức đang đọc.\\\hline
+\textbf{Kích hoạt} & Thành viên chọn \emph{Báo cáo sai lệch} trên trang chi tiết tri thức.\\\hline
+\textbf{Tiền điều kiện} & \textbf{1.} Thành viên có phiên đăng nhập hợp lệ và tài khoản \texttt{ACTIVE}.\\
+ & \textbf{2.} Tri thức đang công khai và phiên bản được phản ánh là phiên bản đã công bố của tri thức đó.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công.} Hệ thống lưu báo cáo \texttt{PENDING}, thành viên gửi, thời điểm gửi,
+  tri thức, phiên bản bị phản ánh và minh chứng. Bài công khai giữ nguyên.\\
+ & \textbf{Thất bại.} Hệ thống giữ nguyên dữ liệu nghiệp vụ và thông báo lý do chưa tiếp nhận báo cáo.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Thành viên mở biểu mẫu báo cáo từ trang chi tiết tri thức.\\
+ & \textbf{2.} Hệ thống kiểm tra phiên, quyền và đối tượng được phản ánh. Biểu mẫu hiển thị tri thức và phiên bản
+  mà thành viên đã mở.\\
+ & \textbf{3.} Thành viên chọn loại sai lệch, mô tả vấn đề, đính kèm ít nhất một minh chứng có thể đối chiếu
+  và nhập đề xuất sửa nếu có.\\
+ & \textbf{4.} Thành viên gửi báo cáo. Hệ thống kiểm tra lại quyền, điều kiện công khai của tri thức
+  và quan hệ giữa phiên bản bị phản ánh với tri thức.\\
+ & \textbf{5.} Hệ thống kiểm tra trường bắt buộc, minh chứng, giới hạn gửi theo NFR-06 và tệp đính kèm. Ảnh dùng định dạng
+  JPEG, PNG hoặc WebP, tối đa 5 ảnh và 5~MB mỗi ảnh.\\
+ & \textbf{6.} Hệ thống lưu báo cáo \texttt{PENDING}, liên kết tư liệu và sự kiện gửi trong nhật ký nghiệp vụ.
+  Báo cáo giữ tham chiếu đến đúng phiên bản đã xem, kể cả khi bài đã có phiên bản hiện hành mới.\\
+ & \textbf{7.} Hệ thống thông báo đã tiếp nhận và hiển thị mã báo cáo để thành viên theo dõi.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên hoặc quyền không hợp lệ.} Tại bước 2 hoặc 4,
+  hệ thống từ chối truy cập hoặc gửi báo cáo và hướng dẫn đăng nhập lại nếu phiên hết hạn.\\*
+ & \textbf{EF-02 -- Đối tượng báo cáo không hợp lệ.} Tại bước 2 hoặc 4, bài không còn công khai,
+  phiên bản không tồn tại, chưa công bố hoặc thuộc bài khác. Hệ thống từ chối và thông báo tình trạng bài.\\*
+ & \textbf{EF-03 -- Dữ liệu không đạt.} Tại bước 5, hệ thống nêu trường hoặc giới hạn bị vi phạm,
+  giữ thông tin đã nhập để thành viên sửa và gửi lại từ bước 4 khi hợp lệ.\\*
+ & \textbf{EF-04 -- Lỗi lưu trữ.} Tại bước 6, hệ thống hoàn tác phần ghi thất bại, thông báo chưa tiếp nhận
+  và cho phép thử lại.\\\hline
+\textbf{Yêu cầu liên quan} & FR-10, FR-12, FR-14, FR-15, FR-31. NFR-05, NFR-06, NFR-14. BR-02,
+  BR-06, BR-13, BR-14, BR-23.\\\hline
+\textbf{Phụ thuộc} & Thành viên bắt đầu UC-04 từ trang chi tiết của UC-02.
+  EERD tại Mục~\ref{sec:eerd}
+  liên kết báo cáo với phiên bản bị phản ánh, từ đó xác định tri thức tương ứng.
+  UC-06 xử lý báo cáo và UC-08 cung cấp trạng thái cho người gửi.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{04}{Báo cáo tri thức sai hoặc lỗi thời}

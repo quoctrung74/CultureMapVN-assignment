@@ -6,6 +6,7 @@
 
 # Temporary and machine-specific files
 /.local/
+/ui-demo/
 tmp/
 *.log
 .DS_Store

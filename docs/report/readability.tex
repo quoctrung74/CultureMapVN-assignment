@@ -1,0 +1,41 @@
+% Trinh bay noi dung bao cao sau trang bia va muc luc.
+\makeatletter
+\newcommand{\ReportBodyLayout}{%
+  \raggedbottom
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{4pt}%
+  \setstretch{1.15}%
+  \clubpenalty=10000\relax
+  \widowpenalty=10000\relax
+  \setlist{topsep=4pt,itemsep=2pt,parsep=2pt,partopsep=0pt}%
+  \setlength{\intextsep}{8pt}%
+  \setlength{\textfloatsep}{10pt}%
+  \setlength{\LTpre}{5pt}%
+  \setlength{\LTpost}{5pt}%
+  \AtBeginEnvironment{longtable}{%
+    \normalsize
+    \setstretch{1.08}%
+    \setlength{\parskip}{0pt}%
+    \renewcommand{\arraystretch}{1.15}%
+    \setlength{\extrarowheight}{0pt}%
+  }%
+  \renewcommand{\section}{%
+    \@startsection{section}{1}{\z@}{-14pt}{7pt}{\normalfont\Large\bfseries}}%
+  \renewcommand{\subsection}{%
+    \@startsection{subsection}{2}{\z@}{-10pt}{5pt}{\normalfont\large\bfseries}}%
+  \renewcommand{\subsubsection}{%
+    \@startsection{subsubsection}{3}{\z@}{-8pt}{4pt}{\normalfont\normalsize\bfseries}}%
+}
+\makeatother
+
+\newcommand{\ReportBlockHeading}[1]{%
+  \par\addvspace{8pt}%
+  \noindent\textbf{#1}\par\nobreak
+  \addvspace{4pt}%
+}
+
+\newcommand{\ReportNeedSpace}[1]{%
+  \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+    \newpage
+  \fi
+}

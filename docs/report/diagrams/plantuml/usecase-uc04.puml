@@ -1,0 +1,22 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 26
+skinparam ranksep 47
+
+actor "Thành viên" as Member
+
+rectangle "CultureMap VN" {
+  usecase "Báo cáo tri thức sai\nhoặc lỗi thời\nUC-04" as Report
+  usecase "Nêu loại sai lệch\nvà mô tả vấn đề" as Describe
+  usecase "Đính kèm ít nhất\nmột minh chứng" as Evidence
+  usecase "Gửi báo cáo" as Submit
+  usecase "Đề xuất cách sửa" as Suggest
+}
+
+Member --> Report
+Report ..> Describe : <<include>>
+Report ..> Evidence : <<include>>
+Report ..> Submit : <<include>>
+Report <.. Suggest : <<extend>>\n[Có đề xuất]
+@enduml

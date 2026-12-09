@@ -1,0 +1,47 @@
+@startuml
+!include culturemap-style.puml
+|Admin|
+start
+:Mở hàng đợi, tìm hoặc lọc (AF-01);
+|Hệ thống|
+:Kiểm tra quyền và tải hàng đợi;
+if (Tải thành công?) then (Có)
+else (Không)
+  :Thông báo lỗi (EF-01, EF-04);
+  stop
+endif
+|Admin|
+:Mở chi tiết đề xuất;\nTiếp nhận nếu đang PENDING;
+|Hệ thống|
+:Kiểm tra quyền, tải dữ liệu đối chiếu;\nGhi tiếp nhận và IN_REVIEW nếu PENDING;
+if (Có thể tiếp tục kiểm chứng?) then (Có)
+else (Không)
+  :Báo lỗi và yêu cầu tải lại;
+  stop
+endif
+|Admin|
+:Đối chiếu dữ kiện, nguồn,\nảnh và khả năng trùng lặp;
+if (Phê duyệt?) then (Có)
+  :Xác nhận nội dung và nguồn;
+else (Từ chối)
+  :Nhập lý do (AF-03);
+endif
+|Hệ thống|
+:Kiểm tra quyền, trạng thái\nvà điều kiện của quyết định;
+if (Đủ điều kiện?) then (Có)
+else (Không)
+  :Báo nguyên nhân (EF-01 đến EF-03);
+  stop
+endif
+if (Quyết định phê duyệt?) then (Có)
+  :Công bố bài và phiên bản đầu;\nLiên kết nguồn, ghi APPROVED và nhật ký;
+else (Từ chối)
+  :Lưu REJECTED, lý do và nhật ký;
+endif
+if (Giao dịch thành công?) then (Có)
+  :Hiển thị kết quả;
+else (Không)
+  :Hoàn tác và báo lỗi (EF-04);
+endif
+stop
+@enduml

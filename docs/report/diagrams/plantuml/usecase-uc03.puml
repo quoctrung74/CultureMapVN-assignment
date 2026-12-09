@@ -1,0 +1,22 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 23
+skinparam ranksep 42
+
+actor "Thành viên" as Member
+
+rectangle "CultureMap VN" {
+  usecase "Gửi yêu cầu đóng góp\ntri thức mới\nUC-03" as Submit
+  usecase "Nhập địa phương, danh mục\nvà nội dung đóng góp" as Fill
+  usecase "Bổ sung ít nhất một\nnguồn hoặc minh chứng" as Evidence
+  usecase "Kiểm tra điều kiện và\ndữ liệu khi gửi" as Validate
+  usecase "Đính kèm ảnh\nvà thông tin xuất xứ" as Images
+}
+
+Member --> Submit
+Submit ..> Fill : <<include>>
+Submit ..> Evidence : <<include>>
+Submit ..> Validate : <<include>>
+Evidence <.. Images : <<extend>>\n[Có ảnh đính kèm]
+@enduml

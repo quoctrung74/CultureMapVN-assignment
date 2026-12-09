@@ -1,0 +1,17 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 10
+skinparam ranksep 25
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN - Quản trị" {
+  usecase "Kiểm chứng và xử lý\nđóng góp tri thức mới\nUC-05" as ReviewSubmission
+  usecase "Kiểm chứng và xử lý\nbáo cáo sai lệch\nUC-06" as ReviewReport
+  usecase "Quản lý kho tri thức\nvà nguồn tham khảo\nUC-07" as ManageContent
+  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-09" as ManageAccounts
+}
+Admin --> ReviewSubmission
+Admin --> ReviewReport
+Admin --> ManageContent
+Admin --> ManageAccounts
+@enduml

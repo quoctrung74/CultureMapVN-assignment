@@ -1,0 +1,24 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 23
+skinparam ranksep 38
+
+actor "Khách vãng lai" as Guest
+actor "Thành viên" as Member
+
+rectangle "CultureMap VN" {
+  usecase "Tìm kiếm và khám phá tri thức\ntheo địa phương, danh mục\nUC-01" as Discover
+  usecase "Xem bản đồ và địa phương\nđược hỗ trợ" as Map
+  usecase "Duyệt danh mục và\ntri thức công khai" as Browse
+  usecase "Tìm tỉnh/thành theo tên" as FindProvince
+  usecase "Đổi địa phương hoặc danh mục" as ChangeFilter
+}
+
+Guest --> Discover
+Member --> Discover
+Discover ..> Map : <<include>>
+Discover ..> Browse : <<include>>
+Map <.. FindProvince : <<extend>>\n[Tìm theo tên]
+Browse <.. ChangeFilter : <<extend>>\n[Đổi tiêu chí]
+@enduml

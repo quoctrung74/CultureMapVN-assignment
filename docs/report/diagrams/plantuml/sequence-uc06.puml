@@ -1,0 +1,73 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 17
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Xử lý báo cáo" as Review
+database "CSDL" as DB
+
+note over Review, DB
+  Kiểm tra quyền và điều kiện trước mọi lần ghi.
+end note
+
+loop Tìm, lọc hoặc mở chi tiết (AF-01)
+  Admin -> UI : Chọn tiêu chí hoặc báo cáo
+  UI -> Review ++ : Tra cứu theo tiêu chí hoặc mã
+  Review -> Review : Kiểm tra phiên và quyền Admin
+  break EF-01 · Quyền không hợp lệ
+    Review --> UI : Từ chối truy cập
+  end
+  Review -> DB : Đọc hàng đợi hoặc chi tiết,\nminh chứng, phiên bản và nguồn
+  DB --> Review : Dữ liệu hoặc lỗi truy xuất
+  Review --> UI -- : Hiển thị dữ liệu hoặc báo lỗi
+end
+
+opt Báo cáo PENDING
+  Admin -> UI : Xác nhận tiếp nhận
+  UI -> Review ++ : Ghi nhận tiếp nhận
+  Review -> DB : Nếu còn PENDING, ghi IN_REVIEW,\nngười tiếp nhận, thời điểm và nhật ký
+  DB --> Review : Trạng thái đã lưu hoặc lỗi
+  Review --> UI -- : Kết quả tiếp nhận
+end
+
+opt Báo cáo IN_REVIEW
+  Admin -> UI : Đối chiếu nguồn, gửi quyết định
+  UI -> Review ++ : Chấp nhận hoặc từ chối kèm lý do
+  alt Đủ điều kiện ghi quyết định
+    Review -> DB : Ghi ACCEPTED hoặc REJECTED\nkèm lý do từ chối và nhật ký
+    DB --> Review : Trạng thái đã lưu hoặc lỗi ghi
+  else EF-01 đến EF-03 · Điều kiện không đạt
+    Review -> Review : Giữ trạng thái đã lưu
+  end
+  Review --> UI -- : Trạng thái và kết quả kiểm chứng
+end
+
+opt Báo cáo ACCEPTED
+  Admin -> UI : Soạn bản sửa từ bản hiện hành
+  UI -> Review ++ : Lưu DRAFT, lý do sửa và nguồn
+  Review -> DB : Khi dữ liệu hợp lệ, lưu bản nháp và nguồn
+  DB --> Review : Bản DRAFT hoặc lỗi ghi
+  Review --> UI -- : Kết quả lưu bản nháp
+  break Bản nháp không hợp lệ hoặc lưu thất bại
+    UI --> Admin : Hiển thị lỗi, cho phép thử lại
+  end
+
+  Admin -> UI : Yêu cầu công bố bản sửa
+  UI -> Review ++ : Công bố và giải quyết báo cáo
+  Review -> Review : Kiểm tra quyền, trạng thái và nguồn.\nĐối chiếu bài, bản nháp và bản hiện hành
+  break EF-01 đến EF-03 · Chưa đủ điều kiện
+    Review --> UI : Báo lý do, giữ DRAFT và ACCEPTED
+  end
+  Review -> DB ++ : Công bố, cập nhật bản hiện hành, liên kết\nbản khắc phục, ghi RESOLVED và nhật ký
+  DB --> Review -- : Kết quả giao dịch
+  alt Công bố thành công
+    Review --> UI : RESOLVED kèm bản khắc phục
+  else EF-02 hoặc EF-04 · Xung đột hoặc lỗi ghi
+    Review --> UI : Hoàn tác, giữ DRAFT và ACCEPTED
+  end
+  deactivate Review
+end
+@enduml
