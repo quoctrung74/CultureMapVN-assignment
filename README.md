@@ -1,24 +1,7 @@
 # CultureMap VN
 
-**[Mở báo cáo chính (PDF)](docs/report/culturemap-vn-report-outline.pdf)**
+CultureMap VN is a web platform for exploring Vietnam's cultural heritage, from traditional crafts and festivals to historic places. Readers can browse selected provinces and cities on an interactive map and follow the references behind each article.
 
-Hệ thống khám phá văn hóa và bản sắc địa phương Việt Nam qua bản đồ và tìm
-kiếm, có nội dung tham khảo rõ nguồn và hỏi đáp AI theo bài đang đọc.
+Registered members can suggest new articles or report inaccurate or outdated information. Administrators review the supporting evidence before publishing contributions or corrections. The project also explores AI-assisted Q&A that uses the published article and its references to answer follow-up questions.
 
-Đồ án tổng hợp Công nghệ phần mềm — CO3013, lớp L01, HCMUT.
-Giảng viên: Trương Tuấn Anh.
-
-| Thành viên | MSSV |
-|---|---|
-| Trần Nhật Bảo Anh | 2410155 |
-| Nguyễn Quốc Trung | 2413707 |
-| Trương Hữu Quốc | 2412943 |
-
-## Báo cáo
-
-- [Đặc tả sản phẩm](docs/CULTURE_PLATFORM_SYSTEM_SPEC.md)
-- [Các chương, sơ đồ và hướng dẫn biên dịch](docs/report/README.md)
-
-Báo cáo trình bày tổng quan đề tài, yêu cầu, đặc tả chi tiết UC-01 đến UC-10
-và thiết kế dữ liệu ở mức EERD. Chương 5 mô tả phạm
-vi hỏi đáp theo bài bằng RAG và thử nghiệm fine-tuning quy mô nhỏ.
+Developed for CO3013 at Ho Chi Minh City University of Technology (HCMUT).
