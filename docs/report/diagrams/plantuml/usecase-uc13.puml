@@ -7,7 +7,7 @@ skinparam ranksep 39
 actor "Thành viên" as Member
 
 rectangle "CultureMap VN" {
-  usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-08" as Track
+  usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-13" as Track
   usecase "Xem danh sách yêu cầu\ncủa chính mình" as OwnRequests
   usecase "Lọc theo loại hoặc trạng thái" as Filter
   usecase "Xem chi tiết, quyết định\nvà kết quả kiểm chứng" as Detail

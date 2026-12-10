@@ -1,0 +1,65 @@
+% Nội dung từ chuong3+erd_v2.pdf.
+\UseCaseSection{13}{Theo dõi trạng thái và kết quả yêu cầu đã gửi}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Member (Thành viên).\\\hline
+\textbf{Mục tiêu} & Cho phép thành viên theo dõi danh sách yêu cầu đóng góp tri thức và báo cáo sai lệch do chính mình gửi;
+  xem trạng thái xử lý, lý do từ chối và kết quả giải quyết nếu có. Bảo đảm thành viên nắm được tiến độ và
+  kết quả kiểm chứng mà không làm thay đổi dữ liệu nghiệp vụ của yêu cầu.\\\hline
+\textbf{Kích hoạt} & Thành viên mở chức năng theo dõi yêu cầu đã gửi để kiểm tra trạng thái hoặc kết quả xử lý.\\\hline
+\textbf{Tiền điều kiện} & \textbf{1.} Thành viên đã đăng nhập và có phiên làm việc hợp lệ.\\
+ & \textbf{2.} Tài khoản thành viên đang ở trạng thái \texttt{ACTIVE}.\\
+ & \textbf{3.} Hệ thống có khả năng truy xuất dữ liệu đóng góp, báo cáo và kết quả xử lý tương ứng với tài
+  khoản thành viên.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công:} Danh sách yêu cầu đã gửi hoặc kết quả rỗng hợp lệ được hiển thị. Thành viên có thể
+  xem trạng thái, nội dung yêu cầu, lý do từ chối và kết quả xử lý nếu có. Chỉ dữ liệu thuộc quyền truy
+  cập của thành viên được cung cấp.\\
+ & \textbf{Thất bại:} Không có dữ liệu hoặc trạng thái nghiệp vụ nào bị thay đổi. Hệ thống thông báo lỗi và
+  hướng dẫn thành viên thực hiện thao tác tiếp theo.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Thành viên mở chức năng theo dõi yêu cầu đã gửi.\\
+ & \textbf{2.} Hệ thống kiểm tra phiên làm việc, vai trò và trạng thái tài khoản của thành viên.\\
+ & \textbf{3.} Hệ thống truy xuất danh sách yêu cầu đóng góp tri thức và báo cáo sai lệch thuộc tài khoản
+  đang đăng nhập.\\
+ & \textbf{4.} Hệ thống hiển thị danh sách yêu cầu kèm trạng thái xử lý hiện hành.\\
+ & \textbf{5.} Thành viên chọn một yêu cầu cần theo dõi.\\
+ & \textbf{6.} Hệ thống kiểm tra sự tồn tại và quyền truy cập đối với yêu cầu được chọn, sau đó truy xuất
+  nội dung, minh chứng, trạng thái và thông tin xử lý tương ứng.\\
+ & \textbf{7.} Hệ thống xác định thông tin kết quả cần hiển thị dựa trên loại yêu cầu và trạng thái hiện
+  hành.\\
+ & \textbf{8.} Hệ thống hiển thị chi tiết yêu cầu, thời điểm gửi, trạng thái xử lý, thời điểm xử lý, lý do
+  từ chối hoặc kết quả giải quyết nếu có.\\
+ & \textbf{9.} Thành viên xem kết quả xử lý. Use case kết thúc.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Lọc danh sách yêu cầu.} Rẽ từ bước 4. Thành viên chọn loại yêu cầu hoặc trạng thái cần
+  theo dõi. Hệ thống truy xuất các yêu cầu thuộc tài khoản thành viên đáp ứng tiêu chí đã chọn và cập nhật
+  danh sách. Tiếp tục từ bước 4.\\
+ & \textbf{AF-02 -- Không có yêu cầu phù hợp.} Tại bước 3 hoặc AF-01. Nếu thành viên chưa gửi yêu cầu nào
+  hoặc không có yêu cầu đáp ứng tiêu chí lọc, hệ thống hiển thị danh sách rỗng cùng thông báo tương ứng.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên làm việc không hợp lệ.} Tại bước 2 hoặc 6. Nếu phiên làm việc hết hạn, tài khoản
+  không hoạt động hoặc người dùng không có quyền thành viên, hệ thống từ chối truy cập, thông báo nguyên
+  nhân và yêu cầu đăng nhập lại nếu cần. Use case kết thúc.\\
+ & \textbf{EF-02 -- Không thể tải dữ liệu yêu cầu.} Tại bước 3 hoặc 6. Nếu xảy ra lỗi truy xuất dữ liệu, hệ
+  thống thông báo không thể hoàn tất thao tác, giữ tiêu chí tra cứu khi có thể và cho phép thành viên thử
+  lại.\\\hline
+\textbf{Yêu cầu liên quan} & FR-10, FR-16, FR-31; NFR-05, NFR-07, NFR-08, NFR-14; BR-02, BR-06, BR-10, BR-11, BR-13, BR-16, BR-17,
+  BR-21, BR-22.\\\hline
+\textbf{Phụ thuộc} & Chức năng xác thực và phân quyền thành viên; dữ liệu đóng góp tri thức, báo cáo sai lệch, minh chứng,
+  tri thức và phiên bản tri thức theo mô hình EERD tại Mục~\ref{sec:eerd}; vòng đời trạng thái tại
+  Mục~\ref{sec:chapter3-lifecycle}.\\
+ & Dữ liệu yêu cầu được tạo từ UC-03 và UC-04; trạng thái và kết quả xử lý được cập nhật thông qua UC-05 và
+  UC-06. UC-09 và UC-11 cập nhật trạng thái công khai và phiên bản hiện hành của tri thức liên kết với kết quả xử lý.
+  UC-02 cung cấp chức năng xem tri thức công khai nếu thành viên lựa chọn truy cập nội dung tương ứng.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{13}{Theo dõi trạng thái và kết quả yêu cầu đã gửi}

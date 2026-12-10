@@ -19,11 +19,7 @@ rectangle "CultureMap VN" {
   usecase "Đặt phiên bản hiện hành\nvà ghi RESOLVED" as Commit
 }
 Admin --> Queue
-Admin --> Receive
-Admin --> Accept
-Admin --> Reject
-Admin --> Draft
-Admin --> Resolve
+Admin --> Review
 
 Review ..> Check : <<include>>
 Resolve ..> Commit : <<include>>

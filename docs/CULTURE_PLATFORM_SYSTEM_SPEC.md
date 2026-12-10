@@ -25,10 +25,10 @@ Quản trị viên đối chiếu tư liệu trước khi quyết định. Khi c
 
 ## Lưu tri thức
 
-UC-10 đặc tả phần mở rộng cho thành viên lưu hoặc bỏ lưu bài và xem danh
+UC-15 đặc tả phần mở rộng cho thành viên lưu hoặc bỏ lưu bài và xem danh
 sách cá nhân. Khi mở lại bài,
 hệ thống hiển thị phiên bản công khai hiện hành hoặc thông báo bài không còn
-khả dụng. Xem UC-10, FR-35–FR-37 và BR-24–BR-27 trong báo cáo.
+khả dụng. Xem UC-15, FR-35–FR-37 và BR-24–BR-27 trong báo cáo.
 
 ## Phạm vi AI
 

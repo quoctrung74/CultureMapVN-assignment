@@ -1,0 +1,19 @@
+\begin{UseCaseSpecification}{12}{Cập nhật tư liệu tham khảo}
+\textbf{Tác nhân} & Quản trị viên (Admin).\\\hline
+\textbf{Mục tiêu} & Cập nhật thông tin của tư liệu tham khảo trong kho và bảo toàn căn cứ đối chiếu của các phiên bản đã công bố.\\\hline
+\textbf{Kích hoạt} & Admin chọn một tư liệu đã có để cập nhật thông tin.\\\hline
+\textbf{Tiền điều kiện} & Admin có phiên đăng nhập hợp lệ và tài khoản \texttt{ACTIVE}. Tư liệu cần cập nhật tồn tại trong kho.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công.} Kho lưu thông tin tư liệu đã cập nhật và nhật ký thay đổi. Các phiên bản đã công bố vẫn truy nguyên được nguồn tại thời điểm công bố.\\
+ & \textbf{Thất bại.} Thông tin tư liệu và các liên kết đã lưu được bảo toàn.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Hệ thống kiểm tra quyền và hiển thị thông tin hiện có của tư liệu.\\
+ & \textbf{2.} Admin chỉnh sửa các trường phù hợp với loại tư liệu, chẳng hạn tiêu đề, tác giả hoặc đơn vị phát hành, ngày phát hành, ngày truy cập hay URL, rồi yêu cầu lưu.\\
+ & \textbf{3.} Hệ thống kiểm tra dữ liệu đầu vào và xác định các phiên bản đã công bố có dùng tư liệu.\\
+ & \textbf{4.} Hệ thống lưu thay đổi cùng nhật ký, đồng thời bảo toàn thông tin nguồn mà các phiên bản đã công bố đã sử dụng.\\
+ & \textbf{5.} Hệ thống thông báo kết quả và hiển thị thông tin tư liệu sau cập nhật.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Cập nhật khi biên soạn.} Nếu Admin mở tư liệu từ biểu mẫu bản nháp, sau bước 5 hệ thống quay về biểu mẫu để Admin tiếp tục chọn tư liệu cần gắn với bản nháp.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Không đủ quyền hoặc không tìm thấy tư liệu.} Hệ thống từ chối thao tác và thông báo nguyên nhân.\\
+ & \textbf{EF-02 -- Dữ liệu không hợp lệ hoặc không bảo toàn được nguồn đã công bố.} Hệ thống từ chối lưu và chỉ rõ trường hoặc ràng buộc cần xử lý.\\
+ & \textbf{EF-03 -- Xung đột hoặc lỗi lưu.} Hệ thống hoàn tác thao tác thất bại và yêu cầu Admin tải lại dữ liệu khi phát hiện thay đổi đồng thời.\\\hline
+\textbf{Yêu cầu liên quan} & FR-29, FR-31, FR-34. NFR-05, NFR-06, NFR-08, NFR-13. BR-05, BR-18--BR-20, BR-23.\\\hline
+\textbf{Phụ thuộc} & Kho tư liệu và dữ liệu liên kết giữa tư liệu với phiên bản trong mô hình EERD tại Mục~\ref{sec:eerd}. Admin thay đổi liên kết của bản nháp trong luồng biên soạn tương ứng.\\\hline
+\end{UseCaseSpecification}

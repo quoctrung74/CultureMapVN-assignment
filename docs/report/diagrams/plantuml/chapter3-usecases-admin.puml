@@ -7,8 +7,8 @@ actor "Quản trị viên" as Admin
 rectangle "CultureMap VN - Quản trị" {
   usecase "Kiểm chứng và xử lý\nđóng góp tri thức mới\nUC-05" as ReviewSubmission
   usecase "Kiểm chứng và xử lý\nbáo cáo sai lệch\nUC-06" as ReviewReport
-  usecase "Quản lý kho tri thức\nvà nguồn tham khảo\nUC-07" as ManageContent
-  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-09" as ManageAccounts
+  usecase "Quản lý kho tri thức\nvà nguồn tham khảo" as ManageContent
+  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-14" as ManageAccounts
 }
 Admin --> ReviewSubmission
 Admin --> ReviewReport

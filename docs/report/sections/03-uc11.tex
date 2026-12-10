@@ -1,0 +1,19 @@
+\begin{UseCaseSpecification}{11}{Công bố phiên bản tri thức}
+\textbf{Tác nhân} & Quản trị viên (Admin).\\\hline
+\textbf{Mục tiêu} & Công bố một phiên bản nháp đã được đối chiếu và đặt làm phiên bản hiện hành của tri thức.\\\hline
+\textbf{Kích hoạt} & Admin chọn công bố phiên bản đang biên soạn.\\\hline
+\textbf{Tiền điều kiện} & Admin có phiên đăng nhập hợp lệ và tài khoản \texttt{ACTIVE}. Phiên bản được chọn ở trạng thái \texttt{DRAFT} và thuộc một tri thức đang ở trạng thái \texttt{DRAFT} hoặc \texttt{PUBLISHED}.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công.} Tri thức ở trạng thái \texttt{PUBLISHED} và có đúng một phiên bản hiện hành đã công bố. Hệ thống bảo toàn các phiên bản trước cùng nguồn và hình ảnh, ghi người công bố, thời điểm và nhật ký.\\
+ & \textbf{Thất bại.} Phiên bản vẫn là bản nháp. Nếu đã có phiên bản hiện hành, phiên bản đó tiếp tục được hiển thị.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Hệ thống hiển thị phiên bản nháp và nguồn tham khảo để Admin rà soát.\\
+ & \textbf{2.} Admin đối chiếu dữ kiện quan trọng với nguồn, kiểm tra độ tin cậy, khả năng truy cập nguồn trực tuyến, xuất xứ hình ảnh và khả năng trùng lặp. Admin xác nhận công bố khi đã đủ điều kiện.\\
+ & \textbf{3.} Hệ thống kiểm tra quyền, trạng thái, dữ liệu bắt buộc và điều kiện công bố theo BR-03, BR-05, BR-08, BR-18 và BR-23.\\
+ & \textbf{4.} Trong cùng một giao dịch, hệ thống công bố phiên bản, đặt phiên bản hiện hành, chuyển tri thức sang \texttt{PUBLISHED} nếu là lần công bố đầu tiên và ghi nhật ký.\\
+ & \textbf{5.} Hệ thống thông báo kết quả. Phiên bản hiện hành và nguồn tương ứng được hiển thị trong chức năng khám phá công khai.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Công bố bản sửa.} Tại bước 4, nếu tri thức đã ở trạng thái \texttt{PUBLISHED}, hệ thống thay phiên bản hiện hành bằng bản vừa công bố và bảo toàn phiên bản trước đó theo BR-15 và BR-20.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Không đủ quyền hoặc sai trạng thái.} Hệ thống từ chối nếu quyền không hợp lệ, phiên bản không còn là bản nháp hoặc tri thức đã lưu trữ.\\
+ & \textbf{EF-02 -- Chưa đủ điều kiện công bố.} Khi thiếu dữ liệu, nguồn, căn cứ đối chiếu hoặc xuất xứ ảnh, hoặc còn mâu thuẫn hay trùng lặp cần xử lý, bản nháp được giữ để Admin bổ sung.\\
+ & \textbf{EF-03 -- Xung đột hoặc lỗi giao dịch.} Hệ thống hoàn tác thao tác thất bại. Nếu dữ liệu hoặc phiên bản hiện hành đã thay đổi trong lúc xử lý, Admin phải tải lại và đối chiếu trước khi thử công bố lại.\\\hline
+\textbf{Yêu cầu liên quan} & FR-28, FR-31--FR-34. NFR-05, NFR-07, NFR-08, NFR-11, NFR-13. BR-02--BR-05, BR-08, BR-15, BR-18--BR-21, BR-23.\\\hline
+\textbf{Phụ thuộc} & UC-07, UC-08 và UC-10 cung cấp hoặc hoàn thiện bản nháp. UC-01 và UC-02 sử dụng phiên bản công khai. UC-05 và UC-06 dùng chung điều kiện công bố trong giao dịch xử lý riêng.\\\hline
+\end{UseCaseSpecification}

@@ -1,0 +1,70 @@
+% Nội dung từ chuong3+erd_v2.pdf.
+\UseCaseSection{14}{Quản lý trạng thái tài khoản thành viên}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Admin (Quản trị viên).\\\hline
+\textbf{Mục tiêu} & Cho phép quản trị viên quản lý trạng thái hoạt động của tài khoản thành viên thông qua việc vô hiệu hóa
+  hoặc kích hoạt lại tài khoản. Bảo đảm kiểm soát quyền truy cập của thành viên, đồng thời bảo toàn thông
+  tin tài khoản, dữ liệu nghiệp vụ đã phát sinh và lịch sử thay đổi trạng thái.\\\hline
+\textbf{Kích hoạt} & Admin mở chức năng quản lý tài khoản thành viên để xem hoặc thay đổi trạng thái hoạt động của tài khoản.\\\hline
+\textbf{Tiền điều kiện} & \textbf{1.} Admin đã đăng nhập và có phiên làm việc hợp lệ.\\
+ & \textbf{2.} Tài khoản Admin đang ở trạng thái \texttt{ACTIVE} và có quyền quản lý trạng thái tài khoản
+  thành viên.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công:} Trạng thái tài khoản thành viên được cập nhật theo thao tác của Admin. Tài khoản
+  \texttt{DISABLED} không được thực hiện các chức năng yêu cầu xác thực; tài khoản được kích hoạt lại có
+  thể sử dụng các chức năng tương ứng với quyền thành viên. Hệ thống ghi nhận thay đổi trong nhật ký
+  nghiệp vụ. Thông tin tài khoản và các dữ liệu nghiệp vụ đã phát sinh được bảo toàn.\\
+ & \textbf{Thất bại:} Trạng thái tài khoản và dữ liệu hiện có không bị thay đổi bởi thao tác thất bại. Hệ
+  thống thông báo nguyên nhân và hướng xử lý tiếp theo cho Admin.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Admin mở chức năng quản lý trạng thái tài khoản thành viên.\\
+ & \textbf{2.} Hệ thống kiểm tra phiên làm việc, vai trò và trạng thái tài khoản của Admin.\\
+ & \textbf{3.} Hệ thống truy xuất và hiển thị danh sách tài khoản thành viên kèm trạng thái hoạt động hiện
+  hành.\\
+ & \textbf{4.} Admin chọn tài khoản thành viên cần quản lý.\\
+ & \textbf{5.} Hệ thống kiểm tra sự tồn tại của tài khoản được chọn và hiển thị thông tin tài khoản cùng
+  các thao tác quản lý trạng thái phù hợp.\\
+ & \textbf{6.} Admin chọn vô hiệu hóa hoặc kích hoạt lại tài khoản được chọn.\\
+ & \textbf{7.} Hệ thống yêu cầu Admin xác nhận thao tác.\\
+ & \textbf{8.} Admin xác nhận thao tác.\\
+ & \textbf{9.} Hệ thống kiểm tra quyền thực hiện và tính hợp lệ của việc chuyển trạng thái tài khoản.\\
+ & \textbf{10.} Hệ thống chuyển trạng thái tài khoản của thành viên và ghi nhật ký nghiệp vụ, bao gồm người
+  thực hiện, đối tượng tác động, thời điểm, trạng thái trước và sau khi thay đổi.\\
+ & \textbf{11.} Hệ thống thông báo cập nhật trạng thái tài khoản trên danh sách.\\
+ & \textbf{12.} Admin có thể quay lại danh sách để tiếp tục quản lý tài khoản thành viên khác.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Tìm kiếm và lọc tài khoản thành viên.} Rẽ từ bước 3. Admin nhập từ khóa tìm kiếm hoặc
+  chọn trạng thái tài khoản cần quản lý. Hệ thống truy xuất và hiển thị danh sách tài khoản đáp ứng tiêu
+  chí đã chọn. Tiếp tục từ bước 3.\\
+ & \textbf{AF-02 -- Không có tài khoản phù hợp.} Tại bước 3 hoặc AF-01. Hệ thống chưa có tài khoản thành
+  viên hoặc không có tài khoản đáp ứng tiêu chí tìm kiếm, hệ thống hiển thị danh sách rỗng và thông báo
+  tương ứng. Admin có thể thay đổi tiêu chí tìm kiếm hoặc kết thúc use case.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên làm việc không hợp lệ.} Tại bước 2, bước 9. Nếu phiên làm việc hết hạn, tài khoản
+  không hoạt động hoặc người dùng không có quyền Admin, hệ thống từ chối thao tác, thông báo nguyên nhân
+  và yêu cầu đăng nhập lại nếu cần. Use case kết thúc.\\
+ & \textbf{EF-02 -- Lỗi truy xuất hoặc cập nhật dữ liệu.} Tại bước 3, bước 5, bước 10. Nếu xảy ra lỗi truy
+  xuất, cập nhật trạng thái tài khoản hoặc ghi nhật ký nghiệp vụ, hệ thống thông báo không thể hoàn tất
+  thao tác. Đối với giao dịch cập nhật thất bại, hệ thống hoàn tác các thay đổi trong giao dịch để bảo
+  toàn dữ liệu và trạng thái hợp lệ trước đó. Admin có thể thực hiện lại thao tác.\\\hline
+\textbf{Yêu cầu liên quan} & FR-10, FR-30, FR-31, FR-34; NFR-05, NFR-08, NFR-13; BR-06, BR-19, BR-22.\\\hline
+\textbf{Phụ thuộc} & Chức năng xác thực và phân quyền người dùng; dữ liệu người dùng, thành viên, quản trị viên và nhật ký
+  nghiệp vụ theo mô hình EERD tại Mục~\ref{sec:eerd}; cơ chế quản lý trạng thái tài khoản
+  (\texttt{ACTIVE}, \texttt{DISABLED}); cơ chế quản lý giao dịch và bảo đảm tính nhất quán của cơ sở dữ
+  liệu.\\
+ & Trạng thái tài khoản ảnh hưởng đến quyền thực hiện các chức năng yêu cầu xác thực của thành viên, bao
+  gồm UC-03, UC-04 và UC-13. Việc thay đổi trạng thái tài khoản không làm thay đổi trạng thái của các yêu
+  cầu đóng góp hoặc báo cáo đã gửi, không xóa dữ liệu nghiệp vụ và không hạn chế quyền khám phá nội dung
+  công khai với tư cách khách vãng lai.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{14}{Quản lý trạng thái tài khoản thành viên}

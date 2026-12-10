@@ -1,0 +1,80 @@
+% Nội dung từ chuong3+erd_v2.pdf.
+\UseCaseSection{15}{Quản lý danh mục tri thức yêu thích}
+
+\begingroup
+\UseCaseSpecificationStyle
+\begin{longtable}{|L{32mm}|L{112mm}|}
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+\endfirsthead
+\hline
+\rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{Tác nhân} & Member (Thành viên).\\\hline
+\textbf{Mục tiêu} & Cho phép thành viên lưu lại các tri thức quan tâm trong quá trình khám phá, xem danh sách tri thức đã
+  lưu và bỏ lưu khi không còn nhu cầu. Bảo đảm thành viên có thể truy cập lại nội dung công khai hiện hành
+  của tri thức mà không cần thực hiện lại quá trình tìm kiếm.\\\hline
+\textbf{Kích hoạt} & Thành viên đang khám phá hoặc xem chi tiết một tri thức và muốn lưu lại để thuận tiện truy cập sau này.\\\hline
+\textbf{Tiền điều kiện} & \textbf{1.} Thành viên đã đăng nhập và có phiên làm việc hợp lệ.\\
+ & \textbf{2.} Tài khoản thành viên đang ở trạng thái \texttt{ACTIVE}.\\
+ & \textbf{3.} Đối với thao tác lưu mới, tri thức được chọn phải tồn tại và đáp ứng điều kiện hiển thị công
+  khai.\\\hline
+\textbf{Hậu điều kiện} & \textbf{Thành công:} Liên kết lưu giữa thành viên và tri thức được tạo hoặc loại bỏ tương ứng với thao
+  tác của thành viên. Danh sách tri thức đã lưu được cập nhật. Mỗi cặp thành viên–tri thức có tối đa một
+  liên kết lưu. Nội dung và trạng thái nghiệp vụ của tri thức không bị thay đổi.\\
+ & \textbf{Thất bại:} Danh sách tri thức đã lưu và dữ liệu hợp lệ trước đó không bị thay đổi bởi thao tác
+  thất bại. Hệ thống thông báo nguyên nhân và cho phép thành viên thực hiện lại thao tác nếu phù hợp.\\\hline
+\textbf{Luồng chính} & \textbf{1.} Thành viên truy cập trang chi tiết của một tri thức đang được công bố.\\
+ & \textbf{2.} Hệ thống hiển thị nội dung tri thức cùng trạng thái lưu của tri thức đối với thành viên.\\
+ & \textbf{3.} Thành viên chọn lưu tri thức.\\
+ & \textbf{4.} Hệ thống kiểm tra phiên làm việc, vai trò và trạng thái tài khoản của thành viên.\\
+ & \textbf{5.} Hệ thống kiểm tra sự tồn tại và điều kiện hiển thị công khai của tri thức được chọn.\\
+ & \textbf{6.} Hệ thống kiểm tra sự tồn tại của liên kết lưu giữa thành viên và tri thức.\\
+ & \textbf{7.} Hệ thống tạo liên kết lưu giữa thành viên và tri thức, đồng thời ghi nhận thời điểm lưu.\\
+ & \textbf{8.} Hệ thống thông báo lưu tri thức thành công và cập nhật trạng thái lưu trên giao diện.\\
+ & \textbf{9.} Thành viên tiếp tục khám phá tri thức hoặc truy cập danh sách tri thức đã lưu.\\\hline
+\textbf{Luồng thay thế} & \textbf{AF-01 -- Tri thức đã được lưu.} Tại bước 6, liên kết lưu giữa thành viên và tri thức đã tồn tại,
+  hệ thống không tạo thêm liên kết mới. Hệ thống hiển thị trạng thái tri thức đã được lưu và giữ nguyên dữ
+  liệu hiện có. Tiếp tục bước 9.\\
+ & \textbf{AF-02 -- Bỏ lưu tri thức.} Rẽ từ bước 2 hoặc AF-03. Thành viên chọn bỏ lưu một tri thức đã lưu.
+  Hệ thống kiểm tra quyền thực hiện và sự tồn tại của liên kết lưu thuộc tài khoản thành viên, sau đó loại
+  bỏ liên kết tương ứng. Hệ thống cập nhật trạng thái lưu trên giao diện và danh sách tri thức đã lưu.
+  Thao tác không làm thay đổi nội dung hoặc trạng thái nghiệp vụ của tri thức.\\
+ & \textbf{AF-03 -- Xem danh sách tri thức đã lưu.} Rẽ từ bước 9 hoặc khi thành viên truy cập trực tiếp
+  chức năng tri thức đã lưu. Hệ thống kiểm tra quyền truy cập, truy xuất và hiển thị danh sách tri thức đã
+  lưu thuộc tài khoản thành viên. Thành viên có thể chọn một tri thức để xem lại nội dung thông qua UC-02
+  hoặc thực hiện bỏ lưu theo AF-02. Khi xem lại, hệ thống cung cấp phiên bản công khai hiện hành của tri
+  thức.\\
+ & \textbf{AF-04 -- Danh sách tri thức đã lưu rỗng.} Tại AF-03, thành viên chưa lưu tri thức nào, hệ thống
+  hiển thị danh sách rỗng và thông báo tương ứng. Thành viên có thể quay lại chức năng khám phá tri thức
+  hoặc kết thúc use case.\\
+ & \textbf{AF-05 -- Tri thức đã lưu không còn công khai.} Tại AF-03, tri thức đã lưu chuyển sang trạng thái
+  \texttt{ARCHIVED} hoặc không còn đáp ứng điều kiện hiển thị công khai, hệ thống giữ liên kết lưu và
+  thông báo tri thức không còn khả dụng. Thành viên không được truy cập nội dung bị ẩn nhưng vẫn có thể bỏ
+  lưu tri thức theo AF-02.\\\hline
+\textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Phiên làm việc không hợp lệ.} Tại bước 4, AF-02 hoặc AF-03, nếu phiên làm việc hết hạn, tài
+  khoản không hoạt động hoặc người dùng không có quyền thành viên, hệ thống từ chối thao tác, thông báo
+  nguyên nhân và yêu cầu đăng nhập lại nếu cần. Use case kết thúc.\\*
+ & \textbf{EF-02 -- Tri thức không tồn tại hoặc không còn đủ điều kiện công khai.} Tại bước 5, nếu tri thức
+  được chọn không tồn tại hoặc không đáp ứng điều kiện hiển thị công khai, hệ thống từ chối tạo liên kết
+  lưu và thông báo tri thức không còn khả dụng. Danh sách tri thức đã lưu không bị thay đổi.\\*
+ & \textbf{EF-03 -- Lỗi truy xuất hoặc cập nhật dữ liệu.} Tại bước 5, bước 6, bước 7, AF-02 hoặc AF-03, nếu xảy
+  ra lỗi truy xuất, tạo hoặc loại bỏ liên kết lưu, hệ thống thông báo không thể hoàn tất thao tác và bảo
+  toàn dữ liệu hợp lệ trước đó. Thành viên có thể thực hiện lại thao tác.\KeepUseCaseRow
+\textbf{Yêu cầu liên quan} & FR-10, FR-31, FR-35, FR-36, FR-37; NFR-05, NFR-13, NFR-14; BR-02, BR-22, BR-24, BR-25, BR-26, BR-27.\KeepUseCaseRow
+\textbf{Phụ thuộc} & Chức năng xác thực và phân quyền thành viên; dữ liệu thành viên, tri thức, phiên bản tri thức và liên
+  kết lưu tri thức theo mô hình EERD tại Mục~\ref{sec:eerd}; cơ chế kiểm tra tính duy nhất của liên kết
+  giữa thành viên và tri thức.\\*
+ & UC-01 và UC-02 cung cấp chức năng khám phá và xem chi tiết tri thức. UC-09 lưu trữ tri thức.
+  UC-11 thiết lập phiên bản hiện hành. UC-14 quản lý trạng thái tài khoản thành viên, ảnh hưởng đến quyền thực hiện
+  thao tác lưu, bỏ lưu và xem danh sách tri thức đã lưu.\\*
+ & Việc lưu tri thức gắn với định danh của tri thức, không phụ thuộc vào phiên bản cụ thể. Khi tri thức
+  được cập nhật, liên kết lưu vẫn được bảo toàn và thành viên có thể truy cập phiên bản công khai hiện
+  hành.\\\hline
+\end{longtable}
+\endgroup
+
+\UseCaseInteractionDiagrams{15}{Lưu tri thức yêu thích}

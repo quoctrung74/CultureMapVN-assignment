@@ -7,7 +7,7 @@ skinparam ranksep 37
 actor "Quản trị viên" as Admin
 
 rectangle "CultureMap VN" {
-  usecase "Quản lý kho tri thức\nvà nguồn tham khảo\nUC-07" as Manage
+  usecase "Quản lý kho tri thức\nvà nguồn tham khảo" as Manage
   usecase "Tạo hoặc chỉnh sửa bản nháp" as Draft
   usecase "Tạo, cập nhật và\nliên kết tư liệu" as Sources
   usecase "Công bố phiên bản tri thức" as Publish

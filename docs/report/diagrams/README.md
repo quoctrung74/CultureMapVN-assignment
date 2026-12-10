@@ -56,9 +56,8 @@ Sau khi sửa nguồn, dựng lại cả SVG/PDF và kiểm tra hình trong báo
 
 Sơ đồ tổng quan dùng hai tệp PlantUML `chapter3-usecases*.puml`.
 Các hình trạng thái được lưu trong [`assets/chapter3/`](../assets/chapter3/).
-Sơ đồ use case của từng UC dùng các tệp `plantuml/usecase-uc01.puml`
-đến `plantuml/usecase-uc10.puml`. Mục 3.6 trình bày sơ đồ use case,
-đặc tả, sơ đồ tuần tự và sơ đồ hoạt động của từng UC theo thứ tự đó.
+Mục 3.6 trình bày sơ đồ use case riêng cho UC-01 đến UC-06 và UC-13 đến
+UC-15. UC-07 đến UC-12 dùng các sơ đồ tương tác tổng hợp ở cấp nhóm.
 
 ## Sơ đồ UC-01 đến UC-03
 
@@ -79,15 +78,16 @@ Bản chỉnh sửa trong Draw.io nằm tại [`drawio/uc04-06.drawio`](drawio/u
 sơ đồ cạnh bảng đặc tả của từng use case. Sơ đồ use case dùng trang A4 dọc.
 Mỗi sơ đồ tuần tự và hoạt động có một trang A4 riêng.
 
-## Sơ đồ UC-07 đến UC-10
+## Sơ đồ UC-07 đến UC-15
 
-[`drawio/uc07-10.drawio`](drawio/uc07-10.drawio) chứa tám sơ đồ của Nguyễn
-Quốc Trung, theo thứ tự sequence rồi activity của từng use case. Activity
-UC-10 thể hiện cả EF-02 khi tri thức không còn khả dụng và EF-03 khi truy
-xuất dữ liệu thất bại.
+[`drawio/knowledge-management-uc13-15.drawio`](drawio/knowledge-management-uc13-15.drawio)
+chứa tám sơ đồ của Nguyễn Quốc Trung, gồm một cặp sơ đồ tổng hợp cho UC-07
+đến UC-12 và một cặp cho mỗi use case UC-13 đến UC-15. Sơ đồ hoạt động
+UC-15 thể hiện EF-02 khi tri thức không còn khả dụng và EF-03 khi truy xuất
+dữ liệu thất bại.
 
 - `output/activity-uc*.pdf` và `output/sequence-uc*.pdf` được nhúng
-  trong mục của từng use case ở Chương 3.
+  ở Chương 3. Hai tệp có hậu tố `knowledge-management.pdf` là sơ đồ tổng hợp.
 - Chương 4 liên kết tới các sơ đồ tuần tự trong Chương 3.
 
 Khi thay đổi sơ đồ, xuất từng tab thành một PDF vector bằng Draw.io Desktop.

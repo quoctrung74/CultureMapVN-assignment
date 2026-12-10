@@ -15,8 +15,8 @@ rectangle "CultureMap VN - Khách và thành viên" {
   package "Đóng góp, báo cáo và lưu tri thức" {
     usecase "Gửi yêu cầu đóng góp\ntri thức mới\nUC-03" as Contribute
     usecase "Báo cáo tri thức\nsai hoặc lỗi thời\nUC-04" as Report
-    usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-08" as Track
-    usecase "Lưu tri thức yêu thích\nUC-10" as Save
+    usecase "Theo dõi trạng thái và\nkết quả yêu cầu đã gửi\nUC-13" as Track
+    usecase "Lưu tri thức yêu thích\nUC-15" as Save
   }
 }
 Guest --> Discover

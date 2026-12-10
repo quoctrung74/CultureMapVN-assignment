@@ -16,6 +16,24 @@
   \setlength{\LTpre}{4pt}%
 }
 
+\newenvironment{UseCaseSpecification}[2]{%
+  \ReportNeedSpace{70mm}%
+  \subsubsection{UC-#1 -- #2}%
+  \label{sec:uc#1}%
+  \UseCaseSpecificationStyle
+  \begin{longtable}{|L{32mm}|L{112mm}|}
+    \hline
+    \rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung}\\\hline
+    \endfirsthead
+    \hline
+    \rowcolor{gray!15}\textbf{Trường} & \textbf{Nội dung (tiếp theo)}\\\hline
+    \endhead
+    \endfoot
+    \endlastfoot
+}{%
+  \end{longtable}%
+}
+
 % Trang A4 danh rieng cho do thi day, giu nguyen kho anh vector.
 \newcommand{\UseCaseDiagramPage}[2]{%
   \newgeometry{top=13mm,bottom=13mm,left=11mm,right=11mm}%

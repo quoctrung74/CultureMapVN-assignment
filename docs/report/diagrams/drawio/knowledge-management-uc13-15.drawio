@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" pages="8">
-  <diagram name="seq7" id="CYa1S73D-U_rmwULOIgf">
+  <diagram name="seq-knowledge-management" id="CYa1S73D-U_rmwULOIgf">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1785,7 +1785,7 @@
             <mxGeometry height="40" width="583.0223642857143" x="664.423842857143" y="6140.639999999999" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-07 - Quản lý kho tri thức và nguồn tham khảo" plantUmlId="title_278" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-07 - Quản lý kho tri thức và nguồn tham khảo" id="-dvDcSrOKbBZeGg5VV3K-280">
+        <UserObject label="Quản lý kho tri thức và nguồn tham khảo" plantUmlId="title_278" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Quản lý kho tri thức và nguồn tham khảo" id="-dvDcSrOKbBZeGg5VV3K-280">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;" vertex="1">
             <mxGeometry height="24" width="371.94419999999997" x="514.5775285714286" y="121" as="geometry" />
           </mxCell>
@@ -2659,7 +2659,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="activity7" id="TU21pqjVy8cbdhKXYO80">
+  <diagram name="activity-knowledge-management" id="TU21pqjVy8cbdhKXYO80">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -4779,7 +4779,7 @@
             <mxGeometry height="22" width="22" x="724" y="6659" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-07 - Quản lý kho tri thức và nguồn tham khảo" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-07 - Quản lý kho tri thức và nguồn tham khảo" id="9OXkdasDlxXhr9ILq9cH-339">
+        <UserObject label="Quản lý kho tri thức và nguồn tham khảo" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Quản lý kho tri thức và nguồn tham khảo" id="9OXkdasDlxXhr9ILq9cH-339">
           <mxCell parent="1" style="text;align=center;verticalAlign=middle;html=1;fontColor=#000000;fontStyle=1;fontSize=24;container=0;" vertex="1">
             <mxGeometry height="40" width="2392" x="38" y="20" as="geometry" />
           </mxCell>
@@ -4821,12 +4821,12 @@
             <mxPoint x="2422.38" y="119" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <UserObject label="Quản trị viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-07 - Quản lý kho tri thức và nguồn tham khảo" id="PgFjp-8hvg9mQi16B1kF-8">
+        <UserObject label="Quản trị viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Quản lý kho tri thức và nguồn tham khảo" id="PgFjp-8hvg9mQi16B1kF-8">
           <mxCell parent="1" style="text;align=center;verticalAlign=middle;html=1;fontColor=#000000;fontStyle=1;fontSize=24;container=0;" vertex="1">
             <mxGeometry height="40" width="238" x="509" y="67" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Hệ thống" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-07 - Quản lý kho tri thức và nguồn tham khảo" id="PgFjp-8hvg9mQi16B1kF-11">
+        <UserObject label="Hệ thống" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Quản lý kho tri thức và nguồn tham khảo" id="PgFjp-8hvg9mQi16B1kF-11">
           <mxCell parent="1" style="text;align=center;verticalAlign=middle;html=1;fontColor=#000000;fontStyle=1;fontSize=24;container=0;" vertex="1">
             <mxGeometry height="40" width="238" x="1592" y="72" as="geometry" />
           </mxCell>
@@ -4834,7 +4834,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="seq8" id="DSAU0GxcngFWBs2GsY6l">
+  <diagram name="seq13" id="DSAU0GxcngFWBs2GsY6l">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -5441,12 +5441,12 @@
             <mxGeometry height="25.0" width="329.6144428571428" x="137.43020000000004" y="2348.12" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-08 chỉ truy xuất dữ liệu.&#10;Không thay đổi nội dung hoặc&#10;trạng thái nghiệp vụ của yêu cầu." plantUmlId="note_125" plantUmlBaseStyle="shape=note;size=10;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;fontColor=#000000;fontSize=13;align=left;spacingLeft=4;spacing=2;verticalAlign=middle;whiteSpace=wrap;html=1;shadow=0;" plantUmlBaseValue="UC-08 chỉ truy xuất dữ liệu.&#10;Không thay đổi nội dung hoặc&#10;trạng thái nghiệp vụ của yêu cầu." id="rK9XVs35UkgTcYYpIR9r-135">
+        <UserObject label="UC-13 chỉ truy xuất dữ liệu.&#10;Không thay đổi nội dung hoặc&#10;trạng thái nghiệp vụ của yêu cầu." plantUmlId="note_125" plantUmlBaseStyle="shape=note;size=10;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;fontColor=#000000;fontSize=13;align=left;spacingLeft=4;spacing=2;verticalAlign=middle;whiteSpace=wrap;html=1;shadow=0;" plantUmlBaseValue="UC-13 chỉ truy xuất dữ liệu.&#10;Không thay đổi nội dung hoặc&#10;trạng thái nghiệp vụ của yêu cầu." id="rK9XVs35UkgTcYYpIR9r-135">
           <mxCell parent="1" style="shape=note;size=10;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;fontColor=#000000;fontSize=13;align=left;spacingLeft=4;spacing=2;verticalAlign=middle;whiteSpace=wrap;html=1;shadow=0;container=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" vertex="1">
             <mxGeometry height="55.0" width="292.72303571428574" x="691.0757357142857" y="2411.43" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" plantUmlId="title_134" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="rK9XVs35UkgTcYYpIR9r-136">
+        <UserObject label="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" plantUmlId="title_134" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="rK9XVs35UkgTcYYpIR9r-136">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" vertex="1">
             <mxGeometry height="24.0" width="393.8385000000002" x="361.80666071428556" y="30.0" as="geometry" />
           </mxCell>
@@ -5841,7 +5841,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="activity8" id="MRU60lqRBfeX3qogGF0L">
+  <diagram name="activity13" id="MRU60lqRBfeX3qogGF0L">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -6627,7 +6627,7 @@
             <mxGeometry height="22.0" width="22" x="934" y="3243.0" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="WcXhsjVwZji1PB_OJPem-145">
+        <UserObject label="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="WcXhsjVwZji1PB_OJPem-145">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;fontColor=#000000;" vertex="1">
             <mxGeometry height="31.0" width="2172" x="48" y="23.0" as="geometry" />
           </mxCell>
@@ -6659,12 +6659,12 @@
             <mxPoint x="48" y="120.0" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <UserObject label="Thành viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="nCSv8DdLObXoR1lO1-U9-4">
+        <UserObject label="Thành viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="nCSv8DdLObXoR1lO1-U9-4">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;fontColor=#000000;" vertex="1">
             <mxGeometry height="31.0" width="316" x="256" y="77.0" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Hệ thống" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-08: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="nCSv8DdLObXoR1lO1-U9-5">
+        <UserObject label="Hệ thống" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-13: Theo dõi trạng thái và kết quả yêu cầu đã gửi" id="nCSv8DdLObXoR1lO1-U9-5">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;fontColor=#000000;" vertex="1">
             <mxGeometry height="31.0" width="316" x="1342" y="77.0" as="geometry" />
           </mxCell>
@@ -6708,7 +6708,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="hIQxDC_UjCQxO8azS0ke" name="seq9">
+  <diagram id="hIQxDC_UjCQxO8azS0ke" name="seq14">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -7506,7 +7506,7 @@
             <mxGeometry height="86" width="352.470207142857" x="1380.2552714285716" y="4126.99" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-09: Quản lý trạng thái tài khoản thành viên" plantUmlId="title_149" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-09: Quản lý trạng thái tài khoản thành viên" id="7h4Nhd6wob3UyYCQDJq7-321">
+        <UserObject label="UC-14: Quản lý trạng thái tài khoản thành viên" plantUmlId="title_149" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-14: Quản lý trạng thái tài khoản thành viên" id="7h4Nhd6wob3UyYCQDJq7-321">
           <mxCell parent="1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;container=0;" vertex="1">
             <mxGeometry height="24" width="350.4120000000001" x="1130.8006285714287" y="1148" as="geometry" />
           </mxCell>
@@ -7979,7 +7979,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="9lZn8Z5oLY4oeiEd13hq" name="activity9">
+  <diagram id="9lZn8Z5oLY4oeiEd13hq" name="activity14">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -8976,7 +8976,7 @@
             <mxGeometry height="22" width="22" x="1398" y="5244" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-09: Quản lý trạng thái tài khoản thành viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-09: Quản lý trạng thái tài khoản thành viên" id="kH4W0KfqdBQa7X9rGqMY-125">
+        <UserObject label="UC-14: Quản lý trạng thái tài khoản thành viên" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-14: Quản lý trạng thái tài khoản thành viên" id="kH4W0KfqdBQa7X9rGqMY-125">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;fontColor=#000000;container=0;" vertex="1">
             <mxGeometry height="31" width="2252" x="1172" y="1382" as="geometry" />
           </mxCell>
@@ -8989,7 +8989,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="DQhUoBsLdTLiLHh-HKU9" name="seq10">
+  <diagram id="DQhUoBsLdTLiLHh-HKU9" name="seq15">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -9799,7 +9799,7 @@
             <mxGeometry height="86" width="317.9659214285714" x="242.9009285714285" y="6570.299999999999" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-10: Lưu tri thức" plantUmlId="title_173" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-10: Lưu tri thức" id="lVpnyWo6vXq1mFdZZbIZ-225">
+        <UserObject label="UC-15: Lưu tri thức" plantUmlId="title_173" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Lưu tri thức" id="lVpnyWo6vXq1mFdZZbIZ-225">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;" vertex="1">
             <mxGeometry height="24" width="148.04240000000001" x="131.19978928571425" y="2800" as="geometry" />
           </mxCell>
@@ -10461,7 +10461,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="SoipyCK3QveWngiU4ZWd" name="activity10">
+  <diagram id="SoipyCK3QveWngiU4ZWd" name="activity15">
     <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -11554,7 +11554,7 @@
             <mxGeometry height="22" width="22" x="1226" y="5420" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="UC-10: Lưu tri thức" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-10: Lưu tri thức" id="Sgm0ruZisUAtxKw71osB-142">
+        <UserObject label="UC-15: Lưu tri thức" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="UC-15: Lưu tri thức" id="Sgm0ruZisUAtxKw71osB-142">
           <mxCell parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;container=0;fontColor=#000000;" vertex="1">
             <mxGeometry height="31" width="2202" x="985" y="1524" as="geometry" />
           </mxCell>

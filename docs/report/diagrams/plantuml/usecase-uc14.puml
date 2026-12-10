@@ -7,7 +7,7 @@ skinparam ranksep 39
 actor "Quản trị viên" as Admin
 
 rectangle "CultureMap VN" {
-  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-09" as Manage
+  usecase "Quản lý trạng thái\ntài khoản thành viên\nUC-14" as Manage
   usecase "Xem danh sách\ntài khoản thành viên" as List
   usecase "Tìm kiếm hoặc lọc tài khoản" as Find
   usecase "Vô hiệu hóa hoặc\nkhôi phục tài khoản" as SetStatus

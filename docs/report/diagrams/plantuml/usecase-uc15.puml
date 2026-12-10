@@ -8,7 +8,7 @@ actor "Thành viên" as Member
 
 rectangle "CultureMap VN" {
   usecase "Xem chi tiết tri thức\nvà nguồn tham khảo\nUC-02" as Read
-  usecase "Lưu tri thức yêu thích\nUC-10" as Save
+  usecase "Lưu tri thức yêu thích\nUC-15" as Save
   usecase "Kiểm tra quyền, điều kiện công khai\nvà liên kết lưu hiện có" as Check
   usecase "Xem danh sách\ntri thức đã lưu" as List
   usecase "Bỏ lưu tri thức" as Unsave
