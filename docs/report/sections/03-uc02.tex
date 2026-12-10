@@ -18,13 +18,12 @@
   một tri thức cùng các tư liệu tham khảo gắn với đúng phiên bản đó. Use case không yêu cầu đăng nhập
   (BR-01). Bảo đảm người dùng có thể tự đối chiếu thông tin và mọi nội dung hiển thị đều truy nguyên
   được nguồn.\\\hline
-\textbf{Trigger} & Người dùng chọn một tri thức từ danh sách theo địa phương hoặc danh mục (UC-01),
-  từ danh sách tri thức đã lưu (UC-10), hoặc truy cập trực tiếp đường dẫn trang chi tiết.\\\hline
+\textbf{Trigger} & Người dùng chọn một tri thức từ danh sách theo địa phương hoặc danh mục, hoặc
+  từ danh sách tri thức đã lưu, hoặc truy cập trực tiếp đường dẫn trang chi tiết.\\\hline
 \textbf{Preconditions} & \textbf{1.} Người dùng có định danh (slug) của tri thức cần xem thông qua danh
   sách hoặc đường dẫn.\\\hline
 \textbf{Postconditions} & \textbf{Thành công:} Nội dung phiên bản công khai hiện hành và tư liệu tham
-  khảo của đúng phiên bản đó được hiển thị. Trang chi tiết xác định mã tri thức và số phiên bản đang xem
-  để phục vụ UC-04 và UC-10. Không có dữ liệu hoặc trạng thái nghiệp vụ nào bị thay đổi.\\
+  khảo của đúng phiên bản đó được hiển thị. Trang chi tiết xác định mã tri thức và số phiên bản đang xem. Không có dữ liệu hoặc trạng thái nghiệp vụ nào bị thay đổi.\\
   & \textbf{Thất bại:} Không có nội dung \texttt{DRAFT}, \texttt{ARCHIVED}, minh chứng chưa công khai
   hay dữ liệu tài khoản nào được trả về. Hệ thống thông báo nguyên nhân cho người dùng.\\\hline
 \textbf{Main Flow} & \textbf{1.} Người dùng chọn một tri thức.\\
@@ -39,12 +38,8 @@
   & \textbf{6.} Người dùng đọc nội dung và tư liệu tham khảo. Use case kết thúc.\\\hline
 \textbf{Alternative Flows} & \textbf{AF-01 – Mở nguồn trực tuyến.} Rẽ từ bước 6. Người dùng chọn một tư
   liệu có URL được công bố. Hệ thống mở URL trong thẻ mới và giữ nguyên trang chi tiết. Nguồn in chỉ
-  hiển thị thông tin nhận diện, không có liên kết (BR-05). Tiếp tục bước 6.\\
-  & \textbf{AF-02 – Báo cáo thông tin sai lệch (điểm mở rộng của UC-04).} Rẽ từ bước 6. Người dùng chọn
-  báo cáo tri thức. Nếu người dùng chưa đăng nhập, hệ thống yêu cầu đăng nhập; sau khi đăng nhập thành
-  công, hệ thống đưa người dùng trở lại trang chi tiết. Nếu tài khoản không phải thành viên
-  \texttt{ACTIVE}, hệ thống thông báo không thể thực hiện chức năng (BR-06). Ngược lại, hệ thống chuyển
-  sang UC-04 kèm mã tri thức và số phiên bản đang xem. Use case kết thúc.\\\hline
+  hiển thị thông tin nhận diện, không có liên kết (BR-05). Tiếp tục bước 6.
+  \\\hline
 \textbf{Exception Flows} & \textbf{EF-01 – Tri thức không khả dụng.} Tại bước 2. Nếu tri thức không tồn
   tại, đã chuyển sang \texttt{ARCHIVED} hoặc chưa có phiên bản công bố, hệ thống hiển thị cùng một thông
   báo “nội dung không tồn tại hoặc không còn hiển thị” cho mọi trường hợp và không trả về bất kỳ dữ liệu
