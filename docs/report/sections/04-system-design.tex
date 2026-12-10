@@ -2,9 +2,140 @@
 \label{sec:design}
 
 \subsection{Kiến trúc và biện luận lựa chọn}
+\label{sec:system-architecture}
 
+CultureMap VN sử dụng kiến trúc web client--server ba tầng. Tầng trình bày
+gồm giao diện bản đồ, tra cứu, đóng góp và quản trị trên trình duyệt. Tầng
+ứng dụng cung cấp REST API và thực thi các quy tắc nghiệp vụ. Tầng dữ liệu
+sử dụng PostgreSQL để lưu tài khoản, tri thức, phiên bản, tư liệu và lịch sử
+xử lý. Hình~\ref{fig:culturemap-architecture} thể hiện đường đi của yêu cầu
+từ giao diện đến cơ sở dữ liệu.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    component/.style={draw, rounded corners=2pt, align=center,
+      minimum height=15mm, inner sep=5pt},
+    link/.style={->, semithick},
+    font=\small
+  ]
+    \node[component, text width=33mm] (web) at (0,0)
+      {\textbf{Tầng trình bày}\\React trên trình duyệt};
+    \node[component, text width=42mm] (api) at (5.9,0)
+      {\textbf{Tầng ứng dụng}\\NestJS Modular Monolith};
+    \node[component, text width=28mm] (db) at (11.8,0)
+      {\textbf{Tầng dữ liệu}\\PostgreSQL};
+    \draw[link] (web.east) -- node[above, font=\footnotesize] {REST API} (api.west);
+    \draw[link] (api.east) -- node[above, font=\footnotesize] {Prisma ORM} (db.west);
+  \end{tikzpicture}
+  \caption{Kiến trúc ba tầng của CultureMap VN}
+  \label{fig:culturemap-architecture}
+\end{figure}
+
+Backend được tổ chức theo mô hình \textbf{Modular Monolith}. Các mô-đun
+được triển khai cùng nhau trong một ứng dụng NestJS và gọi nhau qua các
+dịch vụ nội bộ do từng mô-đun cung cấp. Các nhóm chức năng chính được tóm
+tắt dưới đây. Bảng~\ref{tab:backend-module-responsibilities} trình bày trách
+nhiệm của từng mô-đun hiện thực.
+
+\begin{itemize}
+  \item \textbf{Tài khoản và phân quyền} quản lý xác thực, vai trò và trạng thái tài khoản.
+  \item \textbf{Khám phá và bài đã lưu} cung cấp dữ liệu địa phương, tìm kiếm,
+        bài đọc công khai và danh sách lưu của thành viên.
+  \item \textbf{Kho tri thức và tư liệu} quản lý bản nháp, phiên bản, nguồn
+        tham khảo và thao tác công bố hoặc lưu trữ.
+  \item \textbf{Đóng góp và báo cáo} tiếp nhận yêu cầu, quản lý quyết định
+        kiểm chứng và gọi dịch vụ xuất bản khi đủ điều kiện.
+\end{itemize}
+
+Hỏi đáp RAG là mô-đun dự kiến bổ sung theo Chương~\ref{sec:ai}. Mô-đun
+truy xuất tư liệu đã kiểm chứng trong phạm vi phiên bản công khai đang đọc.
+Việc lập chỉ mục tư liệu được thực hiện sau khi giao dịch công bố hoàn tất,
+qua đó luồng xuất bản và đọc bài tiếp tục hoạt động khi dịch vụ AI gặp lỗi.
+
+\ReportBlockHeading{Biện luận lựa chọn}
+Tính nhất quán của luồng kiểm chứng là căn cứ chính cho lựa chọn này. Khi
+phê duyệt đóng góp, backend tạo tri thức và phiên bản đầu tiên, gắn nguồn,
+ghi nhật ký và cập nhật trạng thái đóng góp trong một giao dịch PostgreSQL
+(FR-19, FR-33, BR-11). Khi công bố bản sửa để xử lý báo cáo, giao dịch bảo
+toàn phiên bản cũ, cập nhật phiên bản hiện hành, gắn phiên bản khắc phục với
+báo cáo và chuyển báo cáo sang \texttt{RESOLVED} (FR-24, BR-15, BR-16).
+Nếu một bước thất bại, toàn bộ thay đổi của giao dịch được hoàn tác.
+
+Với bộ dữ liệu ban đầu của khoảng 3--5 tỉnh/thành, một backend giúp nhóm
+giảm số thành phần phải cấu hình, triển khai và theo dõi. Ranh giới mô-đun
+cho phép phân công theo nghiệp vụ và kiểm thử độc lập các quy tắc xử lý,
+phù hợp với NFR-09. Đổi lại, các mô-đun backend được triển khai và mở rộng
+năng lực xử lý cùng nhau. Theo NFR-01, nhóm sẽ đo p95 của API tra cứu với 20
+yêu cầu đồng thời và đối chiếu với ngưỡng 2 giây.
+
+\ReportNeedSpace{65mm}
 \subsection{Công nghệ và design pattern}
+\label{sec:technology-patterns}
 
+Bảng~\ref{tab:culturemap-technology} trình bày bộ công nghệ được chọn cho
+ứng dụng và phương án tích hợp RAG.
+
+\begin{table}[H]
+  \centering
+  \caption{Công nghệ sử dụng trong CultureMap VN}
+  \label{tab:culturemap-technology}
+  \begin{tabularx}{\linewidth}{@{}L{26mm}L{44mm}Y@{}}
+    \toprule
+    \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\
+    \midrule
+    Giao diện & React, TypeScript, Vite &
+      Xây dựng giao diện khám phá, đóng góp và quản trị. \\
+    Bản đồ & Leaflet, GeoJSON &
+      Hiển thị và chọn vùng tỉnh/thành theo mã địa phương đồng nhất với cơ sở dữ liệu. \\
+    Backend & NestJS, TypeScript, REST API &
+      Tổ chức mô-đun, tiếp nhận yêu cầu HTTP và thực thi quy tắc nghiệp vụ. \\
+    Cơ sở dữ liệu & PostgreSQL, Prisma ORM 7 &
+      Lưu dữ liệu quan hệ, quản lý thay đổi lược đồ và thực hiện giao dịch. \\
+    Ảnh và minh chứng & Kho đối tượng tương thích S3 &
+      Lưu tệp và kiểm soát truy cập minh chứng. PostgreSQL lưu định danh tệp và thông tin xuất xứ. \\
+    Hỏi đáp RAG & \texttt{pgvector}, API mô hình AI (dự kiến) &
+      Truy xuất đoạn tư liệu theo phiên bản và sinh câu trả lời có căn cứ. \\
+    Môi trường chạy & Docker Compose &
+      Khởi chạy frontend, backend và PostgreSQL với cấu hình dùng chung khi phát triển và trình diễn. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+PostgreSQL thực thi khóa ngoại và ràng buộc duy nhất, chẳng hạn số phiên
+bản duy nhất trong phạm vi một tri thức. Nhóm dùng Prisma Schema để khai báo
+mô hình quan hệ, Prisma Migrate để quản lý thay đổi lược đồ và Prisma Client
+để truy cập dữ liệu. Tìm địa phương không dấu dựa trên tên đã chuẩn hóa.
+Khi triển khai truy xuất véc-tơ, nhóm bật \texttt{pgvector} bằng migration SQL
+và dùng truy vấn SQL có tham số để thao tác với cột véc-tơ qua Prisma.\footnote{%
+  Xem \href{https://www.prisma.io/docs/orm/v7/prisma-schema/postgresql-extensions}{tài liệu Prisma ORM 7 về phần mở rộng PostgreSQL}.}
+
+\ReportBlockHeading{Mẫu thiết kế áp dụng}
+\begin{itemize}
+  \item \textbf{Service Layer (lớp dịch vụ).} Controller tiếp nhận yêu cầu,
+        kiểm tra định dạng đầu vào và chuyển cho service. Service thực thi
+        quy tắc nghiệp vụ và xác định ranh giới giao dịch. Lớp dịch vụ xuất
+        bản dùng giao dịch tương tác \texttt{\$transaction()} của Prisma để
+        kiểm tra trạng thái hiện hành và ghi toàn bộ thay đổi. Cập nhật có
+        điều kiện theo trạng thái và ràng buộc duy nhất giúp tránh xử lý trùng
+        khi có yêu cầu đồng thời (NFR-07, NFR-13).\footnote{%
+          Xem \href{https://www.prisma.io/docs/orm/v7/prisma-client/queries/transactions}{tài liệu Prisma ORM 7 về giao dịch}.}
+  \item \textbf{Dependency Injection (tiêm phụ thuộc).} NestJS cung cấp các
+        service và thành phần truy cập dữ liệu qua cơ chế provider. Mỗi
+        mô-đun chỉ xuất các dịch vụ cần dùng chung, giúp mô-đun đóng góp gọi
+        nghiệp vụ xuất bản và cho phép thay phụ thuộc khi kiểm thử. Guard tại
+        backend kiểm tra vai trò và trạng thái tài khoản trên API có đặc
+        quyền. Service kiểm tra quyền trên từng đối tượng, chẳng hạn thành
+        viên chỉ được xem yêu cầu do mình gửi.\footnote{%
+          Xem tài liệu NestJS về \href{https://docs.nestjs.com/modules}{mô-đun}
+          và \href{https://docs.nestjs.com/guards}{Guard}.}
+  \item \textbf{Adapter (bộ chuyển đổi).} Mô-đun RAG gọi mô hình qua một giao
+        diện nội bộ. Adapter chuyển yêu cầu sang định dạng của nhà cung cấp
+        và chuẩn hóa phản hồi, để nghiệp vụ truy xuất tư liệu và kiểm tra
+        phạm vi phiên bản không phụ thuộc vào API của mô hình cụ thể.
+\end{itemize}
+
+\ReportNeedSpace{42mm}
 \subsection{Thiết kế cơ sở dữ liệu}
 \label{sec:database-design}
 \subsubsection{Mục tiêu và nguyên tắc thiết kế}
@@ -278,6 +409,94 @@ chứng riêng tư không cần thiết.
 \subsubsection{Chuẩn hóa và ràng buộc dữ liệu}
 
 \subsection{Thiết kế lớp và trách nhiệm}
+
+\subsubsection{Phân hệ và mô-đun nghiệp vụ}
+\label{sec:module-decomposition}
+
+Giao diện gồm phân hệ \textbf{Khám phá công khai} cho bản đồ, tìm kiếm và
+đọc bài, phân hệ \textbf{Thành viên} cho gửi yêu cầu, theo dõi kết quả và lưu
+bài, cùng phân hệ \textbf{Quản trị} cho kiểm chứng, quản lý kho tri thức và
+trạng thái tài khoản. Các phân hệ dùng chung REST API của backend. Trách
+nhiệm xử lý được giao theo nghiệp vụ, vì cùng một mô-đun có thể phục vụ
+nhiều phân hệ. Ví dụ, mô-đun Đóng góp tiếp nhận đề xuất từ giao diện thành
+viên và xử lý quyết định kiểm chứng từ giao diện quản trị.
+
+\begin{longtable}{@{}L{32mm}L{93mm}L{25mm}@{}}
+\caption{Trách nhiệm của các mô-đun backend}\label{tab:backend-module-responsibilities}\\
+\toprule
+\textbf{Mô-đun} & \textbf{Trách nhiệm và dữ liệu phụ trách} & \textbf{Use case / yêu cầu}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mô-đun} & \textbf{Trách nhiệm và dữ liệu phụ trách} & \textbf{Use case / yêu cầu}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Tài khoản và phân quyền & Xác thực, cung cấp thông tin người dùng đăng nhập
+và quản lý vai trò, trạng thái tài khoản. Cung cấp cơ chế kiểm tra quyền cho
+các API yêu cầu đăng nhập. & UC-14, FR-10, FR-31\\
+\addlinespace
+Khám phá & Cung cấp dữ liệu hiển thị bản đồ, tìm địa phương và lọc tri thức
+theo địa phương, danh mục, từ khóa. Trang chi tiết lấy nội dung và nguồn
+từ phiên bản công khai hiện hành do Kho tri thức cung cấp. & UC-01, UC-02, FR-06\\
+\addlinespace
+Kho tri thức & Phụ trách tri thức, phiên bản và liên kết nguồn theo phiên
+bản. Biên soạn, công bố và lưu trữ tri thức, đồng thời quản lý dữ liệu tham
+chiếu về địa phương và danh mục. & UC-07--UC-11\\
+\addlinespace
+Tư liệu & Quản lý thông tin nguồn, xuất xứ, ảnh và tệp minh chứng. Cung cấp
+tư liệu cho các mô-đun sử dụng và bảo toàn thông tin nguồn đã được dùng để
+công bố từng phiên bản. & UC-12, FR-29\\
+\addlinespace
+Đóng góp & Tiếp nhận đề xuất tri thức mới, quản lý vòng đời kiểm chứng và
+lưu kết quả cho người gửi. Phụ trách nội dung đề xuất gốc, minh chứng đính
+kèm và liên kết đến tri thức được tạo khi phê duyệt. & UC-03, UC-05, UC-13\\
+\addlinespace
+Báo cáo sai lệch & Tiếp nhận phản ánh, theo dõi trạng thái và lưu kết quả
+xử lý. Phụ trách liên kết đến phiên bản bị phản ánh và phiên bản khắc phục
+của cùng tri thức. & UC-04, UC-06, UC-13\\
+\addlinespace
+Bài đã lưu & Quản lý liên kết giữa thành viên và tri thức. Khi mở lại bài,
+kiểm tra điều kiện công khai để trả về phiên bản hiện hành hoặc thông báo
+bài không còn khả dụng. & UC-15\\
+\addlinespace
+Nhật ký nghiệp vụ & Ghi sự kiện vào \texttt{AuditLog}, gồm đối tượng tác động,
+người thực hiện, thời điểm và thông tin chuyển trạng thái khi có. Cung cấp
+lịch sử để đối chiếu các quyết định nghiệp vụ. & FR-34, NFR-08\\
+\addlinespace
+Hỏi đáp RAG (dự kiến) & Lập chỉ mục các đoạn tư liệu theo phiên bản công
+khai, truy xuất căn cứ và sinh câu trả lời trong phạm vi phiên bản đang đọc.
+Thông báo khi tư liệu chưa đủ để trả lời. & Chương~\ref{sec:ai}\\
+\end{longtable}
+
+\subsubsection{Phối hợp giữa các mô-đun}
+\label{sec:module-collaboration}
+
+Mỗi mô-đun chịu trách nhiệm kiểm tra quy tắc và ghi dữ liệu thuộc phạm vi
+của mình. Mô-đun khác truy cập qua dịch vụ nội bộ được cung cấp. Kho tri thức
+cung cấp điều kiện đọc phiên bản công khai dùng chung cho Khám phá, Bài đã
+lưu và Hỏi đáp RAG. Với UC-13, danh sách yêu cầu đã gửi lấy dữ liệu từ Đóng
+góp và Báo cáo sai lệch theo định danh thành viên đang đăng nhập. Từng
+mô-đun kiểm tra quyền sở hữu trước khi trả chi tiết yêu cầu.
+
+Khi một thao tác ghi dữ liệu qua nhiều mô-đun, dịch vụ điều phối mở một giao
+dịch Prisma và truyền cùng ngữ cảnh giao dịch cho các dịch vụ được gọi. Hai
+luồng sau minh họa cách phân công trách nhiệm.
+
+\begin{itemize}
+  \item \textbf{Phê duyệt đóng góp (UC-05).} Đóng góp kiểm tra yêu cầu đang
+        ở trạng thái \texttt{IN\_REVIEW} và gọi Kho tri thức để tạo tri thức,
+        gắn tư liệu đã chọn và công bố phiên bản đầu tiên. Đóng góp liên kết
+        tri thức mới với đề xuất gốc và chuyển yêu cầu sang \texttt{APPROVED}.
+        Nhật ký nghiệp vụ ghi các sự kiện tương ứng trong cùng giao dịch.
+  \item \textbf{Công bố bản sửa để giải quyết báo cáo (UC-06).} Báo cáo sai
+        lệch xác nhận yêu cầu ở trạng thái \texttt{ACCEPTED}. Kho tri thức
+        kiểm tra bản nháp, nguồn và phiên bản dùng làm cơ sở trước khi công bố
+        bản sửa. Báo cáo sai lệch gắn phiên bản khắc phục và chuyển yêu cầu
+        sang \texttt{RESOLVED}. Nhật ký nghiệp vụ ghi nhận việc công bố và
+        giải quyết báo cáo trong cùng giao dịch.
+\end{itemize}
 
 \subsection{Thiết kế tương tác}
 \subsubsection{Sơ đồ tuần tự của UC-01 đến UC-15}
