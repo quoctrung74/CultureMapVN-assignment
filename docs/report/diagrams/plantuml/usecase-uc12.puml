@@ -1,0 +1,19 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Cập nhật tư liệu\ntham khảo\nUC-12" as UpdateSource
+  usecase "Đối chiếu nguồn của\nphiên bản đã công bố" as CheckUsage
+  note bottom of UpdateSource
+    Bảo toàn thông tin nguồn
+    tại thời điểm công bố.
+  end note
+}
+
+Admin --> UpdateSource
+UpdateSource ..> CheckUsage : <<include>>
+@enduml

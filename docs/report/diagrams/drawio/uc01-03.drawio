@@ -278,13 +278,13 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="c3" value="act UC-02" style="shape=umlFrame;whiteSpace=wrap;html=1;width=100;height=26;align=left;spacingLeft=6;fontStyle=1;fontSize=12;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="5" y="5.0" width="1052.0" height="1449.8" as="geometry" />
+          <mxGeometry x="5" y="5.0" width="1052.0" height="1125.8" as="geometry" />
         </mxCell>
         <mxCell id="c5" value="Người dùng (Guest / Member)" style="swimlane;html=1;startSize=30;fillColor=none;fontStyle=1;fontSize=12;collapsible=0;" vertex="1" parent="1">
-          <mxGeometry x="20.0" y="50.0" width="450.0" height="1384.8" as="geometry" />
+          <mxGeometry x="20.0" y="50.0" width="450.0" height="1060.8" as="geometry" />
         </mxCell>
         <mxCell id="c6" value="Hệ thống CultureMap VN" style="swimlane;html=1;startSize=30;fillColor=none;fontStyle=1;fontSize=12;collapsible=0;" vertex="1" parent="1">
-          <mxGeometry x="482.0" y="50.0" width="555.0" height="1384.8" as="geometry" />
+          <mxGeometry x="482.0" y="50.0" width="555.0" height="1060.8" as="geometry" />
         </mxCell>
         <mxCell id="c7" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="233.0" y="88.0" width="24.0" height="24.0" as="geometry" />
@@ -345,21 +345,6 @@
         </mxCell>
         <mxCell id="c26" value="Mở URL nguồn&lt;br&gt;trong thẻ mới" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="519.5" y="1039.0" width="110.0" height="42.0" as="geometry" />
-        </mxCell>
-        <mxCell id="c29" value="" style="rhombus;html=1;" vertex="1" parent="1">
-          <mxGeometry x="230.0" y="1106.0" width="30.0" height="30.0" as="geometry" />
-        </mxCell>
-        <mxCell id="c30" value="Đăng nhập" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="340.0" y="1171.0" width="110.0" height="28.0" as="geometry" />
-        </mxCell>
-        <mxCell id="c31" value="" style="rhombus;html=1;" vertex="1" parent="1">
-          <mxGeometry x="230.0" y="1234.0" width="30.0" height="30.0" as="geometry" />
-        </mxCell>
-        <mxCell id="c32" value="UC-04: Báo cáo sai lệch ⋔" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="161.9" y="1299.0" width="166.2" height="28.0" as="geometry" />
-        </mxCell>
-        <mxCell id="c33" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="232.0" y="1376.8" width="26.0" height="26.0" as="geometry" />
         </mxCell>
         <mxCell id="c34" value="" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c8">
           <mxGeometry relative="1" as="geometry" />
@@ -460,11 +445,6 @@
             <mxPoint x="46.5" y="-11.0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c55" value="[báo cáo]" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c24" target="c29">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="47.1" y="-10.6" as="offset" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="c56" value="" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c26" target="c22">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -472,32 +452,6 @@
               <mxPoint x="389.8" y="868.0" />
             </Array>
           </mxGeometry>
-        </mxCell>
-        <mxCell id="c59" value="[chưa đăng nhập]" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c29" target="c30">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="395.0" y="1121.0" />
-            </Array>
-            <mxPoint x="-21.7" y="-11.0" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c60" value="[đã đăng nhập]" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c29" target="c31">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="49.5" y="-33.0" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c61" value="" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c30" target="c31">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="395.0" y="1249.0" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c62" value="" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c31" target="c32">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="c63" value="" style="edgeStyle=none;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;rounded=0;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c32" target="c33">
-          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c3t" value="Xem chi tiết tri thức và nguồn tham khảo" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;whiteSpace=nowrap;" vertex="1" parent="1">
           <mxGeometry x="113" y="8.0" width="263" height="20.0" as="geometry" />
@@ -1113,22 +1067,22 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="F0" value="sd UC-02" style="shape=umlFrame;whiteSpace=wrap;html=1;width=90;height=26;align=left;spacingLeft=6;fontStyle=1;fontSize=12;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="5" y="5.0" width="1121.4" height="1270.0" as="geometry" />
+          <mxGeometry x="5" y="5.0" width="1121.4" height="1033.0" as="geometry" />
         </mxCell>
         <mxCell id="L0" value=":Người dùng" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;verticalAlign=top;spacingTop=60;outlineConnect=0;portConstraint=eastwest;size=56;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="81" y="50.0" width="28" height="1205.0" as="geometry" />
+          <mxGeometry x="81" y="50.0" width="28" height="968.0" as="geometry" />
         </mxCell>
         <mxCell id="L1" value="«boundary»&lt;br&gt;:KnowledgeDetailUI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="328.3" y="50.0" width="124.3" height="1205.0" as="geometry" />
+          <mxGeometry x="328.3" y="50.0" width="124.3" height="968.0" as="geometry" />
         </mxCell>
         <mxCell id="L2" value="«control»&lt;br&gt;:KnowledgeController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="572.6" y="50.0" width="134" height="1205.0" as="geometry" />
+          <mxGeometry x="572.6" y="50.0" width="134" height="968.0" as="geometry" />
         </mxCell>
         <mxCell id="L3" value="«repository»&lt;br&gt;:KnowledgeRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="796.3" y="50.0" width="138.1" height="1205.0" as="geometry" />
+          <mxGeometry x="796.3" y="50.0" width="138.1" height="968.0" as="geometry" />
         </mxCell>
         <mxCell id="L4" value="«repository»&lt;br&gt;:SourceRepository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="964.4" y="50.0" width="117" height="1205.0" as="geometry" />
+          <mxGeometry x="964.4" y="50.0" width="117" height="968.0" as="geometry" />
         </mxCell>
         <mxCell id="A0" value="" style="html=1;points=[];fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="860.3" y="194.0" width="10" height="42.0" as="geometry" />
@@ -1140,10 +1094,10 @@
           <mxGeometry x="1017.9" y="560.0" width="10" height="42.0" as="geometry" />
         </mxCell>
         <mxCell id="A3" value="" style="html=1;points=[];fillColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="634.6" y="160.0" width="10" height="1079.0" as="geometry" />
+          <mxGeometry x="634.6" y="160.0" width="10" height="842.0" as="geometry" />
         </mxCell>
         <mxCell id="A4" value="" style="html=1;points=[];fillColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="385.5" y="126.0" width="10" height="1113.0" as="geometry" />
+          <mxGeometry x="385.5" y="126.0" width="10" height="876.0" as="geometry" />
         </mxCell>
         <mxCell id="s11" value="openDetail(slug)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
@@ -1245,26 +1199,8 @@
             <mxPoint x="95" y="964.0" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="s27" value="report()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="95" y="1048.0" as="sourcePoint" />
-            <mxPoint x="385.5" y="1048.0" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="s28" value="chuyển tới đăng nhập, sau đó quay lại trang chi tiết" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="385.5" y="1118.0" as="sourcePoint" />
-            <mxPoint x="95" y="1118.0" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="s29" value="ref" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="83" y="1160.0" width="951.9" height="40.0" as="geometry" />
-        </mxCell>
-        <mxCell id="s30" value="UC-04: Báo cáo tri thức sai hoặc lỗi thời (itemId, revisionId)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="127" y="1164.0" width="899.9" height="32.0" as="geometry" />
-        </mxCell>
         <mxCell id="s33" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="61" y="254.0" width="995.9" height="971.0" as="geometry" />
+          <mxGeometry x="61" y="254.0" width="995.9" height="752.0" as="geometry" />
         </mxCell>
         <mxCell id="s34" value="[item = null hoặc status ≠ PUBLISHED hoặc currentRevisionId = null – EF-01]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="107" y="254.0" width="945.9" height="20.0" as="geometry" />
@@ -1307,18 +1243,6 @@
         </mxCell>
         <mxCell id="s44" value="[chọn nguồn trực tuyến – AF-01]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="114" y="882.0" width="299.5" height="20.0" as="geometry" />
-        </mxCell>
-        <mxCell id="s45" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="68" y="1000.0" width="981.9" height="210.0" as="geometry" />
-        </mxCell>
-        <mxCell id="s46" value="[chọn &quot;Báo cáo&quot; – AF-02, «extend»]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="114" y="1000.0" width="931.9" height="20.0" as="geometry" />
-        </mxCell>
-        <mxCell id="s49" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="75" y="1070.0" width="335.5" height="76.0" as="geometry" />
-        </mxCell>
-        <mxCell id="s50" value="[chưa đăng nhập]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="121" y="1070.0" width="285.5" height="20.0" as="geometry" />
         </mxCell>
         <mxCell id="F0t" value="Xem chi tiết tri thức và nguồn tham khảo" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;whiteSpace=nowrap;" vertex="1" parent="1">
           <mxGeometry x="103" y="8.0" width="263" height="20.0" as="geometry" />

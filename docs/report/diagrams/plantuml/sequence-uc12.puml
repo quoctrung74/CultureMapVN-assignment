@@ -1,0 +1,48 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Tư liệu" as Sources
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn tư liệu cần cập nhật
+UI -> Sources ++ : Yêu cầu chi tiết tư liệu
+Sources -> Sources : Kiểm tra phiên và quyền Admin
+opt Có quyền
+  Sources -> DB ++ : Đọc tư liệu
+  DB --> Sources -- : Thông tin tư liệu hoặc không tìm thấy
+end
+Sources --> UI -- : Dữ liệu hoặc từ chối (EF-01)
+UI --> Admin -- : Hiển thị biểu mẫu hoặc báo lỗi
+
+opt Đã mở biểu mẫu
+  Admin -> UI ++ : Sửa tư liệu và yêu cầu lưu
+  UI -> Sources ++ : Gửi dữ liệu cập nhật
+  Sources -> Sources : Kiểm tra lại quyền và dữ liệu
+  alt EF-01 hoặc EF-02 · Yêu cầu không hợp lệ
+    Sources -> Sources : Xác định nguyên nhân từ chối
+  else Yêu cầu hợp lệ
+    Sources -> DB ++ : Đọc tư liệu và các phiên bản đã dùng
+    DB --> Sources -- : Kết quả đối chiếu liên kết
+    alt EF-01 · Tư liệu không còn tồn tại
+      Sources -> Sources : Từ chối yêu cầu
+    else Có thể bảo toàn nguồn đã công bố
+      Sources -> DB ++ : Giao dịch kiểm tra xung đột,\ncập nhật tư liệu, bảo toàn\nnguồn và ghi nhật ký
+      DB --> Sources -- : Đã lưu hoặc hoàn tác (EF-03)
+    else EF-02 · Không bảo toàn được nguồn
+      Sources -> Sources : Xác định ràng buộc cần xử lý
+    end
+  end
+  Sources --> UI -- : Kết quả cập nhật
+  alt Đã lưu và mở từ bản nháp (AF-01)
+    UI --> Admin : Quay lại biểu mẫu biên soạn
+  else Trường hợp khác
+    UI --> Admin : Hiển thị kết quả hoặc báo lỗi
+  end
+  deactivate UI
+end
+@enduml

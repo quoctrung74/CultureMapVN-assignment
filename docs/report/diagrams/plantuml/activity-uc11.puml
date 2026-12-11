@@ -1,0 +1,48 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn phiên bản cần công bố;
+|Hệ thống|
+if (Đủ quyền và trạng thái hợp lệ?) then (Có)
+  :Hiển thị bản nháp và nguồn;
+else (Không)
+  :Từ chối yêu cầu (EF-01);
+  stop
+endif
+|Quản trị viên|
+:Đối chiếu dữ kiện và nguồn\nKiểm tra độ tin cậy, khả năng\ntruy cập, xuất xứ ảnh và trùng lặp;
+if (Đã đối chiếu đủ điều kiện?) then (Có)
+  :Xác nhận công bố;
+else (Không)
+  :Quay lại bổ sung\nbản nháp (EF-02);
+  stop
+endif
+
+|Hệ thống|
+if (Quyền và trạng thái còn hợp lệ?) then (Có)
+else (Không)
+  :Từ chối công bố (EF-01);
+  stop
+endif
+if (Đạt điều kiện công bố?) then (Có)
+  :Trong một giao dịch, công bố bản nháp\nvà đặt làm phiên bản hiện hành;
+else (Không)
+  :Giữ DRAFT và báo nội dung\ncần bổ sung (EF-02);
+  stop
+endif
+if (Công bố lần đầu?) then (Có)
+  :Chuyển tri thức sang PUBLISHED;
+else (AF-01)
+  :Bảo toàn các phiên bản\nđã công bố trước;
+endif
+:Ghi người, thời điểm công bố và nhật ký;
+if (Giao dịch thành công?) then (Có)
+  :Xác nhận công bố\nHiển thị bản và nguồn hiện hành;
+else (Không)
+  :Hoàn tác (EF-03)\nTải lại và đối chiếu nếu xung đột;
+endif
+stop
+@enduml

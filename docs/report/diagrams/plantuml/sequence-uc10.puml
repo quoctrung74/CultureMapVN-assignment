@@ -1,0 +1,45 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Kho tri thức" as Knowledge
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn biên soạn phiên bản mới
+UI -> Knowledge ++ : Yêu cầu dữ liệu biên soạn
+Knowledge -> Knowledge : Kiểm tra phiên và quyền Admin
+opt Có quyền
+  Knowledge -> DB ++ : Đọc trạng thái, bản hiện hành\ncùng nguồn, ảnh và bản nháp nếu có
+  DB --> Knowledge -- : Dữ liệu của tri thức
+end
+Knowledge --> UI -- : Dữ liệu hoặc từ chối (EF-01)
+UI --> Admin -- : Hiển thị kết quả
+
+opt Đã mở biểu mẫu từ tri thức PUBLISHED
+  alt AF-01 · Chọn tiếp tục bản nháp đã có
+    ref over Admin, DB : UC-08 · Chỉnh sửa tri thức
+  else Biên soạn bản nháp mới
+    Admin -> UI ++ : Gửi nội dung, tư liệu\nvà lý do thay đổi
+    UI -> Knowledge ++ : Yêu cầu lưu bản nháp mới
+    Knowledge -> Knowledge : Kiểm tra lại quyền, trạng thái và dữ liệu
+    alt EF-01 · Sai quyền hoặc trạng thái
+      Knowledge -> Knowledge : Từ chối thao tác lưu
+    else EF-02 · Dữ liệu không hợp lệ
+      Knowledge -> Knowledge : Xác định dữ liệu cần bổ sung
+    else Đủ điều kiện lưu
+      Knowledge -> DB ++ : Giao dịch kiểm tra bản cơ sở,\ncấp số, lưu DRAFT, nguồn và nhật ký
+      DB --> Knowledge -- : Bản nháp mới, xung đột (EF-03)\nhoặc giao dịch đã hoàn tác (EF-04)
+    end
+    Knowledge --> UI -- : Kết quả lưu
+    UI --> Admin -- : Hiển thị bản nháp hoặc báo lỗi
+  end
+end
+
+note over Knowledge, DB
+  Phiên bản đang công khai tiếp tục được hiển thị.
+end note
+@enduml

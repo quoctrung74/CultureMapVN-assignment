@@ -1,0 +1,17 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Chỉnh sửa tri thức\nUC-08" as Edit
+  usecase "Lưu thay đổi trên\nbản nháp đã có" as Save
+  usecase "Đổi liên kết tư liệu\ncủa bản nháp" as ChangeSources
+}
+
+Admin --> Edit
+Edit ..> Save : <<include>>
+ChangeSources ..> Edit : <<extend>>\n[AF-01 · Cần đổi liên kết]
+@enduml

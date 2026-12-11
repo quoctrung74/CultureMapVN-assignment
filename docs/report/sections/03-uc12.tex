@@ -13,7 +13,9 @@
 \textbf{Luồng thay thế} & \textbf{AF-01 -- Cập nhật khi biên soạn.} Nếu Admin mở tư liệu từ biểu mẫu bản nháp, sau bước 5 hệ thống quay về biểu mẫu để Admin tiếp tục chọn tư liệu cần gắn với bản nháp.\\\hline
 \textbf{Luồng ngoại lệ} & \textbf{EF-01 -- Không đủ quyền hoặc không tìm thấy tư liệu.} Hệ thống từ chối thao tác và thông báo nguyên nhân.\\
  & \textbf{EF-02 -- Dữ liệu không hợp lệ hoặc không bảo toàn được nguồn đã công bố.} Hệ thống từ chối lưu và chỉ rõ trường hoặc ràng buộc cần xử lý.\\
- & \textbf{EF-03 -- Xung đột hoặc lỗi lưu.} Hệ thống hoàn tác thao tác thất bại và yêu cầu Admin tải lại dữ liệu khi phát hiện thay đổi đồng thời.\\\hline
-\textbf{Yêu cầu liên quan} & FR-29, FR-31, FR-34. NFR-05, NFR-06, NFR-08, NFR-13. BR-05, BR-18--BR-20, BR-23.\\\hline
+ & \textbf{EF-03 -- Xung đột hoặc lỗi lưu.} Hệ thống hoàn tác thao tác thất bại và yêu cầu Admin tải lại dữ liệu khi phát hiện thay đổi đồng thời.\KeepUseCaseRow
+\textbf{Yêu cầu liên quan} & FR-29, FR-31, FR-34. NFR-05, NFR-06, NFR-08, NFR-13. BR-05, BR-18--BR-20, BR-23.\KeepUseCaseRow
 \textbf{Phụ thuộc} & Kho tư liệu và dữ liệu liên kết giữa tư liệu với phiên bản trong mô hình EERD tại Mục~\ref{sec:eerd}. Admin thay đổi liên kết của bản nháp trong luồng biên soạn tương ứng.\\\hline
 \end{UseCaseSpecification}
+
+\UseCaseInteractionDiagrams{12}{Cập nhật tư liệu tham khảo}

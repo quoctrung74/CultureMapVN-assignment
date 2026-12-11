@@ -1,0 +1,17 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Tạo tri thức mới\nUC-07" as Create
+  usecase "Lưu phiên bản đầu tiên\nở trạng thái DRAFT" as Draft
+  usecase "Bổ sung tư liệu mới" as AddSource
+}
+
+Admin --> Create
+Create ..> Draft : <<include>>
+AddSource ..> Create : <<extend>>\n[AF-01 · Thiếu tư liệu]
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Kho tri thức" as Knowledge
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn tạo tri thức
+UI -> Knowledge ++ : Yêu cầu biểu mẫu
+Knowledge -> Knowledge : Kiểm tra phiên và quyền Admin
+alt Có quyền
+  Knowledge -> DB ++ : Đọc danh mục và tư liệu
+  DB --> Knowledge -- : Dữ liệu biểu mẫu
+else EF-01 · Không đủ quyền
+  Knowledge -> Knowledge : Từ chối truy cập
+end
+Knowledge --> UI -- : Dữ liệu hoặc lý do từ chối
+UI --> Admin -- : Hiển thị biểu mẫu hoặc báo lỗi
+
+opt Đã mở biểu mẫu
+  Admin -> Admin : Nhập nội dung,\nchọn phân loại
+  opt AF-01 · Thiếu tư liệu trong kho
+    Admin -> UI ++ : Nhập và gửi thông tin tư liệu
+    UI -> Knowledge ++ : Yêu cầu bổ sung tư liệu
+    Knowledge -> Knowledge : Kiểm tra quyền và dữ liệu tư liệu
+    opt Thông tin hợp lệ
+      Knowledge -> DB ++ : Lưu tư liệu mới
+      DB --> Knowledge -- : Tư liệu mới hoặc lỗi lưu
+    end
+    Knowledge --> UI -- : Kết quả bổ sung tư liệu
+    UI --> Admin -- : Cho chọn tư liệu mới nếu đã lưu
+  end
+
+  Admin -> UI ++ : Chọn nguồn nếu có, yêu cầu lưu
+  UI -> Knowledge ++ : Gửi dữ liệu bản nháp và liên kết
+  Knowledge -> Knowledge : Kiểm tra lại quyền và dữ liệu
+  alt EF-01 · Không đủ quyền
+    Knowledge -> Knowledge : Từ chối thao tác lưu
+  else EF-02 · Dữ liệu không hợp lệ
+    Knowledge -> Knowledge : Xác định trường cần sửa
+  else Đủ điều kiện lưu
+    Knowledge -> DB ++ : Giao dịch tạo tri thức, bản DRAFT đầu tiên,\nliên kết tư liệu và nhật ký
+    DB --> Knowledge -- : Bản nháp mới hoặc hoàn tác (EF-03)
+  end
+  Knowledge --> UI -- : Kết quả lưu
+  UI --> Admin -- : Hiển thị bản nháp hoặc hướng xử lý
+end
+@enduml

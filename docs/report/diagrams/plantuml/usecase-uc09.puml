@@ -1,0 +1,19 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Lưu trữ tri thức\nUC-09" as Archive
+  usecase "Xác nhận lưu trữ" as Confirm
+  note bottom of Archive
+    PUBLISHED → ARCHIVED
+    Bảo toàn phiên bản và tư liệu.
+  end note
+}
+
+Admin --> Archive
+Archive ..> Confirm : <<include>>
+@enduml

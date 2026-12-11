@@ -56,8 +56,8 @@ Sau khi sửa nguồn, dựng lại cả SVG/PDF và kiểm tra hình trong báo
 
 Sơ đồ tổng quan dùng hai tệp PlantUML `chapter3-usecases*.puml`.
 Các hình trạng thái được lưu trong [`assets/chapter3/`](../assets/chapter3/).
-Mục 3.6 trình bày sơ đồ use case riêng cho UC-01 đến UC-06 và UC-13 đến
-UC-15. UC-07 đến UC-12 dùng các sơ đồ tương tác tổng hợp ở cấp nhóm.
+Mục 3.6 trình bày ba sơ đồ của từng use case từ UC-01 đến UC-15. Chương 4
+liên kết tới từng sơ đồ tuần tự trong Chương 3.
 
 ## Sơ đồ UC-01 đến UC-03
 
@@ -78,17 +78,20 @@ Bản chỉnh sửa trong Draw.io nằm tại [`drawio/uc04-06.drawio`](drawio/u
 sơ đồ cạnh bảng đặc tả của từng use case. Sơ đồ use case dùng trang A4 dọc.
 Mỗi sơ đồ tuần tự và hoạt động có một trang A4 riêng.
 
-## Sơ đồ UC-07 đến UC-15
+## Sơ đồ UC-07 đến UC-12
+
+Mỗi mã UC có ba tệp PlantUML mang tiền tố `usecase-`, `sequence-` và
+`activity-`. Sơ đồ use case nằm trước bảng đặc tả, sơ đồ tuần tự và hoạt
+động nằm trên các trang riêng ngay sau bảng. Sơ đồ tuần tự dùng thanh
+kích hoạt theo vòng đời xử lý yêu cầu. Sơ đồ hoạt động dùng hai swimlane
+cho Quản trị viên và Hệ thống.
+
+## Sơ đồ UC-13 đến UC-15
 
 [`drawio/knowledge-management-uc13-15.drawio`](drawio/knowledge-management-uc13-15.drawio)
-chứa tám sơ đồ của Nguyễn Quốc Trung, gồm một cặp sơ đồ tổng hợp cho UC-07
-đến UC-12 và một cặp cho mỗi use case UC-13 đến UC-15. Sơ đồ hoạt động
-UC-15 thể hiện EF-02 khi tri thức không còn khả dụng và EF-03 khi truy xuất
-dữ liệu thất bại.
-
-- `output/activity-uc*.pdf` và `output/sequence-uc*.pdf` được nhúng
-  ở Chương 3. Hai tệp có hậu tố `knowledge-management.pdf` là sơ đồ tổng hợp.
-- Chương 4 liên kết tới các sơ đồ tuần tự trong Chương 3.
+chứa sơ đồ tương tác của UC-13 đến UC-15 và cặp sơ đồ quản lý kho tri thức
+tổng hợp từ bản báo cáo trước. Sơ đồ hoạt động UC-15 thể hiện EF-02 khi
+tri thức không còn khả dụng và EF-03 khi truy xuất dữ liệu thất bại.
 
 Khi thay đổi sơ đồ, xuất từng tab thành một PDF vector bằng Draw.io Desktop.
 [Tài liệu CLI Draw.io](https://github.com/jgraph/drawio/wiki/Desktop-App#command-line-interface)

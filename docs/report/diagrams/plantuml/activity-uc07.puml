@@ -1,0 +1,51 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn tạo tri thức mới;
+|Hệ thống|
+if (Đủ quyền mở biểu mẫu?) then (Có)
+  :Hiển thị biểu mẫu và danh mục;
+else (Không)
+  :Từ chối truy cập (EF-01);
+  stop
+endif
+
+|Quản trị viên|
+:Nhập nội dung và phân loại;
+if (Cần bổ sung tư liệu mới?) then (Có)
+  :Nhập thông tin nhận diện\ntư liệu (AF-01);
+  |Hệ thống|
+  :Kiểm tra quyền và thông tin tư liệu;
+  if (Yêu cầu hợp lệ?) then (Có)
+    :Lưu tư liệu và cập nhật\ndanh sách chọn;
+  else (Không)
+    :Báo lỗi để Admin chỉnh sửa;
+    stop
+  endif
+else (Không)
+endif
+
+|Quản trị viên|
+:Chọn nguồn nếu có và yêu cầu lưu;
+|Hệ thống|
+if (Còn đủ quyền lưu?) then (Có)
+else (Không)
+  :Từ chối thao tác lưu (EF-01);
+  stop
+endif
+if (Dữ liệu hợp lệ?) then (Có)
+  :Giao dịch tạo tri thức, bản DRAFT đầu tiên,\nlưu liên kết tư liệu và nhật ký;
+else (Không)
+  :Chỉ rõ trường lỗi để sửa\nvà gửi lại (EF-02);
+  stop
+endif
+if (Giao dịch thành công?) then (Có)
+  :Xác nhận lưu\nvà hiển thị bản nháp;
+else (Không)
+  :Hoàn tác và cho phép\nthử lại (EF-03);
+endif
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Công bố phiên bản\ntri thức\nUC-11" as Publish
+  usecase "Rà soát nội dung\nvà nguồn tham khảo" as Review
+  usecase "Đặt bản vừa công bố\nlàm phiên bản hiện hành" as SetCurrent
+}
+
+Admin --> Publish
+Publish ..> Review : <<include>>
+Publish ..> SetCurrent : <<include>>
+@enduml

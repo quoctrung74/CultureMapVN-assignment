@@ -1,0 +1,49 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn biên soạn phiên bản mới;
+|Hệ thống|
+:Kiểm tra quyền và trạng thái tri thức;
+if (Đủ quyền và tri thức PUBLISHED?) then (Có)
+  :Tải bản hiện hành cùng nguồn,\nảnh và bản nháp nếu có;
+else (Không)
+  :Từ chối và báo lý do (EF-01);
+  stop
+endif
+
+|Quản trị viên|
+if (Tiếp tục bản nháp đã có?) then (Có)
+  :Mở bản nháp\nqua UC-08 (AF-01);
+  stop
+else (Không)
+  :Biên soạn nội dung, nguồn\nNhập lý do và yêu cầu lưu;
+endif
+|Hệ thống|
+:Kiểm tra lại quyền, trạng thái và dữ liệu;
+if (Quyền và trạng thái hợp lệ?) then (Có)
+else (Không)
+  :Từ chối thao tác lưu (EF-01);
+  stop
+endif
+if (Dữ liệu hợp lệ?) then (Có)
+  :Kiểm tra bản cơ sở và số phiên bản\ntrong giao dịch;
+else (Không)
+  :Báo nội dung cần\nbổ sung (EF-02);
+  stop
+endif
+if (Có xung đột phiên bản?) then (Có)
+  :Từ chối lưu và yêu cầu\ntải lại (EF-03);
+  stop
+else (Không)
+  :Ghi bản DRAFT mới,\nliên kết tư liệu và nhật ký;
+endif
+if (Giao dịch thành công?) then (Có)
+  :Hiển thị bản nháp mới\nDuy trì bản hiện hành công khai;
+else (Không)
+  :Hoàn tác và cho phép\nthử lại (EF-04);
+endif
+stop
+@enduml

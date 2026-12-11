@@ -1,0 +1,43 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn lưu trữ\ntri thức đã công bố;
+|Hệ thống|
+if (Đủ quyền?) then (Có)
+  :Hiển thị tri thức và\nyêu cầu xác nhận;
+else (Không)
+  :Từ chối truy cập (EF-01);
+  stop
+endif
+
+|Quản trị viên|
+if (Xác nhận lưu trữ?) then (Có)
+  |Hệ thống|
+  :Kiểm tra lại quyền lưu trữ;
+else (Hủy)
+  |Hệ thống|
+  :Quay về màn hình tri thức (AF-01);
+  stop
+endif
+if (Còn đủ quyền?) then (Có)
+else (Không)
+  :Từ chối thao tác lưu trữ (EF-01);
+  stop
+endif
+:Mở giao dịch và kiểm tra\ntrạng thái tri thức;
+if (Tri thức còn PUBLISHED?) then (Có)
+  :Chuyển sang ARCHIVED,\nlưu thời điểm và nhật ký;
+else (Không)
+  :Từ chối và yêu cầu tải lại (EF-02);
+  stop
+endif
+if (Giao dịch thành công?) then (Có)
+  :Xác nhận lưu trữ\nGỡ khỏi khám phá công khai\nvà giữ lịch sử;
+else (Không)
+  :Hoàn tác và cho phép\nthử lại (EF-03);
+endif
+stop
+@enduml

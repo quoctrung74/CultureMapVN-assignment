@@ -1,0 +1,44 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn bản nháp cần sửa;
+|Hệ thống|
+:Kiểm tra quyền, trạng thái tri thức\nvà phiên bản được chọn;
+if (Được phép chỉnh sửa?) then (Có)
+  :Tải bản nháp cùng ảnh,\nphân loại và tư liệu;
+else (Không)
+  :Từ chối và báo nguyên nhân (EF-01);
+  stop
+endif
+
+|Quản trị viên|
+:Chỉnh nội dung và nhập\nlý do thay đổi nếu cần;
+if (Cần đổi liên kết tư liệu?) then (Có)
+  :Thêm, thay hoặc gỡ liên kết (AF-01)\nBổ sung tư liệu qua UC-07 nếu cần;
+else (Không)
+endif
+:Yêu cầu lưu bản nháp;
+
+|Hệ thống|
+:Kiểm tra lại quyền, trạng thái và đầu vào;
+if (Quyền và trạng thái hợp lệ?) then (Có)
+else (Không)
+  :Từ chối thao tác lưu (EF-01);
+  stop
+endif
+if (Dữ liệu hợp lệ?) then (Có)
+  :Giao dịch kiểm tra xung đột,\ncập nhật DRAFT, liên kết và nhật ký;
+else (Không)
+  :Chỉ rõ trường hoặc liên kết\ncần sửa (EF-02);
+  stop
+endif
+if (Giao dịch thành công?) then (Có)
+  :Xác nhận lưu đúng bản nháp đã chọn;
+else (Không)
+  :Báo lỗi, bảo toàn dữ liệu (EF-03)\nYêu cầu tải lại nếu xung đột;
+endif
+stop
+@enduml

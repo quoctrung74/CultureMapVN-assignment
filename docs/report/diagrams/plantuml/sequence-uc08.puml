@@ -1,0 +1,45 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Kho tri thức" as Knowledge
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn bản nháp đã có
+UI -> Knowledge ++ : Yêu cầu mở bản nháp
+Knowledge -> Knowledge : Kiểm tra phiên và quyền Admin
+opt Có quyền
+  Knowledge -> DB ++ : Đọc trạng thái, bản nháp,\nphân loại, ảnh và tư liệu
+  DB --> Knowledge -- : Trạng thái và dữ liệu
+end
+Knowledge --> UI -- : Bản nháp hoặc từ chối (EF-01)
+UI --> Admin -- : Hiển thị kết quả mở bản nháp
+
+opt Đã mở bản nháp hợp lệ
+  Admin -> Admin : Sửa nội dung và bổ sung\nlý do nếu cần
+  opt AF-01 · Đổi liên kết tư liệu
+    opt Cần bổ sung tư liệu mới
+      ref over Admin, Knowledge : Bổ sung tư liệu theo AF-01 của UC-07
+    end
+    Admin -> UI : Thêm, thay, gỡ liên kết\nhoặc đổi chú thích nguồn
+  end
+
+  Admin -> UI ++ : Yêu cầu lưu thay đổi
+  UI -> Knowledge ++ : Gửi bản nháp và liên kết đã sửa
+  Knowledge -> Knowledge : Kiểm tra quyền, trạng thái và đầu vào
+  alt EF-01 · Sai quyền hoặc trạng thái
+    Knowledge -> Knowledge : Từ chối thao tác lưu
+  else EF-02 · Dữ liệu không hợp lệ
+    Knowledge -> Knowledge : Xác định mục cần sửa
+  else Đủ điều kiện lưu
+    Knowledge -> DB ++ : Giao dịch kiểm tra xung đột, cập nhật DRAFT,\nlưu liên kết tư liệu và nhật ký
+    DB --> Knowledge -- : Đã lưu hoặc hoàn tác (EF-03)
+  end
+  Knowledge --> UI -- : Kết quả kiểm tra hoặc lưu
+  UI --> Admin -- : Xác nhận hoặc báo lỗi\nYêu cầu tải lại khi xung đột
+end
+@enduml

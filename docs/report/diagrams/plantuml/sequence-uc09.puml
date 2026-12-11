@@ -1,0 +1,45 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Kho tri thức" as Knowledge
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn lưu trữ tri thức
+UI -> Knowledge ++ : Yêu cầu mở xác nhận
+Knowledge -> Knowledge : Kiểm tra phiên và quyền Admin
+opt Có quyền
+  Knowledge -> DB ++ : Đọc tri thức và trạng thái
+  DB --> Knowledge -- : Tri thức được chọn
+end
+Knowledge --> UI -- : Dữ liệu hoặc lý do từ chối
+UI --> Admin -- : Yêu cầu xác nhận hoặc báo lỗi
+
+opt Tri thức PUBLISHED, đã mở xác nhận
+  alt AF-01 · Hủy xác nhận
+    Admin -> UI ++ : Hủy lưu trữ
+    UI --> Admin -- : Quay về màn hình tri thức
+  else Xác nhận lưu trữ
+    Admin -> UI ++ : Xác nhận
+    UI -> Knowledge ++ : Gửi yêu cầu lưu trữ
+    Knowledge -> Knowledge : Kiểm tra lại quyền Admin
+    alt EF-01 · Không đủ quyền
+      Knowledge -> Knowledge : Từ chối yêu cầu
+    else Có quyền
+      Knowledge -> DB ++ : Giao dịch kiểm tra còn PUBLISHED,\nchuyển ARCHIVED, lưu thời điểm và nhật ký
+      DB --> Knowledge -- : ARCHIVED, sai trạng thái (EF-02)\nhoặc giao dịch đã hoàn tác (EF-03)
+    end
+    Knowledge --> UI -- : Kết quả lưu trữ
+    UI --> Admin -- : Hiển thị trạng thái mới hoặc báo lỗi
+  end
+end
+
+note over Knowledge, DB
+  Khi lưu trữ thành công, tri thức rời phần khám phá
+  công khai. Phiên bản và tư liệu được bảo toàn.
+end note
+@enduml

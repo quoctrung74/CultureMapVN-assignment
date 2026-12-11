@@ -1,0 +1,50 @@
+@startuml
+!include culturemap-style.puml
+skinparam defaultFontSize 18
+
+|Quản trị viên|
+start
+:Chọn tư liệu cần cập nhật;
+|Hệ thống|
+:Kiểm tra quyền và tra cứu tư liệu;
+if (Đủ quyền và có tư liệu?) then (Có)
+  :Hiển thị thông tin hiện có;
+else (Không)
+  :Từ chối và báo nguyên nhân (EF-01);
+  stop
+endif
+|Quản trị viên|
+:Sửa các trường theo loại\ntư liệu và yêu cầu lưu;
+
+|Hệ thống|
+if (Còn đủ quyền và tư liệu tồn tại?) then (Có)
+else (Không)
+  :Từ chối yêu cầu (EF-01);
+  stop
+endif
+if (Dữ liệu hợp lệ?) then (Có)
+  :Xác định các phiên bản đã công bố\ndùng tư liệu này;
+else (Không)
+  :Báo trường cần sửa (EF-02);
+  stop
+endif
+if (Bảo toàn được nguồn đã công bố?) then (Có)
+  :Kiểm tra xung đột và lưu thay đổi,\nbảo toàn nguồn, ghi nhật ký;
+else (Không)
+  :Từ chối lưu và báo\nràng buộc (EF-02);
+  stop
+endif
+if (Giao dịch thành công?) then (Có)
+  :Hiển thị tư liệu sau cập nhật;
+else (Không)
+  :Hoàn tác và báo lỗi (EF-03)\nYêu cầu tải lại nếu có xung đột;
+  stop
+endif
+if (Mở từ biểu mẫu bản nháp?) then (Có)
+  :Quay lại biểu mẫu biên soạn (AF-01);
+  |Quản trị viên|
+  :Tiếp tục chọn tư liệu để gắn;
+else (Không)
+endif
+stop
+@enduml

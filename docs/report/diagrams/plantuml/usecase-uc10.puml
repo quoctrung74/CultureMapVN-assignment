@@ -1,0 +1,19 @@
+@startuml
+!include culturemap-style.puml
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 30
+
+actor "Quản trị viên" as Admin
+rectangle "CultureMap VN" {
+  usecase "Biên soạn phiên bản\ntri thức\nUC-10" as Compose
+  usecase "Tạo bản nháp từ\nphiên bản hiện hành" as NewDraft
+  note bottom of Compose
+    AF-01: Mở bản nháp đã có
+    để tiếp tục qua UC-08.
+  end note
+}
+
+Admin --> Compose
+Compose ..> NewDraft : <<include>>
+@enduml

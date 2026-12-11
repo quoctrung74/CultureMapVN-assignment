@@ -2,6 +2,10 @@
 % Giu dung hai cot L{32mm}, L{112mm} va header lap khi sang trang.
 \newcommand{\UseCaseSection}[3][45mm]{%
   \clearpage
+  \UseCaseHeading{#1}{#2}{#3}%
+}
+
+\newcommand{\UseCaseHeading}[3]{%
   \subsubsection{UC-#2 -- #3}\label{sec:uc#2}%
   \begin{figure}[H]
     \centering
@@ -17,9 +21,7 @@
 }
 
 \newenvironment{UseCaseSpecification}[2]{%
-  \ReportNeedSpace{70mm}%
-  \subsubsection{UC-#1 -- #2}%
-  \label{sec:uc#1}%
+  \UseCaseHeading{45mm}{#1}{#2}%
   \UseCaseSpecificationStyle
   \begin{longtable}{|L{32mm}|L{112mm}|}
     \hline

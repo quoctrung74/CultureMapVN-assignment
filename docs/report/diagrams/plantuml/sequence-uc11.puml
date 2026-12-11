@@ -1,0 +1,42 @@
+@startuml
+!include culturemap-style.puml
+hide footbox
+autonumber
+skinparam ArrowFontSize 16
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Kho tri thức" as Knowledge
+database "CSDL" as DB
+
+Admin -> UI ++ : Chọn phiên bản cần công bố
+UI -> Knowledge ++ : Yêu cầu dữ liệu rà soát
+Knowledge -> Knowledge : Kiểm tra phiên và quyền Admin
+opt Có quyền
+  Knowledge -> DB ++ : Đọc bản nháp, trạng thái và nguồn
+  DB --> Knowledge -- : Dữ liệu rà soát
+end
+Knowledge --> UI -- : Dữ liệu hoặc từ chối (EF-01)
+UI --> Admin -- : Hiển thị kết quả
+
+opt Đã mở bản nháp đủ điều kiện rà soát
+  Admin -> Admin : Đối chiếu dữ kiện, độ tin cậy\nvà truy cập nguồn\nKiểm tra xuất xứ ảnh, trùng lặp
+  Admin -> UI ++ : Xác nhận công bố
+  UI -> Knowledge ++ : Gửi yêu cầu công bố
+  Knowledge -> Knowledge : Kiểm tra quyền, trạng thái\nvà các điều kiện công bố
+  alt EF-01 · Sai quyền hoặc trạng thái
+    Knowledge -> Knowledge : Từ chối công bố
+  else EF-02 · Chưa đủ điều kiện công bố
+    Knowledge -> Knowledge : Giữ DRAFT và xác định\nnội dung cần bổ sung
+  else Đủ điều kiện công bố
+    Knowledge -> DB ++ : Giao dịch kiểm tra xung đột,\ncông bố, đặt bản hiện hành, lưu\nngười, thời điểm và nhật ký
+    note over Knowledge, DB
+      Lần đầu: Tri thức chuyển PUBLISHED.
+      AF-01: Thay bản hiện hành, giữ bản cũ.
+    end note
+    DB --> Knowledge -- : Đã công bố hoặc hoàn tác (EF-03)
+  end
+  Knowledge --> UI -- : Kết quả công bố
+  UI --> Admin -- : Hiển thị kết quả hoặc báo lỗi
+end
+@enduml
